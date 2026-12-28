@@ -4,81 +4,441 @@
   "license": "CC BY 4.0",
   "base_url": "https://raw.githubusercontent.com/ArpanBiswas99/Battery-State-of-Charge-Estimation/486d31407fff83f831ac65dc01cba1949a94172c/dataset/LG_HG2_parsed/",
   "files": {
-   "25degC/549_C20DisCh_parsed.csv": "f6f0f96ef73c2d5bc62cb4c150f729a08c1bf26a191ee13920434f7350fda36f",
-   "25degC/549_HPPC_parsed.csv": "3958432e5ae8315435c9ba5bf185d99a20386fc43df338870e7149a41a4009de",
-   "25degC/551_LA92_parsed.csv": "707003c97ee633e34c3c82edc282709db0f919c5203c0564a44a633788738c03",
-   "25degC/551_Mixed1_parsed.csv": "4e19758ae3b00ec34c667cb9f9b284fb74d7d7ad7999c6e177461c516d6e65a8",
-   "25degC/551_Mixed2_parsed.csv": "71a011d64145da461e71440e3e6bad5ed1bd67b4f028536f2ea99c910b9e1c23",
-   "25degC/551_UDDS_parsed.csv": "f4e8765a9065aec2aec5ada3d5713dbbbb325e6bf4eae46af2be2673336e78e4",
-   "25degC/551_US06_parsed.csv": "2e8d3d4553162d6a76c198d02578f881d7e47ce2ef99be3b39249c301af22277",
-   "25degC/552_Mixed3_parsed.csv": "fe3ca94fed7739232576f68bfd478ebec82a42114025a768149c1756250e3ab1",
-   "25degC/552_Mixed4_parsed.csv": "b4b9aff0c809df4e4a41492a4a086e1df74db537d813aafb9c1b115a0c96969d",
-   "25degC/552_Mixed5_parsed.csv": "fd1c850135cc5456539a61ca4d44de49ceacf12ab47987af1b4e9e84656238f8",
-   "25degC/552_Mixed6_parsed.csv": "790d6f4ed78a145ed2e650554ca1921c5d53bce03e2b03dbe88230ec1b1b7b8a",
-   "25degC/552_Mixed7_parsed.csv": "84c92c9495782b75ae111d5151ea11bee4144d9bc86fa57fcc2f0a74eb506350",
-   "25degC/552_Mixed8_parsed.csv": "0b636e688b876736b7d6105bde0de20fcc04783410b9cb51eea65ca401ef23b2",
-   "40degC/555_C20DisCh_parsed.csv": "30222fbbc360daad71c3f3bd6df3ee3daaef213c39903cb5ff7f6d0887597c37",
-   "40degC/555_HPPC_parsed.csv": "7db8e696915e020467e3ccbeb8dd0081cc886fbb7572312ac23dfdb516e3cbf5",
-   "40degC/556_HWFET_parsed.csv": "42c73cc4629c8ddc1da92e353d0c4686cc006ec566a7d19344a2a531620da619",
-   "40degC/556_LA92_parsed.csv": "b978ecd6719eab7e5eeccd02c291c4911f9d1afbdbe8c90b825c07eb3fcfafea",
-   "40degC/556_Mixed1_parsed.csv": "5982583a8f1b21151adfb5bfa2848308cfe84044d1436f82f5cd9919ef09e7d1",
-   "40degC/556_Mixed2_parsed.csv": "923a5df9e4db3b22218ccf1c5c66e44787cd8dbf0bbe77cb1c1d45957fcb4a0c",
-   "40degC/556_UDDS_parsed.csv": "32d4c1c3a63dca4285e40cd3c8c66c88ffc1cf95e32ac5715a2d6871aa31ea15",
-   "40degC/556_US06_parsed.csv": "b2a16c7cf6a72330abeb16b0ec10cc9e48f61247f032488748f97b9b63b95b51",
-   "40degC/557_Mixed3_parsed.csv": "c433bc6bad95ead3be24332043e5b108740f437758669558c8a71b9ee88dd3fe",
-   "10degC/567_Mixed1_parsed.csv": "b87f8210c1157f3344df3641a498896a94bf666dfbbf85948b120475b0fc197a",
-   "10degC/567_Mixed2_parsed.csv": "eca77ace3570aae42db08132040c92f0f830c6870f1cc01eea83c61a58f5086a",
-   "10degC/567_US06_parsed.csv": "49f7ad939acb806c38d0d290045f146ffc2a50b75d3f76a85523cfe82e598653",
-   "10degC/571_Mixed4_parsed.csv": "abf5483d7796d0d516025504a79bcb1a9580f8677b2bf95a9153d875d65a625d",
-   "10degC/571_Mixed5_parsed.csv": "4d6e86c4ee83fd4aeae04cf8af28f59515bc5d96a128abbeb418eee96ceb15ef",
-   "10degC/571_Mixed6_parsed.csv": "a9b537866b7c00f018cabbce33f6b2537b015c74ce1bef4da9e78c5d648b72ed",
-   "10degC/571_Mixed7_parsed.csv": "cae484eff87de6248668ae13b78824db89d2ac280d98596e46df5780b61333bc",
-   "10degC/571_Mixed8_parsed.csv": "66879c05376db3f5fad9e7b392e16e73eef9dff82c4c3da8bffb7bc47f0fc35b",
-   "10degC/575_C20DisCh_parsed.csv": "218019504b51c090e7e2fa298898c80c54767dc2441b75201d68cc658f384e89",
-   "10degC/575_HPPC_parsed.csv": "6216461476548251cfef1f11f3172d55bf2493ca86425b30b5f20932f4a0864d",
-   "10degC/576_HWFET_parsed.csv": "0492ede218923559fd15f8277aeaa055d6b9d2a4f0a241fd4249821a6e9b95e3",
-   "10degC/576_UDDS_parsed.csv": "4f41a0204728dafbf274fd46fbd9a911a69960402a246ae236c443529fc8ebfe",
-   "0degC/585_C20DisCh_parsed.csv": "6d6be17b6794c0754fc7220d1da8c8df4914637cf0c3b186a05ae2ecf1f906c4",
-   "0degC/585_HPPC_parsed.csv": "5000e0c7328167da07f03dfdaab7b2e10c24f6764943210ce3e4b39955de258c",
-   "0degC/589_HWFET_parsed.csv": "4d5054af8426e95723f4729871961e8ca46765d8fc1541c856aeef95aa215188",
-   "0degC/589_LA92_parsed.csv": "ba28409d9305b92d775441e88fce1f3c5121d5a53c23966b5cf4f9142a4c93fa",
-   "0degC/589_Mixed1_parsed.csv": "d6d051952721e52e8fbba36cb600a2d468375da7df1255028ca4112b94e57dde",
-   "0degC/589_Mixed2_parsed.csv": "7e782d1341685ca99c9a86c3bb506603fdd597768fea3c024b0f1a9db2e97e77",
-   "0degC/589_UDDS_parsed.csv": "5acda05329d9077dc560a136fed14a4ec6ae9e5c01662e966cb83a5941eff513",
-   "0degC/589_US06_parsed.csv": "e3f3bfd2cf9c95ef52a04050428a10b56876209489b4fb44668fc5e01de50961",
-   "0degC/590_Mixed4_parsed.csv": "465831396ac1041561ff5e3fb7a48ef664faa5450d947f3148e3521ed618742c",
-   "0degC/590_Mixed5_parsed.csv": "d94dca573e4ef73972088b08073de3b831aeaef62899324354bab2e00b43ffbe",
-   "0degC/590_Mixed6_parsed.csv": "a5726a16ebbae1d12a02d69d1a9c4b4659ccba4b8f55e63c6cc295e00902eb04",
-   "0degC/590_Mixed7_parsed.csv": "a36c88bfd75354377fc74107aa53c20ba3db1d61511f5a0a5cc8d259e9574e0a",
-   "0degC/590_Mixed8_parsed.csv": "e05d8823fe190748b062d020314585a2e4847fb89886007f83a1ea77fc228f87",
-   "n10degC/593_C20DisCh_parsed.csv": "0b0fe6e1746e2c69475e5741dcf834d9b47c8bdf3ec938c4c4662266cea1c1a7",
-   "n10degC/593_HPPC_parsed.csv": "ba6469c3bc420a2d4d89c1609ee04c101ebfbb4d379d0f07964a38eecf7148a0",
-   "n10degC/596_HWFET_parsed.csv": "60e730af9c99c10f8ceea5cc16af499e2098b528fcf46fda18406e14755636ed",
-   "n10degC/596_LA92_parsed.csv": "e18dd23aa0f28d2491d46913bb12b8a56d89d18e18e1ec39ed377a2ace3b5aeb",
-   "n10degC/596_UDDS_parsed.csv": "d818ee515368647ef18a1c46a063d4c07b39ca0b33eebfb905ca64a3b9e59e60",
-   "n10degC/601_Mixed1_parsed.csv": "216a25e816d8d125080556a37ab90521ac35b629a030844ff39f56d12e6835fa",
-   "n10degC/601_Mixed2_parsed.csv": "a96ac22f2f1a56c505656c95fed7f89af19b657e666cc1497e42a00462b7f34c",
-   "n10degC/601_US06_parsed.csv": "85570b8ef021c01181ac15f7371de40ce6ad61f4bd73910bd25001083a620200",
-   "n10degC/602_Mixed4_parsed.csv": "9b5985259ad9575cff3a63cee0b7eaca06a2ecb09724f26cd7763a0271fd5c37",
-   "n10degC/602_Mixed5_parsed.csv": "57707194ef25c3cf73ca77fe61788f65933aff5a66dcece3c2545960ccc778f1",
-   "n10degC/604_Mixed3_parsed.csv": "f7ad88f0098bcb7323e8c44d06c525de3f069e92fa22dd8c7877912f02afb066",
-   "n10degC/604_Mixed6_parsed.csv": "5f9500d54101bd58b23081fdd4c3327893aecdcce04bf514401e06533389a966",
-   "n10degC/604_Mixed7_parsed.csv": "fb6e42092c2df743bd06000a25017c1101c44c2df7bdc1c3e4dbfa6a44619170",
-   "n10degC/604_Mixed8_parsed.csv": "3a4c40e5ade556221c2b605c566ce8a4a9c88a9529160e86872b3c93d21545c2",
-   "n20degC/607_C20DisCh_parsed.csv": "d2eb393d7eb8ddb006278a079a0385d0ced32af3d1d96db9facc0ff50de451a6",
-   "n20degC/607_HPPC_parsed.csv": "d4efb3b21d717a7e64a4a346a1c0ab222b595ec973724a5abcedc1a12949d22f",
-   "n20degC/610_HWFET_parsed.csv": "c67344f70dd6ea7b10e9dd0adcca7a8334780a9ef65cf33fccec8f2b1806e348",
-   "n20degC/610_LA92_parsed.csv": "daf638b6cec6d1a82b570768dde697a5d081432e0d84bc37e1426b3f503fa9f5",
-   "n20degC/610_Mixed1_parsed.csv": "8b3bae32fbba5b2b3caada1db0d38c6396065c3d34f044c238e9f77fe68b5427",
-   "n20degC/610_Mixed2_parsed.csv": "92e5c9fa967d6f3d714adc11249a75511583666034b242eb35c00ee60e7ffa7e",
-   "n20degC/610_UDDS_parsed.csv": "9d2801c376240ade117d47180c296321836f62d9ddd7418901329bfc77ecbfc0",
-   "n20degC/610_US06_parsed.csv": "1cc9b29b4d07f1c83968bf89b95cf3e93f67f7a29ff5d28a91dca9729bbe5f07",
-   "n20degC/611_Mixed3_parsed.csv": "edc7e89b1213541b2e3bfe9f9c061b9c8055177230fd24f71748949ed1f1801f",
-   "n20degC/611_Mixed4_parsed.csv": "cbc023ba3765db53c6cf9951699d6c78d110ddad021b54a3c69eb1ca5c18fb2f",
-   "n20degC/611_Mixed5_parsed.csv": "58ca0649037e8321945db5f7fd0fd04c8cc0643b9e049c59ef08d12fc62f9964",
-   "n20degC/611_Mixed6_parsed.csv": "32fb9b6e23d2d4395b1cb339f9a19e5ff6e7429019fcab9390c1cc2619dd8e38",
-   "n20degC/611_Mixed7_parsed.csv": "c8b9a02253777af607010ffa35397327eb76b33028dfcee123fe2cb1bbc4d26e",
-   "n20degC/611_Mixed8_parsed.csv": "244bbd996c8bf00034f52939ff938cbd970c084a1ef0cd3e0aa698a29f3d46bc"
+   "25degC/549_C20DisCh_parsed.csv": {
+    "path": "25degC/549_C20DisCh_parsed.csv",
+    "sha256": "f6f0f96ef73c2d5bc62cb4c150f729a08c1bf26a191ee13920434f7350fda36f"
+   },
+   "25degC/549_HPPC_parsed.csv": {
+    "path": "25degC/549_HPPC_parsed.csv",
+    "sha256": "3958432e5ae8315435c9ba5bf185d99a20386fc43df338870e7149a41a4009de"
+   },
+   "25degC/551_LA92_parsed.csv": {
+    "path": "25degC/551_LA92_parsed.csv",
+    "sha256": "707003c97ee633e34c3c82edc282709db0f919c5203c0564a44a633788738c03"
+   },
+   "25degC/551_Mixed1_parsed.csv": {
+    "path": "25degC/551_Mixed1_parsed.csv",
+    "sha256": "4e19758ae3b00ec34c667cb9f9b284fb74d7d7ad7999c6e177461c516d6e65a8"
+   },
+   "25degC/551_Mixed2_parsed.csv": {
+    "path": "25degC/551_Mixed2_parsed.csv",
+    "sha256": "71a011d64145da461e71440e3e6bad5ed1bd67b4f028536f2ea99c910b9e1c23"
+   },
+   "25degC/551_UDDS_parsed.csv": {
+    "path": "25degC/551_UDDS_parsed.csv",
+    "sha256": "f4e8765a9065aec2aec5ada3d5713dbbbb325e6bf4eae46af2be2673336e78e4"
+   },
+   "25degC/551_US06_parsed.csv": {
+    "path": "25degC/551_US06_parsed.csv",
+    "sha256": "2e8d3d4553162d6a76c198d02578f881d7e47ce2ef99be3b39249c301af22277"
+   },
+   "25degC/552_Mixed3_parsed.csv": {
+    "path": "25degC/552_Mixed3_parsed.csv",
+    "sha256": "fe3ca94fed7739232576f68bfd478ebec82a42114025a768149c1756250e3ab1"
+   },
+   "25degC/552_Mixed4_parsed.csv": {
+    "path": "25degC/552_Mixed4_parsed.csv",
+    "sha256": "b4b9aff0c809df4e4a41492a4a086e1df74db537d813aafb9c1b115a0c96969d"
+   },
+   "25degC/552_Mixed5_parsed.csv": {
+    "path": "25degC/552_Mixed5_parsed.csv",
+    "sha256": "fd1c850135cc5456539a61ca4d44de49ceacf12ab47987af1b4e9e84656238f8"
+   },
+   "25degC/552_Mixed6_parsed.csv": {
+    "path": "25degC/552_Mixed6_parsed.csv",
+    "sha256": "790d6f4ed78a145ed2e650554ca1921c5d53bce03e2b03dbe88230ec1b1b7b8a"
+   },
+   "25degC/552_Mixed7_parsed.csv": {
+    "path": "25degC/552_Mixed7_parsed.csv",
+    "sha256": "84c92c9495782b75ae111d5151ea11bee4144d9bc86fa57fcc2f0a74eb506350"
+   },
+   "25degC/552_Mixed8_parsed.csv": {
+    "path": "25degC/552_Mixed8_parsed.csv",
+    "sha256": "0b636e688b876736b7d6105bde0de20fcc04783410b9cb51eea65ca401ef23b2"
+   },
+   "40degC/555_C20DisCh_parsed.csv": {
+    "path": "40degC/555_C20DisCh_parsed.csv",
+    "sha256": "30222fbbc360daad71c3f3bd6df3ee3daaef213c39903cb5ff7f6d0887597c37"
+   },
+   "40degC/555_HPPC_parsed.csv": {
+    "path": "40degC/555_HPPC_parsed.csv",
+    "sha256": "7db8e696915e020467e3ccbeb8dd0081cc886fbb7572312ac23dfdb516e3cbf5"
+   },
+   "40degC/556_HWFET_parsed.csv": {
+    "path": "40degC/556_HWFET_parsed.csv",
+    "sha256": "42c73cc4629c8ddc1da92e353d0c4686cc006ec566a7d19344a2a531620da619"
+   },
+   "40degC/556_LA92_parsed.csv": {
+    "path": "40degC/556_LA92_parsed.csv",
+    "sha256": "b978ecd6719eab7e5eeccd02c291c4911f9d1afbdbe8c90b825c07eb3fcfafea"
+   },
+   "40degC/556_Mixed1_parsed.csv": {
+    "path": "40degC/556_Mixed1_parsed.csv",
+    "sha256": "5982583a8f1b21151adfb5bfa2848308cfe84044d1436f82f5cd9919ef09e7d1"
+   },
+   "40degC/556_Mixed2_parsed.csv": {
+    "path": "40degC/556_Mixed2_parsed.csv",
+    "sha256": "923a5df9e4db3b22218ccf1c5c66e44787cd8dbf0bbe77cb1c1d45957fcb4a0c"
+   },
+   "40degC/556_UDDS_parsed.csv": {
+    "path": "40degC/556_UDDS_parsed.csv",
+    "sha256": "32d4c1c3a63dca4285e40cd3c8c66c88ffc1cf95e32ac5715a2d6871aa31ea15"
+   },
+   "40degC/556_US06_parsed.csv": {
+    "path": "40degC/556_US06_parsed.csv",
+    "sha256": "b2a16c7cf6a72330abeb16b0ec10cc9e48f61247f032488748f97b9b63b95b51"
+   },
+   "40degC/557_Mixed3_parsed.csv": {
+    "path": "40degC/557_Mixed3_parsed.csv",
+    "sha256": "c433bc6bad95ead3be24332043e5b108740f437758669558c8a71b9ee88dd3fe"
+   },
+   "10degC/567_Mixed1_parsed.csv": {
+    "path": "10degC/567_Mixed1_parsed.csv",
+    "sha256": "b87f8210c1157f3344df3641a498896a94bf666dfbbf85948b120475b0fc197a"
+   },
+   "10degC/567_Mixed2_parsed.csv": {
+    "path": "10degC/567_Mixed2_parsed.csv",
+    "sha256": "eca77ace3570aae42db08132040c92f0f830c6870f1cc01eea83c61a58f5086a"
+   },
+   "10degC/567_US06_parsed.csv": {
+    "path": "10degC/567_US06_parsed.csv",
+    "sha256": "49f7ad939acb806c38d0d290045f146ffc2a50b75d3f76a85523cfe82e598653"
+   },
+   "10degC/571_Mixed4_parsed.csv": {
+    "path": "10degC/571_Mixed4_parsed.csv",
+    "sha256": "abf5483d7796d0d516025504a79bcb1a9580f8677b2bf95a9153d875d65a625d"
+   },
+   "10degC/571_Mixed5_parsed.csv": {
+    "path": "10degC/571_Mixed5_parsed.csv",
+    "sha256": "4d6e86c4ee83fd4aeae04cf8af28f59515bc5d96a128abbeb418eee96ceb15ef"
+   },
+   "10degC/571_Mixed6_parsed.csv": {
+    "path": "10degC/571_Mixed6_parsed.csv",
+    "sha256": "a9b537866b7c00f018cabbce33f6b2537b015c74ce1bef4da9e78c5d648b72ed"
+   },
+   "10degC/571_Mixed7_parsed.csv": {
+    "path": "10degC/571_Mixed7_parsed.csv",
+    "sha256": "cae484eff87de6248668ae13b78824db89d2ac280d98596e46df5780b61333bc"
+   },
+   "10degC/571_Mixed8_parsed.csv": {
+    "path": "10degC/571_Mixed8_parsed.csv",
+    "sha256": "66879c05376db3f5fad9e7b392e16e73eef9dff82c4c3da8bffb7bc47f0fc35b"
+   },
+   "10degC/575_C20DisCh_parsed.csv": {
+    "path": "10degC/575_C20DisCh_parsed.csv",
+    "sha256": "218019504b51c090e7e2fa298898c80c54767dc2441b75201d68cc658f384e89"
+   },
+   "10degC/575_HPPC_parsed.csv": {
+    "path": "10degC/575_HPPC_parsed.csv",
+    "sha256": "6216461476548251cfef1f11f3172d55bf2493ca86425b30b5f20932f4a0864d"
+   },
+   "10degC/576_HWFET_parsed.csv": {
+    "path": "10degC/576_HWFET_parsed.csv",
+    "sha256": "0492ede218923559fd15f8277aeaa055d6b9d2a4f0a241fd4249821a6e9b95e3"
+   },
+   "10degC/576_UDDS_parsed.csv": {
+    "path": "10degC/576_UDDS_parsed.csv",
+    "sha256": "4f41a0204728dafbf274fd46fbd9a911a69960402a246ae236c443529fc8ebfe"
+   },
+   "0degC/585_C20DisCh_parsed.csv": {
+    "path": "0degC/585_C20DisCh_parsed.csv",
+    "sha256": "6d6be17b6794c0754fc7220d1da8c8df4914637cf0c3b186a05ae2ecf1f906c4"
+   },
+   "0degC/585_HPPC_parsed.csv": {
+    "path": "0degC/585_HPPC_parsed.csv",
+    "sha256": "5000e0c7328167da07f03dfdaab7b2e10c24f6764943210ce3e4b39955de258c"
+   },
+   "0degC/589_HWFET_parsed.csv": {
+    "path": "0degC/589_HWFET_parsed.csv",
+    "sha256": "4d5054af8426e95723f4729871961e8ca46765d8fc1541c856aeef95aa215188"
+   },
+   "0degC/589_LA92_parsed.csv": {
+    "path": "0degC/589_LA92_parsed.csv",
+    "sha256": "ba28409d9305b92d775441e88fce1f3c5121d5a53c23966b5cf4f9142a4c93fa"
+   },
+   "0degC/589_Mixed1_parsed.csv": {
+    "path": "0degC/589_Mixed1_parsed.csv",
+    "sha256": "d6d051952721e52e8fbba36cb600a2d468375da7df1255028ca4112b94e57dde"
+   },
+   "0degC/589_Mixed2_parsed.csv": {
+    "path": "0degC/589_Mixed2_parsed.csv",
+    "sha256": "7e782d1341685ca99c9a86c3bb506603fdd597768fea3c024b0f1a9db2e97e77"
+   },
+   "0degC/589_UDDS_parsed.csv": {
+    "path": "0degC/589_UDDS_parsed.csv",
+    "sha256": "5acda05329d9077dc560a136fed14a4ec6ae9e5c01662e966cb83a5941eff513"
+   },
+   "0degC/589_US06_parsed.csv": {
+    "path": "0degC/589_US06_parsed.csv",
+    "sha256": "e3f3bfd2cf9c95ef52a04050428a10b56876209489b4fb44668fc5e01de50961"
+   },
+   "0degC/590_Mixed4_parsed.csv": {
+    "path": "0degC/590_Mixed4_parsed.csv",
+    "sha256": "465831396ac1041561ff5e3fb7a48ef664faa5450d947f3148e3521ed618742c"
+   },
+   "0degC/590_Mixed5_parsed.csv": {
+    "path": "0degC/590_Mixed5_parsed.csv",
+    "sha256": "d94dca573e4ef73972088b08073de3b831aeaef62899324354bab2e00b43ffbe"
+   },
+   "0degC/590_Mixed6_parsed.csv": {
+    "path": "0degC/590_Mixed6_parsed.csv",
+    "sha256": "a5726a16ebbae1d12a02d69d1a9c4b4659ccba4b8f55e63c6cc295e00902eb04"
+   },
+   "0degC/590_Mixed7_parsed.csv": {
+    "path": "0degC/590_Mixed7_parsed.csv",
+    "sha256": "a36c88bfd75354377fc74107aa53c20ba3db1d61511f5a0a5cc8d259e9574e0a"
+   },
+   "0degC/590_Mixed8_parsed.csv": {
+    "path": "0degC/590_Mixed8_parsed.csv",
+    "sha256": "e05d8823fe190748b062d020314585a2e4847fb89886007f83a1ea77fc228f87"
+   },
+   "n10degC/593_C20DisCh_parsed.csv": {
+    "path": "n10degC/593_C20DisCh_parsed.csv",
+    "sha256": "0b0fe6e1746e2c69475e5741dcf834d9b47c8bdf3ec938c4c4662266cea1c1a7"
+   },
+   "n10degC/593_HPPC_parsed.csv": {
+    "path": "n10degC/593_HPPC_parsed.csv",
+    "sha256": "ba6469c3bc420a2d4d89c1609ee04c101ebfbb4d379d0f07964a38eecf7148a0"
+   },
+   "n10degC/596_HWFET_parsed.csv": {
+    "path": "n10degC/596_HWFET_parsed.csv",
+    "sha256": "60e730af9c99c10f8ceea5cc16af499e2098b528fcf46fda18406e14755636ed"
+   },
+   "n10degC/596_LA92_parsed.csv": {
+    "path": "n10degC/596_LA92_parsed.csv",
+    "sha256": "e18dd23aa0f28d2491d46913bb12b8a56d89d18e18e1ec39ed377a2ace3b5aeb"
+   },
+   "n10degC/596_UDDS_parsed.csv": {
+    "path": "n10degC/596_UDDS_parsed.csv",
+    "sha256": "d818ee515368647ef18a1c46a063d4c07b39ca0b33eebfb905ca64a3b9e59e60"
+   },
+   "n10degC/601_Mixed1_parsed.csv": {
+    "path": "n10degC/601_Mixed1_parsed.csv",
+    "sha256": "216a25e816d8d125080556a37ab90521ac35b629a030844ff39f56d12e6835fa"
+   },
+   "n10degC/601_Mixed2_parsed.csv": {
+    "path": "n10degC/601_Mixed2_parsed.csv",
+    "sha256": "a96ac22f2f1a56c505656c95fed7f89af19b657e666cc1497e42a00462b7f34c"
+   },
+   "n10degC/601_US06_parsed.csv": {
+    "path": "n10degC/601_US06_parsed.csv",
+    "sha256": "85570b8ef021c01181ac15f7371de40ce6ad61f4bd73910bd25001083a620200"
+   },
+   "n10degC/602_Mixed4_parsed.csv": {
+    "path": "n10degC/602_Mixed4_parsed.csv",
+    "sha256": "9b5985259ad9575cff3a63cee0b7eaca06a2ecb09724f26cd7763a0271fd5c37"
+   },
+   "n10degC/602_Mixed5_parsed.csv": {
+    "path": "n10degC/602_Mixed5_parsed.csv",
+    "sha256": "57707194ef25c3cf73ca77fe61788f65933aff5a66dcece3c2545960ccc778f1"
+   },
+   "n10degC/604_Mixed3_parsed.csv": {
+    "path": "n10degC/604_Mixed3_parsed.csv",
+    "sha256": "f7ad88f0098bcb7323e8c44d06c525de3f069e92fa22dd8c7877912f02afb066"
+   },
+   "n10degC/604_Mixed6_parsed.csv": {
+    "path": "n10degC/604_Mixed6_parsed.csv",
+    "sha256": "5f9500d54101bd58b23081fdd4c3327893aecdcce04bf514401e06533389a966"
+   },
+   "n10degC/604_Mixed7_parsed.csv": {
+    "path": "n10degC/604_Mixed7_parsed.csv",
+    "sha256": "fb6e42092c2df743bd06000a25017c1101c44c2df7bdc1c3e4dbfa6a44619170"
+   },
+   "n10degC/604_Mixed8_parsed.csv": {
+    "path": "n10degC/604_Mixed8_parsed.csv",
+    "sha256": "3a4c40e5ade556221c2b605c566ce8a4a9c88a9529160e86872b3c93d21545c2"
+   },
+   "n20degC/607_C20DisCh_parsed.csv": {
+    "path": "n20degC/607_C20DisCh_parsed.csv",
+    "sha256": "d2eb393d7eb8ddb006278a079a0385d0ced32af3d1d96db9facc0ff50de451a6"
+   },
+   "n20degC/607_HPPC_parsed.csv": {
+    "path": "n20degC/607_HPPC_parsed.csv",
+    "sha256": "d4efb3b21d717a7e64a4a346a1c0ab222b595ec973724a5abcedc1a12949d22f"
+   },
+   "n20degC/610_HWFET_parsed.csv": {
+    "path": "n20degC/610_HWFET_parsed.csv",
+    "sha256": "c67344f70dd6ea7b10e9dd0adcca7a8334780a9ef65cf33fccec8f2b1806e348"
+   },
+   "n20degC/610_LA92_parsed.csv": {
+    "path": "n20degC/610_LA92_parsed.csv",
+    "sha256": "daf638b6cec6d1a82b570768dde697a5d081432e0d84bc37e1426b3f503fa9f5"
+   },
+   "n20degC/610_Mixed1_parsed.csv": {
+    "path": "n20degC/610_Mixed1_parsed.csv",
+    "sha256": "8b3bae32fbba5b2b3caada1db0d38c6396065c3d34f044c238e9f77fe68b5427"
+   },
+   "n20degC/610_Mixed2_parsed.csv": {
+    "path": "n20degC/610_Mixed2_parsed.csv",
+    "sha256": "92e5c9fa967d6f3d714adc11249a75511583666034b242eb35c00ee60e7ffa7e"
+   },
+   "n20degC/610_UDDS_parsed.csv": {
+    "path": "n20degC/610_UDDS_parsed.csv",
+    "sha256": "9d2801c376240ade117d47180c296321836f62d9ddd7418901329bfc77ecbfc0"
+   },
+   "n20degC/610_US06_parsed.csv": {
+    "path": "n20degC/610_US06_parsed.csv",
+    "sha256": "1cc9b29b4d07f1c83968bf89b95cf3e93f67f7a29ff5d28a91dca9729bbe5f07"
+   },
+   "n20degC/611_Mixed3_parsed.csv": {
+    "path": "n20degC/611_Mixed3_parsed.csv",
+    "sha256": "edc7e89b1213541b2e3bfe9f9c061b9c8055177230fd24f71748949ed1f1801f"
+   },
+   "n20degC/611_Mixed4_parsed.csv": {
+    "path": "n20degC/611_Mixed4_parsed.csv",
+    "sha256": "cbc023ba3765db53c6cf9951699d6c78d110ddad021b54a3c69eb1ca5c18fb2f"
+   },
+   "n20degC/611_Mixed5_parsed.csv": {
+    "path": "n20degC/611_Mixed5_parsed.csv",
+    "sha256": "58ca0649037e8321945db5f7fd0fd04c8cc0643b9e049c59ef08d12fc62f9964"
+   },
+   "n20degC/611_Mixed6_parsed.csv": {
+    "path": "n20degC/611_Mixed6_parsed.csv",
+    "sha256": "32fb9b6e23d2d4395b1cb339f9a19e5ff6e7429019fcab9390c1cc2619dd8e38"
+   },
+   "n20degC/611_Mixed7_parsed.csv": {
+    "path": "n20degC/611_Mixed7_parsed.csv",
+    "sha256": "c8b9a02253777af607010ffa35397327eb76b33028dfcee123fe2cb1bbc4d26e"
+   },
+   "n20degC/611_Mixed8_parsed.csv": {
+    "path": "n20degC/611_Mixed8_parsed.csv",
+    "sha256": "244bbd996c8bf00034f52939ff938cbd970c084a1ef0cd3e0aa698a29f3d46bc"
+   }
+  }
+ },
+ "panasonic_18650pf": {
+  "source": "https://doi.org/10.17632/wykht8y7tg.1",
+  "license": "CC BY 4.0",
+  "base_url": "https://raw.githubusercontent.com/fededc88/Panasonic-18650PF-Data/6d720489c9b5b95624e448d44e8e2c0e48bdacaf/",
+  "files": {
+   "25degC/03-11-17_08.47 25degC_5Pulse_HPPC_Pan18650PF.mat": {
+    "path": "Panasonic 18650PF Data/25degC/5 pulse disch/03-11-17_08.47 25degC_5Pulse_HPPC_Pan18650PF.mat",
+    "sha256": "21f5d94812f5059bc484ce44cccf1485c3b0dc02e36f36d80f9d24173ac1a8e6"
+   },
+   "25degC/05-08-17_13.26 C20 OCV Test_C20_25dC.mat": {
+    "path": "Panasonic 18650PF Data/25degC/C20 OCV and 1C discharge tests_start_of_tests/05-08-17_13.26 C20 OCV Test_C20_25dC.mat",
+    "sha256": "c52c1941bc6ef8897578efea5316521297a05d5f6c042d07e66003bd5427f7fa"
+   },
+   "25degC/03-18-17_02.17 25degC_Cycle_1_Pan18650PF.mat": {
+    "path": "Panasonic 18650PF Data/25degC/Drive cycles/03-18-17_02.17 25degC_Cycle_1_Pan18650PF.mat",
+    "sha256": "2926d32c3790062a5b29eeb5fdde7a580ae4d09b7a50b4ee9951ae5a42f24e28"
+   },
+   "25degC/03-19-17_03.25 25degC_Cycle_2_Pan18650PF.mat": {
+    "path": "Panasonic 18650PF Data/25degC/Drive cycles/03-19-17_03.25 25degC_Cycle_2_Pan18650PF.mat",
+    "sha256": "9e716ba5040ead435bec2c3d382c87db1b8f7580ea262e2d8613bc109e3e67ea"
+   },
+   "25degC/03-19-17_09.07 25degC_Cycle_3_Pan18650PF.mat": {
+    "path": "Panasonic 18650PF Data/25degC/Drive cycles/03-19-17_09.07 25degC_Cycle_3_Pan18650PF.mat",
+    "sha256": "e7623286ed0f3269021141e2efdba95eb648a68e725d2c63520ce693623511fb"
+   },
+   "25degC/03-19-17_14.31 25degC_Cycle_4_Pan18650PF.mat": {
+    "path": "Panasonic 18650PF Data/25degC/Drive cycles/03-19-17_14.31 25degC_Cycle_4_Pan18650PF.mat",
+    "sha256": "5623114bb567a4afd9ffc5167a8d3961682d5d332030d070e735659c18082895"
+   },
+   "25degC/03-20-17_01.43 25degC_US06_Pan18650PF.mat": {
+    "path": "Panasonic 18650PF Data/25degC/Drive cycles/03-20-17_01.43 25degC_US06_Pan18650PF.mat",
+    "sha256": "c12a57f8fa2bfcb7fcd30f243781390e1567acb369da647e6bdc08885deb0ac4"
+   },
+   "25degC/03-20-17_05.56 25degC_HWFTa_Pan18650PF.mat": {
+    "path": "Panasonic 18650PF Data/25degC/Drive cycles/03-20-17_05.56 25degC_HWFTa_Pan18650PF.mat",
+    "sha256": "333d23b6eb7615d673190ee77d74e54f76ddbdc2b607eae6d1dd57ef6ed0e77b"
+   },
+   "25degC/03-20-17_19.27 25degC_HWFTb_Pan18650PF.mat": {
+    "path": "Panasonic 18650PF Data/25degC/Drive cycles/03-20-17_19.27 25degC_HWFTb_Pan18650PF.mat",
+    "sha256": "ecb2fe03608f26ea03b3d8520f86ad1eb51f7d358a97b290467afebc885af325"
+   },
+   "25degC/03-21-17_00.29 25degC_UDDS_Pan18650PF.mat": {
+    "path": "Panasonic 18650PF Data/25degC/Drive cycles/03-21-17_00.29 25degC_UDDS_Pan18650PF.mat",
+    "sha256": "cb9d830727474c17a8eb624bfd16bbf1f4c306c8d32f831ed58ccdb820f0376a"
+   },
+   "25degC/03-21-17_09.38 25degC_LA92_Pan18650PF.mat": {
+    "path": "Panasonic 18650PF Data/25degC/Drive cycles/03-21-17_09.38 25degC_LA92_Pan18650PF.mat",
+    "sha256": "808e837526a8c319b9ea5c63466205de900eab6d708445318e9db0a082fe6f31"
+   },
+   "25degC/03-21-17_16.27 25degC_NN_Pan18650PF.mat": {
+    "path": "Panasonic 18650PF Data/25degC/Drive cycles/03-21-17_16.27 25degC_NN_Pan18650PF.mat",
+    "sha256": "972a98f2fc86307dbcf9c3c9300ff7650bb6bb25943c245d789bce09e889630c"
+   },
+   "10degC/03-27-17_09.06 10degC_5Pulse_HPPC_Pan18650PF.mat": {
+    "path": "10degC/5 pulse test/03-27-17_09.06 10degC_5Pulse_HPPC_Pan18650PF.mat",
+    "sha256": "9916ab97e0ea0bac54bed89695e8f638e24302b22633deceee2f77beb5f1e07b"
+   },
+   "10degC/03-27-17_09.06 10degC_HWFET_Pan18650PF.mat": {
+    "path": "10degC/Drive Cycles/03-27-17_09.06 10degC_HWFET_Pan18650PF.mat",
+    "sha256": "f37d7b28acbdf8d68d63a50cd5359eb5a37ba755a939007ccd21fa276207d4cd"
+   },
+   "10degC/03-27-17_09.06 10degC_LA92_Pan18650PF.mat": {
+    "path": "10degC/Drive Cycles/03-27-17_09.06 10degC_LA92_Pan18650PF.mat",
+    "sha256": "fa07e78f300ec15d58e110675268c1ca9c20a606526330b3b2d0ec40b1e15c9c"
+   },
+   "10degC/03-27-17_09.06 10degC_NN_Pan18650PF.mat": {
+    "path": "10degC/Drive Cycles/03-27-17_09.06 10degC_NN_Pan18650PF.mat",
+    "sha256": "1fdb4734379eb58b92f9a167e93b4022e9914f482ad294c4549375b88caf2125"
+   },
+   "10degC/03-27-17_09.06 10degC_UDDS_Pan18650PF.mat": {
+    "path": "10degC/Drive Cycles/03-27-17_09.06 10degC_UDDS_Pan18650PF.mat",
+    "sha256": "971ac1c69feeb81e1f469b6385044660df13cc200f78d204d26ef0f70a7f35bb"
+   },
+   "10degC/03-27-17_09.06 10degC_US06_Pan18650PF.mat": {
+    "path": "10degC/Drive Cycles/03-27-17_09.06 10degC_US06_Pan18650PF.mat",
+    "sha256": "7020ba0944112eb635430ceaddbe287576d06f55ee56840ac3c30feec65af7cd"
+   },
+   "10degC/03-28-17_12.51 10degC_Cycle_1_Pan18650PF.mat": {
+    "path": "10degC/Drive Cycles/03-28-17_12.51 10degC_Cycle_1_Pan18650PF.mat",
+    "sha256": "a90db19e0336657d808e8238e705030dd0b68aeaa4f3b5b523c13e95b074bc24"
+   },
+   "10degC/03-28-17_18.18 10degC_Cycle_2_Pan18650PF.mat": {
+    "path": "10degC/Drive Cycles/03-28-17_18.18 10degC_Cycle_2_Pan18650PF.mat",
+    "sha256": "0d256045162ad5be8ee23b11a331d1646bce92562e266b3270aca42397894d33"
+   },
+   "10degC/04-05-17_17.04 10degC_Cycle_3_Pan18650PF.mat": {
+    "path": "10degC/Drive Cycles/04-05-17_17.04 10degC_Cycle_3_Pan18650PF.mat",
+    "sha256": "aec8445ad51a676cc1451444cd14f9aca62d6355b2fcb1c0b54d3e61655fb769"
+   },
+   "10degC/04-05-17_22.50 10degC_Cycle_4_Pan18650PF.mat": {
+    "path": "10degC/Drive Cycles/04-05-17_22.50 10degC_Cycle_4_Pan18650PF.mat",
+    "sha256": "79a6fd2ab41341003f8c4a6451258bab7d29430fabb1b71a01298fd88edfb799"
+   },
+   "0degC/05-20-17_10.44 0degC_5pulse_HPPC_Pan18650PF.mat": {
+    "path": "0degC/5 pulse/05-20-17_10.44 0degC_5pulse_HPPC_Pan18650PF.mat",
+    "sha256": "c887b5837935a101802c4f99ff7a6a594d630dcc92ffcdcf0a15319793c9fe39"
+   },
+   "0degC/05-30-17_12.56 0degC_Cycle_1_Pan18650PF.mat": {
+    "path": "0degC/Drive cycles/05-30-17_12.56 0degC_Cycle_1_Pan18650PF.mat",
+    "sha256": "b40c5d6cb7ee52b22e140f7b9fa22fd1ca03fe6c998edaa4ad54cad1786efaa1"
+   },
+   "0degC/05-30-17_20.16 0degC_Cycle_2_Pan18650PF.mat": {
+    "path": "0degC/Drive cycles/05-30-17_20.16 0degC_Cycle_2_Pan18650PF.mat",
+    "sha256": "c3329eae2d18622cfc2a0aeb3b4c64bd6e426ad782166b4e6e452d7fd0d4c3e5"
+   },
+   "0degC/06-01-17_10.36 0degC_LA92_Pan18650PF.mat": {
+    "path": "0degC/Drive cycles/06-01-17_10.36 0degC_LA92_Pan18650PF.mat",
+    "sha256": "3225340cb1a3b8ef2527c703b71953ff7e47b853bf2442b9eb0185e37c5d7e4a"
+   },
+   "0degC/06-01-17_10.36 0degC_NN_Pan18650PF.mat": {
+    "path": "0degC/Drive cycles/06-01-17_10.36 0degC_NN_Pan18650PF.mat",
+    "sha256": "697d8d0a1a79fceb1eb6e52609de815bcbceaf8bc336242f245ac4fda601522c"
+   },
+   "0degC/06-01-17_15.36 0degC_Cycle_3_Pan18650PF.mat": {
+    "path": "0degC/Drive cycles/06-01-17_15.36 0degC_Cycle_3_Pan18650PF.mat",
+    "sha256": "6a37121c2ab6d7794dcb502b01e97aa1de1ca3f3ee6d0a628b56f2f96cb5de9c"
+   },
+   "0degC/06-01-17_22.03 0degC_Cycle_4_Pan18650PF.mat": {
+    "path": "0degC/Drive cycles/06-01-17_22.03 0degC_Cycle_4_Pan18650PF.mat",
+    "sha256": "56f0ee7bd700df37cb272e8bafbb8618add3a324ad351199d59f596ea5c2be49"
+   },
+   "0degC/06-02-17_04.58 0degC_US06_Pan18650PF.mat": {
+    "path": "0degC/Drive cycles/06-02-17_04.58 0degC_US06_Pan18650PF.mat",
+    "sha256": "03707d28515c2d83ebcf9f29d52246c76706384b6846fd6a1adade88b624038e"
+   },
+   "0degC/06-02-17_10.43 0degC_HWFET_Pan18650PF.mat": {
+    "path": "0degC/Drive cycles/06-02-17_10.43 0degC_HWFET_Pan18650PF.mat",
+    "sha256": "63e95c5d0c1c071f77137ad4518c1550845f20f9acded0440b8a34a8ce77927c"
+   },
+   "0degC/06-02-17_17.14 0degC_UDDS_Pan18650PF.mat": {
+    "path": "0degC/Drive cycles/06-02-17_17.14 0degC_UDDS_Pan18650PF.mat",
+    "sha256": "f43128fcacbd3f2c65955e02a0431be32addd1c0c847677cbe30e9d9054c6aa5"
+   }
   }
  }
 }

@@ -1,0 +1,139 @@
+"""python -m sbms_bench {fetch,fit,test,all}"""
+
+from __future__ import annotations
+
+import argparse
+import json
+
+import numpy as np
+
+from . import datasets, evaluate, export
+from .core import ROOT, CellModel
+from .identify import fit_cell
+
+PARAMS = ROOT / "params"
+RESULTS = ROOT / "results"
+
+# The role of every LG drive trip, fixed before the test trips were looked at.
+FIT = ("Mixed1", "Mixed2")
+TUNE = ("Mixed3", "Mixed4")
+CALIBRATE = ("Mixed5", "Mixed6", "Mixed7", "Mixed8")
+TEST = datasets.STANDARD
+
+
+def _groups(trips, group_names, fit_names, shared_c20=None):
+    by = {(t.group, t.name): t for t in trips}
+    kind = {(t.group, t.kind): t for t in trips}
+    return [
+        (
+            [by[g, n] for n in fit_names],
+            [kind[g, "hppc"]],
+            shared_c20 or kind[g, "c20"],
+        )
+        for g in group_names
+    ]
+
+
+def fit() -> None:
+    PARAMS.mkdir(exist_ok=True)
+    report = {}
+    lg = datasets.lg_trips()
+    pan = datasets.panasonic_trips()
+    c20 = next(t for t in pan if t.kind == "c20")
+    for name, groups, q in (
+        ("lg_hg2", _groups(lg, datasets.LG_GROUPS, FIT), 3.0),
+        (
+            "panasonic_18650pf",
+            _groups(pan, datasets.PANASONIC_GROUPS, ("Cycle_1", "Cycle_2"), c20),
+            2.9,
+        ),
+    ):
+        model, fits = fit_cell(groups, q)
+        model.save(PARAMS / f"{name}.json")
+        shape = fits[0].fit.shape
+        report[name] = {
+            "tau1_s": shape.tau1,
+            "tau2_s": shape.tau2,
+            "activation_k": shape.activation_k,
+            "held_out_voltage_rmse_mv": {
+                g[0][0].group: round(1000 * f.held_out_rmse_v, 2)
+                for g, f in zip(groups, fits, strict=True)
+            },
+        }
+        print(name, json.dumps(report[name]))
+    RESULTS.mkdir(exist_ok=True)
+    (RESULTS / "fit.json").write_text(json.dumps(report, indent=1) + "\n")
+
+
+def test() -> None:
+    lg = datasets.lg_trips()
+    pan = datasets.panasonic_trips()
+    lg_model = CellModel.load(PARAMS / "lg_hg2.json")
+    pan_model = CellModel.load(PARAMS / "panasonic_18650pf.json")
+    calibration = [t for t in lg if t.name in CALIBRATE]
+    sets = {
+        "lg_test": (lg_model, [t for t in lg if t.kind == "standard"]),
+        "panasonic_transfer": (pan_model, [t for t in pan if t.kind == "standard"]),
+    }
+    report: dict = {"calibration_trips": len(calibration), "bands": {}}
+    for method in evaluate.METHODS:
+        band = capacity_band = None
+        if method != "coulomb":
+            cal = evaluate.run_all(lg_model, calibration, method, "field")
+            band = evaluate.conformal_factor(evaluate.grid(cal, lambda r: r.score))
+            capacity_band = evaluate.conformal_factor(
+                evaluate.grid(cal, lambda r: r.capacity_score)
+            )
+            report["bands"][method] = {"soc": band, "capacity": capacity_band}
+        for set_name, (model, trips) in sets.items():
+            for scenario in evaluate.SCENARIOS:
+                res = evaluate.run_all(model, trips, method, scenario)
+                block = evaluate.summarise(res, band, capacity_band)
+                block["by_group"] = {
+                    g: {
+                        k: v
+                        for k, v in evaluate.summarise(
+                            [r for r in res if r[0].group == g], band, capacity_band
+                        ).items()
+                        if k
+                        in (
+                            "trips",
+                            "soc_rmse_pct",
+                            "half_width_pct",
+                            "trip_coverage_pct",
+                        )
+                    }
+                    for g in dict.fromkeys(t.group for t in trips)
+                }
+                report.setdefault(set_name, {}).setdefault(scenario, {})[method] = block
+    RESULTS.mkdir(exist_ok=True)
+    text = json.dumps(_rounded(report), indent=1)
+    (RESULTS / "benchmark.json").write_text(text + "\n")
+    bands = report["bands"]["sbms"]
+    export.write_header(lg_model, bands, PARAMS / "lg_hg2.h")
+    export.write_tables(report, RESULTS / "tables.md")
+    print((RESULTS / "tables.md").read_text())
+
+
+def _rounded(x):
+    if isinstance(x, dict):
+        return {k: _rounded(v) for k, v in x.items()}
+    if isinstance(x, list):
+        return [_rounded(v) for v in x]
+    return round(x, 3) if isinstance(x, float | np.floating) else x
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(prog="sbms_bench")
+    parser.add_argument("command", choices=("fetch", "fit", "test", "all"))
+    command = parser.parse_args().command
+    if command in ("fetch", "all"):
+        datasets.fetch()
+    if command in ("fit", "all"):
+        fit()
+    if command in ("test", "all"):
+        test()
+
+
+if __name__ == "__main__":
+    main()

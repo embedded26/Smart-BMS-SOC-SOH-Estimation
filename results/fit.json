@@ -1,0 +1,25 @@
+{
+ "lg_hg2": {
+  "tau1_s": 40.0,
+  "tau2_s": 1280.0,
+  "activation_k": 4500.0,
+  "held_out_voltage_rmse_mv": {
+   "25degC": 10.06,
+   "40degC": 7.63,
+   "10degC": 12.46,
+   "0degC": 15.67,
+   "n10degC": 24.72,
+   "n20degC": 41.5
+  }
+ },
+ "panasonic_18650pf": {
+  "tau1_s": 20.0,
+  "tau2_s": 1280.0,
+  "activation_k": 2500.0,
+  "held_out_voltage_rmse_mv": {
+   "25degC": 16.15,
+   "10degC": 15.17,
+   "0degC": 95.98
+  }
+ }
+}

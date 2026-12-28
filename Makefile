@@ -1,5 +1,6 @@
 CC      ?= cc
 PYTHON  ?= python3
+export OPENBLAS_NUM_THREADS = 1
 BUILD   ?= build
 WARN     = -Wall -Wextra -Wpedantic -Wconversion -Wdouble-promotion -Wshadow \
            -Werror

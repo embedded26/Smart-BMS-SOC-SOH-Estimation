@@ -59,7 +59,9 @@ class Config(ct.Structure):
             "sigma_rho",
             "walk_rho",
             "walk_kappa",
-            "walk_polarisation",
+            "polarisation_error",
+            "prior_current_a",
+            "load_error",
             "model_error_length",
             "soc_band",
             "capacity_band",
@@ -90,6 +92,7 @@ ESTIMATE = np.dtype(
         ("dominant", "i4"),
         ("nis", "f4"),
         ("coasted", "u4"),
+        ("reopened", "u4"),
     ]
 )
 
@@ -106,6 +109,8 @@ class State(ct.Structure):
         ("n_cov", (_F * NX) * NX),
         ("nis", _F),
         ("coasted", ct.c_uint32),
+        ("started", ct.c_uint32),
+        ("reopened", ct.c_uint32),
         ("model", ct.POINTER(_Model)),
         ("cfg", Config),
     ]

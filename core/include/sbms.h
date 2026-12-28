@@ -75,11 +75,17 @@ typedef struct {
     float sigma_current_offset;  /* A                                     */
     float sigma_current_gain;    /* relative                              */
     float sigma_voltage_offset;  /* V, added to the voltage-model error   */
-    float sigma_voltage_noise;   /* V, white, per sample                  */
+    float sigma_voltage_noise;   /* V per sample. Mostly fast model error,
+                                    far above the ADC noise               */
     float sigma_rho;             /* initial, log resistance               */
     float walk_rho;              /* per sqrt(hour)                        */
     float walk_kappa;            /* per sqrt(hour)                        */
-    float walk_polarisation;     /* V per sqrt(second)                    */
+    float polarisation_error;    /* of each polarisation voltage, as a
+                                    fraction of its steady-state value    */
+    float prior_current_a;       /* typical current just before the start;
+                                    0 if the cell is known to be rested   */
+    float load_error;            /* fast model error as a fraction of the
+                                    voltage drop under load               */
     float model_error_length;    /* SOC change that decorrelates the
                                     voltage-model error                   */
     float soc_band;              /* calibrated multiplier for the SOC band */
@@ -95,6 +101,8 @@ typedef struct {
     float n_cov[SBMS_NX][SBMS_NX];             /* white-noise part         */
     float nis;                                 /* smoothed surprise, ~<=1  */
     uint32_t coasted;                          /* consecutive samples      */
+    uint32_t started;
+    uint32_t reopened;                         /* times the band was reset */
     const sbms_model_t *model;
     sbms_config_t cfg;
 } sbms_t;
@@ -108,9 +116,13 @@ typedef struct {
     sbms_cause_t dominant;
     float nis;
     uint32_t coasted;
+    uint32_t reopened;
 } sbms_estimate_t;
 
-/* Reasonable starting values; replace with your sensor's datasheet limits. */
+/*
+ * Filter settings as tuned in docs/results.md. Replace the sigma_current_* and
+ * sigma_voltage_offset values with the limits of your own sensor.
+ */
 void sbms_default_config(sbms_config_t *cfg);
 
 /*

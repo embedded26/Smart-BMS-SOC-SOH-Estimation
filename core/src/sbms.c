@@ -23,6 +23,7 @@
 
 #define SLOPE_MIN 0.02f    /* V per unit SOC, for inverting the OCV curve */
 #define NIS_SAMPLES 64.0f
+#define NIS_LIMIT 9.0f     /* mean squared surprise that ends trust */
 
 static float clampf(float x, float lo, float hi)
 {
@@ -195,12 +196,14 @@ void sbms_default_config(sbms_config_t *cfg)
     cfg->sigma_current_offset = 0.010f;
     cfg->sigma_current_gain = 0.003f;
     cfg->sigma_voltage_offset = 0.002f;
-    cfg->sigma_voltage_noise = 0.005f;
+    cfg->sigma_voltage_noise = 0.100f;
     cfg->sigma_rho = 0.2f;
-    cfg->walk_rho = 0.1f;
+    cfg->walk_rho = 0.2f;
     cfg->walk_kappa = 0.0f;
-    cfg->walk_polarisation = 0.0005f;
-    cfg->model_error_length = 0.1f;
+    cfg->polarisation_error = 0.05f;
+    cfg->prior_current_a = 0.0f;
+    cfg->load_error = 0.4f;
+    cfg->model_error_length = 0.05f;
     cfg->soc_band = 2.0f;
     cfg->capacity_band = 2.0f;
 }
@@ -219,7 +222,8 @@ static bool config_valid(const sbms_config_t *c)
            non_negative(c->sigma_voltage_noise) &&
            c->sigma_voltage_noise > 0.0f && non_negative(c->sigma_rho) &&
            non_negative(c->walk_rho) && non_negative(c->walk_kappa) &&
-           non_negative(c->walk_polarisation) &&
+           non_negative(c->polarisation_error) &&
+           non_negative(c->prior_current_a) && non_negative(c->load_error) &&
            non_negative(c->model_error_length) &&
            c->model_error_length > 0.0f && non_negative(c->soc_band) &&
            non_negative(c->capacity_band);
@@ -299,11 +303,10 @@ sbms_status_t sbms_init_from_rest(sbms_t *e, const sbms_model_t *model,
 
     /* This SOC is wrong *because of* the voltage-model error, so it is booked
      * under that cause and correlated with it. The filter therefore knows that
-     * further readings at the same SOC repeat the same evidence. */
+     * further readings at the same SOC repeat the same evidence. Fast
+     * mismatch is absent at rest, so sigma_voltage_noise is not added. */
     e->b_cross[SBMS_Z] = sigma_b / slope;
     e->b_cov[SBMS_Z][SBMS_Z] = e->b_cross[SBMS_Z] * e->b_cross[SBMS_Z];
-    const float noise = cfg->sigma_voltage_noise / slope;
-    e->n_cov[SBMS_Z][SBMS_Z] = noise * noise;
     return SBMS_OK;
 }
 
@@ -324,11 +327,22 @@ static void predict(sbms_t *e, float i_a, temp_pos_t tp, float dt_s)
     const float r2 =
         by_temp_soc(m, m->r2_ohm, m->n_par, tp, z, false, NULL);
 
+    if (e->started == 0u) {
+        /* Switched on under load: the polarisation is there but unknown. */
+        const float v1 = r1 * c->prior_current_a;
+        const float v2 = r2 * c->prior_current_a;
+        e->n_cov[SBMS_V1][SBMS_V1] += v1 * v1;
+        e->n_cov[SBMS_V2][SBMS_V2] += v2 * v2;
+        e->started = 1u;
+    }
+
     transition_t f;
     f.a1 = expf(-dt_s / by_temp(m, m->tau1_s, tp));
     f.a2 = expf(-dt_s / by_temp(m, m->tau2_s, tp));
-    f.d1 = (1.0f - f.a1) * scale * r1 * i0 * asinhf(i_a / i0);
-    f.d2 = (1.0f - f.a2) * scale * r2 * i_a;
+    const float drive1 = scale * r1 * i0 * asinhf(i_a / i0);
+    const float drive2 = scale * r2 * i_a;
+    f.d1 = (1.0f - f.a1) * drive1;
+    f.d2 = (1.0f - f.a2) * drive2;
     f.dz = i_a * full;
 
     /* At 10 mA and 10 Hz one SOC increment is about the size of a float's
@@ -358,9 +372,10 @@ static void predict(sbms_t *e, float i_a, temp_pos_t tp, float dt_s)
 
     congruence_f(&f, e->n_cov);
     const float hours = dt_s / 3600.0f;
-    const float qv = c->walk_polarisation * c->walk_polarisation * dt_s;
-    e->n_cov[SBMS_V1][SBMS_V1] += qv;
-    e->n_cov[SBMS_V2][SBMS_V2] += qv;
+    const float q1 = c->polarisation_error * drive1;
+    const float q2 = c->polarisation_error * drive2;
+    e->n_cov[SBMS_V1][SBMS_V1] += (1.0f - f.a1 * f.a1) * q1 * q1;
+    e->n_cov[SBMS_V2][SBMS_V2] += (1.0f - f.a2 * f.a2) * q2 * q2;
     e->n_cov[SBMS_RHO][SBMS_RHO] += c->walk_rho * c->walk_rho * hours;
     e->n_cov[SBMS_KAPPA][SBMS_KAPPA] += c->walk_kappa * c->walk_kappa * hours;
 }
@@ -380,8 +395,13 @@ static void correct(sbms_t *e, float i_a, float v_v, temp_pos_t tp)
     h.rho = drop;
 
     const float sigma_b = model_sigma(e, tp, z);
-    const float r = e->cfg.sigma_voltage_noise * e->cfg.sigma_voltage_noise;
-    const float innovation = v_v - (ocv + drop + x[SBMS_V1] + x[SBMS_V2]);
+    const float under_load = drop + x[SBMS_V1] + x[SBMS_V2];
+    const float innovation = v_v - (ocv + under_load);
+
+    /* Fast mismatch grows with load, so a sample taken at rest counts more. */
+    const float load = e->cfg.load_error * under_load;
+    const float r =
+        e->cfg.sigma_voltage_noise * e->cfg.sigma_voltage_noise + load * load;
 
     /* pht = P H' - cov(e, sigma_b * beta), with P summed over all causes. */
     float pht[NX];
@@ -437,6 +457,18 @@ static void correct(sbms_t *e, float i_a, float v_v, temp_pos_t tp)
     x[SBMS_RHO] = clampf(x[SBMS_RHO], -RHO_ABS_MAX, RHO_ABS_MAX);
     x[SBMS_KAPPA] = clampf(x[SBMS_KAPPA], KAPPA_MIN, KAPPA_MAX);
     e->nis += (innovation * innovation / s - e->nis) / NIS_SAMPLES;
+
+    /* A lasting mismatch this large contradicts the claimed uncertainty,
+     * typically after a start that was several sigma off. A linear filter
+     * would call it model error forever. Admit that the SOC itself may be
+     * wrong by as much as the mismatch implies, and let the data decide. */
+    if (e->nis > NIS_LIMIT) {
+        const float gap = innovation / (h.z > SLOPE_MIN ? h.z : SLOPE_MIN);
+        const float open = clampf(fabsf(gap), 0.02f, 0.3f);
+        e->n_cov[SBMS_Z][SBMS_Z] += open * open;
+        e->nis = 1.0f;
+        e->reopened++;
+    }
 }
 
 sbms_status_t sbms_step(sbms_t *e, float current_a, float voltage_v,
@@ -507,6 +539,7 @@ void sbms_get(const sbms_t *e, sbms_estimate_t *out)
     out->resistance_scale = expf(e->x[SBMS_RHO]);
     out->nis = e->nis;
     out->coasted = e->coasted;
+    out->reopened = e->reopened;
 }
 
 const char *sbms_cause_name(sbms_cause_t cause)

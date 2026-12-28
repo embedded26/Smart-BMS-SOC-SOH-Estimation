@@ -16,6 +16,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
+from scipy.io import loadmat
 
 from .core import ROOT
 
@@ -66,22 +67,25 @@ def fetch(verbose: bool = True) -> None:
     """Download whatever is missing and verify every file."""
     manifest = json.loads(MANIFEST.read_text())
 
-    def one(job: tuple[str, str, str, str]) -> str | None:
-        cell, base, name, digest = job
-        path = DATA / cell / name
+    def one(job: tuple[Path, str, str]) -> str | None:
+        path, url, digest = job
         if not (path.exists() and _sha256(path) == digest):
             path.parent.mkdir(parents=True, exist_ok=True)
-            with urllib.request.urlopen(base + urllib.parse.quote(name)) as r:
-                path.write_bytes(r.read())
+            with urllib.request.urlopen(url) as response:
+                path.write_bytes(response.read())
             if _sha256(path) != digest:
                 path.unlink()
-                return name
+                return path.name
         return None
 
     jobs = [
-        (cell, entry["base_url"], name, digest)
+        (
+            DATA / cell / name,
+            entry["base_url"] + urllib.parse.quote(item["path"]),
+            item["sha256"],
+        )
         for cell, entry in manifest.items()
-        for name, digest in entry["files"].items()
+        for name, item in entry["files"].items()
     ]
     with ThreadPoolExecutor(6) as pool:
         bad = [name for name in pool.map(one, jobs) if name]
@@ -150,4 +154,59 @@ def lg_trips(root: Path | None = None) -> list[Trip]:
                     float(v[0]),
                 )
             )
+    return trips
+
+
+PANASONIC_GROUPS = ("25degC", "10degC", "0degC")
+PANASONIC_KINDS = {
+    "Cycle_1": "mixed",
+    "Cycle_2": "mixed",
+    "5pulse_HPPC": "hppc",
+    "Test_C20": "c20",
+}
+
+
+def panasonic_trips(root: Path | None = None) -> list[Trip]:
+    """Recordings from before the cell aged noticeably (March to June 2017).
+
+    Only one C/20 test exists, at 25 degC in May, so its capacity is used for
+    all three temperatures. Later campaigns are left out: the cell lost about
+    13 % of its 1C capacity by July and no reference exists in between.
+    """
+    root = root or DATA / "panasonic_18650pf"
+    raw = {}
+    for path in sorted(root.glob("*/*.mat")):
+        mat = loadmat(path, simplify_cells=True)
+        rec = next(v for k, v in mat.items() if not k.startswith("__"))
+        cols = ("Time", "Voltage", "Ah", "Battery_Temp_degC")
+        raw[path] = [np.asarray(rec[c], dtype=float) for c in cols]
+    c20_path = next(p for p in raw if "Test_C20" in p.name)
+    c20_ah = raw[c20_path][2]
+    q = float(c20_ah[: c20_ah.argmin() + 1].max() - c20_ah.min())
+    trips = []
+    for path, (t, v, ah, temp) in raw.items():
+        kind = next(
+            (k for s, k in PANASONIC_KINDS.items() if s.lower() in path.name.lower()),
+            "standard",
+        )
+        if kind in ("hppc", "c20"):
+            end = int(ah.argmin()) + 1
+            t, v, ah, temp = t[:end], v[:end], ah[:end], temp[:end]
+        current, volts, temp_1, used = to_1hz(t, v, ah, temp)
+        name = path.stem.split("degC_", 1)[-1].removesuffix("_Pan18650PF")
+        trips.append(
+            Trip(
+                "Panasonic 18650PF",
+                "C20" if kind == "c20" else name,
+                path.parent.name,
+                kind,
+                current,
+                volts,
+                temp_1,
+                np.full(len(current), STEP_S),
+                1.0 + used / q,
+                q,
+                float(v[0]),
+            )
+        )
     return trips

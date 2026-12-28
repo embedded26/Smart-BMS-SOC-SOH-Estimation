@@ -7,8 +7,12 @@ about that: it runs one textbook Schmidt-Kalman filter on the augmented state
 
 import numpy as np
 import pytest
-
 from sbms_bench.core import NX, CellModel, Estimator, default_config
+
+
+def small_noise_config():
+    # A small per-sample noise is the harder case for single precision.
+    return default_config().replace(sigma_voltage_noise=0.005, load_error=0.2)
 
 
 def make_model() -> CellModel:
@@ -79,7 +83,8 @@ class Reference:
         phi = np.exp(-abs(x[4] * i * full) / c.model_error_length)
         f[9, 9] = phi
         q = np.zeros(10)
-        q[1] = q[2] = c.walk_polarisation**2 * dt
+        q[1] = (1 - a1**2) * (c.polarisation_error * d1 / (1 - a1)) ** 2
+        q[2] = (1 - a2**2) * (c.polarisation_error * d2 / (1 - a2)) ** 2
         q[3] = c.walk_rho**2 * dt / 3600
         q[4] = c.walk_kappa**2 * dt / 3600
         q[9] = 1 - phi**2
@@ -94,7 +99,7 @@ class Reference:
         sb = np.hypot(self.look(m.sigma_v, x[0], t)[0], c.sigma_voltage_offset)
         # e = estimate - truth, so beta enters the innovation with minus sign.
         h = np.array([slope, 1, 1, drop, 0, 0, 0, 0, 0, -sb])
-        r = c.sigma_voltage_noise**2
+        r = c.sigma_voltage_noise**2 + (c.load_error * (drop + x[1] + x[2])) ** 2
         s = h @ p @ h + r
         k = p @ h / s
         k[NX:] = 0
@@ -141,7 +146,7 @@ def simulate(model, cfg, rng, n, temp=25.0):
 @pytest.mark.parametrize("temp", [0.0, 10.0, 25.0])
 def test_matches_independent_reference(temp):
     model = make_model()
-    cfg = default_config().replace(walk_kappa=0.01, sigma_current_offset=0.05)
+    cfg = small_noise_config().replace(walk_kappa=0.01, sigma_current_offset=0.05)
     est = Estimator(model, cfg)
     est.init(0.85, 0.08)
     ref = Reference(model, cfg, 0.85, 0.08)
@@ -160,7 +165,9 @@ def test_matches_independent_reference(temp):
 def test_sigma_is_honest_when_assumptions_hold():
     """Normalised errors over many simulated cells must have variance near 1."""
     model = make_model()
-    cfg = default_config().replace(walk_rho=0.0, walk_polarisation=0.0)
+    cfg = small_noise_config().replace(
+        walk_rho=0.0, polarisation_error=0.0, load_error=0.0
+    )
     rng = np.random.default_rng(7)
     scores = []
     for _ in range(60):
