@@ -15,8 +15,8 @@ all: $(BUILD)/libsbms.so
 $(BUILD):
 	mkdir -p $@
 
-$(BUILD)/libsbms.so: $(SRC) $(HDR) | $(BUILD)
-	$(CC) $(CSTD) $(CFLAGS) -fPIC -shared $(SRC) -o $@ -lm
+$(BUILD)/libsbms.so: $(SRC) $(HDR) bench/batch.c | $(BUILD)
+	$(CC) $(CSTD) $(CFLAGS) -fPIC -shared $(SRC) bench/batch.c -o $@ -lm
 
 $(BUILD)/test_sbms: core/test/test_sbms.c $(SRC) $(HDR) | $(BUILD)
 	$(CC) $(CSTD) $(CFLAGS) core/test/test_sbms.c $(SRC) -o $@ -lm
