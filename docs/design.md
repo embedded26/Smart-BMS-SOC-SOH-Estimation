@@ -115,7 +115,8 @@ where that assumption is broken.
 |---|---|
 | Fit the cell model | HPPC, C/20, mixed cycles 1 and 2 |
 | Set `sigma_b` | mixed cycles 1 and 2, cross-fitted |
-| Calibrate `q` | mixed cycles 3 to 8 |
+| Choose filter settings | mixed cycles 3 and 4 (see revision 5) |
+| Calibrate `q` | mixed cycles 5 to 8 |
 | Report | UDDS, HWFET, LA92, US06. Run only after the rest is frozen |
 
 Primary cell: LG 18650HG2 (3 Ah, a common power-tool cell), -20 to 40 °C,
@@ -133,3 +134,24 @@ would put an error of several percent into the reference itself.
 
 Balancing, protection and cell-monitor drivers. Safety cut-offs must stay in
 hardware and never depend on this estimate.
+
+## Revisions
+
+All of these were made on the fitting and tuning trips, before the test trips were
+scored.
+
+1. **Fast model error added.** With only an SOC-correlated voltage error, short
+   mismatches under load were read as evidence about capacity, and capacity ran
+   away. Per-sample noise now grows with load (`load_error`).
+2. **Unknown polarisation at switch-on.** Starting mid-use with zero polarisation
+   made the field error several times larger. `prior_current_a` tells the filter
+   whether the cell was resting.
+3. **A way back from a bad start.** If the smoothed surprise stays above 9 (three
+   sigma), the SOC variance is reopened. It never fired on the reported trips and
+   is there for gross faults.
+4. **Temperature scaling inside a campaign.** Self-heating of 5 °C matters at
+   -20 °C, so resistances are fitted with an Arrhenius factor and exported on a
+   5 °C grid.
+5. **A separate tuning set.** Tuning on the fitting trips favoured an EKF with
+   inflated noise. Tuning on trips the cell model had not seen reversed that. The
+   baseline EKF is tuned the same way on the same trips.
