@@ -190,7 +190,7 @@ hardware and never depend on this estimate.
 
 ## Revisions
 
-All of these were made on the fitting and tuning trips, before the test trips were
+The first five were made on the fitting and tuning trips, before the test trips were
 scored.
 
 1. **Fast model error added.** With only an SOC-correlated voltage error, short
@@ -208,3 +208,11 @@ scored.
 5. **A separate tuning set.** Tuning on the fitting trips favoured an EKF with
    inflated noise. Tuning on trips the cell model had not seen reversed that. The
    baseline EKF is tuned the same way on the same trips.
+
+Made after the Samsung trips were scored:
+
+6. **Damaged recordings are left out.** Two files at 40 °C have rows that run backwards in
+   time and one has a gap in the driving. No setting was changed.
+7. **The self-correcting band missed its goal** (76 % against 90 %), and simple widening
+   did better at equal width. It stays as an optional module, because it can report that
+   a calibration does not fit. See [results](results.md#self-correcting-band).

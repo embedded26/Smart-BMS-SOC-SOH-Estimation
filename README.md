@@ -1,7 +1,7 @@
 # Smart BMS: state of charge with an honest error band
 
 Estimates the state of charge (SOC) and capacity of a lithium-ion cell, says how
-far off each number can be, and says **why**. The core is one C99 file for
+far off each number can be, and says **why**. The core is C99 for
 microcontrollers. The accuracy figures below come from public test data, and one
 command repeats them.
 
@@ -51,15 +51,27 @@ offset and 0.5 % gain error (one standard deviation each).
 With laboratory-grade sensors and a known full charge, the error is 1.0 % and the
 band ±2.4 %, with 91 % of trips inside.
 
-**What this does not show**
+**The calibration does not carry over to another cell.** The same settings and LG
+calibration on two other cells, field scenario, trips fully inside the band:
 
-- It is not more accurate than a well-tuned Kalman filter. The gain is a band
-  about 27 % narrower at the same coverage.
-- That gain **did not carry over to a second cell**. With the LG calibration, only
-  73–74 % of Panasonic trips stayed inside the band, while the tuned Kalman filter
-  with its wider band kept 85–90 %. Recalibrating on that cell
-  restored about 91 %, but in the field scenario the tuned Kalman filter was then
-  narrower (±8.5 % against ±10.1 %). Calibrate on your own cell.
+| Cell | This estimator | Tuned Kalman filter |
+|---|---|---|
+| Panasonic 18650PF, 22 trips | 74 % | 90 % |
+| Samsung 30T, 57 trips, untouched until the final run | **59 %** | 88 % |
+| Samsung 30T, calibrated on its own trips | 91 %, ±6.2 % | 91 %, ±6.6 % |
+
+So calibrate on your own cell. Without that, the tuned Kalman filter with its wider band
+is the safer choice.
+
+**What else to know**
+
+- It is not more accurate than a well-tuned Kalman filter. The gain is a narrower band
+  at the same coverage: 27 % on the LG cell and 7 % on the Samsung cell once each is
+  calibrated. On the Panasonic cell it was wider (±10.1 % against ±8.5 %).
+- An optional module, `sbms_audit`, lets a pack check its band after every full charge and
+  widen it. On the Samsung cell that raised 57 % to 76 %, short of the 90 % target, and
+  a fixed band of the same average width would have done better. Treat it as an alarm,
+  not as a substitute for calibration.
 - Cold is hard: at -20 °C the field band is ±13 %.
 - Everything ran on recorded data. No real pack or microcontroller has been used.
 
@@ -92,6 +104,7 @@ sbms_get(&cell, &now);       /* now.soc_low, now.soc_high, now.dominant ... */
 | Code | 4.3 kB, plus the C maths library |
 | Cell model in flash | 4.6 kB |
 | RAM per cell | 400 bytes, no heap |
+| Optional audit | 1.1 kB of code, 596 bytes of RAM per cell |
 | Stack in `sbms_step` | 208 bytes, plus the maths library |
 | Work per step | about 5,400 instructions, counted in QEMU |
 
@@ -108,7 +121,7 @@ Needs a C compiler, Python 3.11 or later, and about 500 MB of disk space.
 ```sh
 pip install -r requirements.txt
 make test                 # unit tests and a check against an independent filter
-make data benchmark       # fetch pinned data, fit, calibrate, test (a few minutes)
+make data benchmark       # fetch pinned data, fit, calibrate, test (about 5 minutes)
 make qemu                 # same tests and a replay on an emulated Cortex-M4
 ```
 
@@ -118,7 +131,7 @@ make qemu                 # same tests and a replay on an emulated Cortex-M4
 ## Layout
 
 ```
-core/       the estimator (one .c, one .h) and its unit tests
+core/       the estimator, the optional audit, and their unit tests
 bench/      data loading, model fit, scenarios, calibration, scoring
 params/     fitted cell models, as JSON and as a C header
 firmware/   start-up code and replay for the emulated Cortex-M4
@@ -135,6 +148,8 @@ The recordings are not part of this repository. They are used under CC BY 4.0:
   [doi:10.17632/cp3473x7xv.3](https://doi.org/10.17632/cp3473x7xv.3)
 - P. Kollmeyer. *Panasonic 18650PF Li-ion Battery Data*, v1.
   [doi:10.17632/wykht8y7tg.1](https://doi.org/10.17632/wykht8y7tg.1)
+- P. Kollmeyer, M. Skells. *Samsung INR21700 30T 3Ah Li-ion Battery Data*, v2.
+  [doi:10.17632/9xyvy2njj3.2](https://doi.org/10.17632/9xyvy2njj3.2)
 
 The fitted models in `params/` are derived from them. `make data` downloads from
 public GitHub mirrors, pinned to a commit and verified by SHA-256.

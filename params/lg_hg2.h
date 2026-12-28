@@ -5,6 +5,7 @@
 #include "sbms.h"
 
 #define LG_HG2_SOC_BAND 2.360f
+#define LG_HG2_AUDIT_SCORE 2.688f
 #define LG_HG2_CAPACITY_BAND 1.644f
 
 static const float lg_hg2_temp_c[13] = {

@@ -221,6 +221,16 @@ def panasonic_trips(root: Path | None = None) -> list[Trip]:
 SAMSUNG_GROUPS = ("40degC", "25degC", "10degC", "0degC", "-10degC", "-20degC")
 
 
+def intact(t: np.ndarray, ah: np.ndarray) -> bool:
+    """False if rows run backwards in time or a stretch of driving is missing.
+
+    Found after the first scoring, when two 40 degC trips showed impossible
+    errors. It removes mixed cycles 3, 4 and 5 of that campaign.
+    """
+    dt = np.diff(t)
+    return bool(np.all(dt > -1e-3) and np.all(np.abs(np.diff(ah))[dt > 5] < 0.03))
+
+
 def samsung_trips(root: Path | None = None) -> list[Trip]:
     """All six campaigns in recorded order, each drive with the charge after it."""
     root = root or DATA / "samsung_30t"
@@ -239,6 +249,8 @@ def samsung_trips(root: Path | None = None) -> list[Trip]:
             if kind:
                 end = int(ah.argmin()) + 1
                 t, v, ah, temp = t[:end], v[:end], ah[:end], temp[:end]
+            elif not intact(t, ah):
+                continue
             else:
                 kind = "standard" if name in STANDARD else "mixed"
             current, volts, temp_1, used = to_1hz(t, v, ah, temp)
