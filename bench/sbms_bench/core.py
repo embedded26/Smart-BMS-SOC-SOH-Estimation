@@ -116,6 +116,52 @@ class State(ct.Structure):
     ]
 
 
+AUDIT_POINTS = 32
+AUDIT_RESULTS = ("inside", "outside", "no trip", "no capacity", "unbalanced")
+
+
+class AuditConfig(ct.Structure):
+    _fields_ = [
+        (name, _F)
+        for name in (
+            "band",
+            "score",
+            "miss_rate",
+            "step",
+            "max_score",
+            "min_rest_temp_c",
+            "max_rest_soc",
+            "max_offset_a",
+        )
+    ]
+
+
+class _AuditPoint(ct.Structure):
+    _fields_ = [("ah", _F), ("soc", _F), ("sigma", _F), ("ms", ct.c_uint32)]
+
+
+class AuditState(ct.Structure):
+    """Mirror of sbms_audit_t."""
+
+    _fields_ = [
+        ("cfg", AuditConfig),
+        ("log_score", _F),
+        ("capacity_ah", _F),
+        ("current_offset_a", _F),
+        ("last_score", _F),
+        ("ah", _F),
+        ("ah_carry", _F),
+        ("ms", ct.c_uint32),
+        ("rest_ah", _F),
+        ("rest_soc", _F),
+        ("rest_ms", ct.c_uint32),
+        ("period_ms", ct.c_uint32),
+        ("due_ms", ct.c_uint32),
+        ("n", ct.c_int32),
+        ("log", _AuditPoint * AUDIT_POINTS),
+    ]
+
+
 def _load() -> ct.CDLL:
     path = os.environ.get("SBMS_LIB", str(ROOT / "build" / "libsbms.so"))
     lib = ct.CDLL(path)
@@ -133,6 +179,18 @@ def _load() -> ct.CDLL:
     lib.sbms_init_from_rest.argtypes = lib.sbms_init.argtypes
     lib.sbms_step.argtypes = [ct.POINTER(State), _F, _F, _F, _F]
     lib.sbms_batch.argtypes = [ct.POINTER(State), ct.c_int32, *[ct.c_void_p] * 5]
+    lib.sbms_audit_sizeof.restype = ct.c_size_t
+    if lib.sbms_audit_sizeof() != ct.sizeof(AuditState):
+        raise RuntimeError("sbms_audit_t layout differs from the Python mirror")
+    audit = ct.POINTER(AuditState)
+    lib.sbms_audit_default_config.argtypes = [ct.POINTER(AuditConfig), _F, _F]
+    lib.sbms_audit_init.argtypes = [audit, ct.POINTER(AuditConfig)]
+    lib.sbms_audit_count.argtypes = [audit, _F, _F]
+    lib.sbms_audit_batch.argtypes = [audit, ct.c_int32, *[ct.c_void_p] * 3]
+    lib.sbms_audit_rest.argtypes = [audit, ct.POINTER(_Model), _F, _F]
+    lib.sbms_audit_full.argtypes = [audit]
+    lib.sbms_audit_band.argtypes = [audit]
+    lib.sbms_audit_band.restype = _F
     return lib
 
 
@@ -252,3 +310,39 @@ class Estimator:
             out.ctypes.data,
         )
         return out
+
+
+class Audit:
+    """The band that corrects itself at every full charge."""
+
+    def __init__(self, band: float, score: float) -> None:
+        cfg = AuditConfig()
+        _LIB.sbms_audit_default_config(ct.byref(cfg), band, score)
+        self.state = AuditState()
+        if _LIB.sbms_audit_init(ct.byref(self.state), ct.byref(cfg)) != 0:
+            raise ValueError("audit refused to start")
+
+    def count(self, current_a: float, dt_s: float) -> None:
+        _LIB.sbms_audit_count(ct.byref(self.state), current_a, dt_s)
+
+    def trip(self, i: np.ndarray, dt: np.ndarray, estimate: np.ndarray) -> None:
+        i, dt = (np.ascontiguousarray(a, dtype=np.float32) for a in (i, dt))
+        _LIB.sbms_audit_batch(
+            ct.byref(self.state),
+            len(i),
+            i.ctypes.data,
+            dt.ctypes.data,
+            estimate.ctypes.data,
+        )
+
+    def rest(self, model: CellModel, voltage_v: float, temp_c: float) -> None:
+        _LIB.sbms_audit_rest(
+            ct.byref(self.state), ct.byref(model._c), voltage_v, temp_c
+        )
+
+    def full(self) -> str:
+        return AUDIT_RESULTS[_LIB.sbms_audit_full(ct.byref(self.state))]
+
+    @property
+    def band(self) -> float:
+        return _LIB.sbms_audit_band(ct.byref(self.state))

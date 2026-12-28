@@ -26,6 +26,7 @@ def write_header(model: CellModel, bands: dict, path: Path) -> None:
         f"/* Written by `make benchmark`. Do not edit. */\n#ifndef {guard}\n"
         f'#define {guard}\n\n#include "sbms.h"\n',
         f"#define {prefix.upper()}_SOC_BAND {bands['soc']:.3f}f",
+        f"#define {prefix.upper()}_AUDIT_SCORE {bands['audit']:.3f}f",
         f"#define {prefix.upper()}_CAPACITY_BAND {bands['capacity']:.3f}f\n",
     ]
     for name in CellModel.ARRAYS:
@@ -51,7 +52,7 @@ LABELS = {
 
 def write_tables(report: dict, path: Path) -> None:
     lines = []
-    for set_name in ("lg_test", "panasonic_transfer"):
+    for set_name in ("lg_test", "panasonic_transfer", "samsung_transfer"):
         for scenario, methods in report[set_name].items():
             first = next(iter(methods.values()))
             lines += [
@@ -76,4 +77,38 @@ def write_tables(report: dict, path: Path) -> None:
                     cells += ["–", "–", "–", f"{r['capacity_prior_rms_pct']:.1f} / – %"]
                 lines.append("| " + " | ".join(cells) + " |")
             lines.append("")
+    lines += _life_tables(report["life"])
     path.write_text("\n".join(lines))
+
+
+def _life_tables(sets: dict) -> list[str]:
+    def cell(r: dict) -> str:
+        low, high = r["trip_coverage_95ci_pct"]
+        return (
+            f"{r['trip_coverage_pct']:.0f} % ({low:.0f}–{high:.0f}), "
+            f"±{r['half_width_pct']:.1f} %"
+        )
+
+    lines = []
+    for name, methods in sets.items():
+        first = next(iter(methods.values()))
+        lines += [
+            f"### {name}, product life ({first['trips']} trips, "
+            f"{first['devices']} products)\n",
+            "| Method | Part | Fixed band | Self-correcting band |",
+            "|---|---|---|---|",
+        ]
+        for method, r in methods.items():
+            parts = {"all": r, "first half": r["first_half"]}
+            parts["second half"] = r["second_half"]
+            for part, block in parts.items():
+                lines.append(
+                    f"| {LABELS[method]} | {part} | {cell(block['fixed'])} | "
+                    f"{cell(block['self_correcting'])} |"
+                )
+            lines.append(
+                f"| {LABELS[method]} | fixed, but as wide as the self-correcting "
+                f"one | {cell(r['fixed_at_equal_width'])} | |"
+            )
+        lines.append("")
+    return lines

@@ -49,12 +49,20 @@ class Case:
     soc: np.ndarray
     soc0: float
     capacity0: float
+    errors: np.ndarray  # SOC, capacity, gain, offset, voltage; in sigmas
+    ah_before: float  # true charge moved between the full charge and the start
+    hours_before: float
 
 
-def draw(trip: Trip, scenario: Scenario, seed: int) -> Case:
+def draw(
+    trip: Trip, scenario: Scenario, seed: int, device: np.ndarray | None = None
+) -> Case:
+    """`device` fixes the errors that stay with one product: all but the SOC."""
     key = zlib.crc32(f"{trip.cell}/{trip.label}/{scenario.name}".encode())
     rng = np.random.default_rng([key, seed])
     u, e = rng.uniform(), np.clip(rng.normal(size=5), -3, 3)
+    if device is not None:
+        e[1:] = device
     lo, hi = scenario.start_soc
     first = int(np.argmax(trip.soc <= lo + u * (hi - lo)))
     part = slice(first, None)
@@ -74,6 +82,9 @@ def draw(trip: Trip, scenario: Scenario, seed: int) -> Case:
         truth,
         float(np.clip(start + scenario.soc_error * e[0], 0, 1)),
         trip.q_ref_ah * (1 + scenario.capacity_error * e[1]),
+        e,
+        (start - 1.0) * trip.q_ref_ah,
+        float(trip.dt[:first].sum()) / 3600,
     )
 
 

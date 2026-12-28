@@ -7,7 +7,7 @@ import json
 
 import numpy as np
 
-from . import datasets, evaluate, export, figure
+from . import datasets, evaluate, export, figure, life
 from .core import ROOT, CellModel
 from .identify import fit_cell
 
@@ -15,10 +15,18 @@ PARAMS = ROOT / "params"
 RESULTS = ROOT / "results"
 
 # The role of every LG drive trip, fixed before the test trips were looked at.
+# On the Samsung cell FIT serves the cell model and every other trip is a test.
 FIT = ("Mixed1", "Mixed2")
 TUNE = ("Mixed3", "Mixed4")
 CALIBRATE = ("Mixed5", "Mixed6", "Mixed7", "Mixed8")
 TEST = datasets.STANDARD
+
+
+def recorded_order(trips, groups):
+    """By campaign, then in the order the laboratory used for the four cycles."""
+    rank = {name: k for k, name in enumerate(TEST)}
+    groups = list(groups)
+    return sorted(trips, key=lambda t: (groups.index(t.group), rank.get(t.name, 9)))
 
 
 def _groups(trips, group_names, fit_names, shared_c20=None):
@@ -39,6 +47,7 @@ def fit() -> None:
     report = {}
     lg = datasets.lg_trips()
     pan = datasets.panasonic_trips()
+    sam = datasets.samsung_trips()
     c20 = next(t for t in pan if t.kind == "c20")
     for name, groups, q in (
         ("lg_hg2", _groups(lg, datasets.LG_GROUPS, FIT), 3.0),
@@ -47,6 +56,7 @@ def fit() -> None:
             _groups(pan, datasets.PANASONIC_GROUPS, ("Cycle_1", "Cycle_2"), c20),
             2.9,
         ),
+        ("samsung_30t", _groups(sam, datasets.SAMSUNG_GROUPS, FIT), 3.0),
     ):
         model, fits = fit_cell(groups, q)
         model.save(PARAMS / f"{name}.json")
@@ -68,12 +78,26 @@ def fit() -> None:
 def test() -> None:
     lg = datasets.lg_trips()
     pan = datasets.panasonic_trips()
+    sam = datasets.samsung_trips()
     lg_model = CellModel.load(PARAMS / "lg_hg2.json")
     pan_model = CellModel.load(PARAMS / "panasonic_18650pf.json")
+    sam_model = CellModel.load(PARAMS / "samsung_30t.json")
     calibration = [t for t in lg if t.name in CALIBRATE]
     sets = {
         "lg_test": (lg_model, [t for t in lg if t.kind == "standard"]),
         "panasonic_transfer": (pan_model, [t for t in pan if t.kind == "standard"]),
+        "samsung_transfer": (
+            sam_model,
+            [t for t in sam if t.kind in ("standard", "mixed") and t.name not in FIT],
+        ),
+    }
+    order = {
+        "lg_test": datasets.LG_GROUPS,
+        "panasonic_transfer": datasets.PANASONIC_GROUPS,
+    }
+    lives = {
+        name: recorded_order(trips, order[name]) if name in order else trips
+        for name, (_, trips) in sets.items()
     }
     report: dict = {"calibration_trips": len(calibration), "bands": {}}
     for method in evaluate.METHODS:
@@ -85,11 +109,22 @@ def test() -> None:
                 evaluate.grid(cal, lambda r: r.capacity_score)
             )
             report["bands"][method] = {"soc": band, "capacity": capacity_band}
+        if method in ("sbms", "ekf_tuned"):
+            audit_score = life.audit_quantile(
+                lg_model, recorded_order(calibration, datasets.LG_GROUPS), method
+            )
+            report["bands"][method]["audit"] = audit_score
+            for set_name, trips in lives.items():
+                model = sets[set_name][0]
+                run = life.run_lives(model, trips, method, band, audit_score)
+                report.setdefault("life", {}).setdefault(set_name, {})[method] = (
+                    life.summarise_lives(run, trips, band)
+                )
         for set_name, (model, trips) in sets.items():
             for scenario in evaluate.SCENARIOS:
                 res = evaluate.run_all(model, trips, method, scenario)
                 block = evaluate.summarise(res, band, capacity_band)
-                if set_name == "panasonic_transfer" and band is not None:
+                if set_name != "lg_test" and band is not None:
                     block["recalibrated"] = evaluate.leave_one_out_coverage(res)
                 block["by_group"] = {
                     g: {

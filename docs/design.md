@@ -109,6 +109,57 @@ The guarantee needs calibration and future trips to be exchangeable. A new cell
 type, or an aged cell, is not. The benchmark therefore also reports coverage
 where that assumption is broken.
 
+## Self-correcting band
+
+Written after the first results (coverage 86 % on the LG test trips, 74 % on the
+Panasonic cell) and before the third cell was scored.
+
+The calibration above assumes the next trip resembles the calibration trips. A new
+cell breaks that, and nothing inside a trip can reveal it. A full charge can:
+
+1. Between two full charges the net charge is zero. What the counter shows instead
+   is sensor offset times time.
+2. A ten-minute rest near empty gives the SOC from the OCV curve, where the curve is
+   steep. With the charge used, that gives the capacity.
+3. With both known, the SOC during the trip follows in hindsight, and the trip's
+   largest error in sigmas `s` can be computed from a log of 32 points.
+
+The band then follows the quantile of `s` online:
+
+`log q <- max(log q0, log q + step * (miss - 0.10))`, with `miss = 1` if `s > q`.
+
+This is the adaptive conformal rule of
+[Gibbs and Candès](https://arxiv.org/abs/2106.00170) applied to the quantile itself,
+as in later work on [online conformal
+prediction](https://arxiv.org/abs/2402.01139). The rule is not new. The part designed here is
+the audit that feeds it.
+
+Choices, all made on LG mixed cycles 3 to 8, with six cell models: the right one, and
+five made wrong on purpose (resistance +40 % and -30 %, temperature off by 10 °C both
+ways, OCV bent by 30 mV):
+
+| Choice | Reason |
+|---|---|
+| A single full charge is not used as the reference | With 5 % capacity error and a 30 mA offset the hindsight SOC is off by 4 %, as much as the estimate |
+| Rests below about 0 °C are ignored | After ten minutes the capacity is within 2.2 % above 0 °C, but 4 % off at -10 °C and 14 % at -20 °C. The last good capacity is kept |
+| The audit's own error is subtracted in quadrature | Otherwise a good cell would widen its band for no reason. The amount comes from the calibration trips |
+| The band never goes below the fleet's `q0` | Without this floor, warm trips narrowed the band and the cold trips after them were missed |
+| Step 0.2 | Larger steps repaired wrong models faster but cost width on the right one |
+
+Learning the offset and capacity for the *estimate* was tried too and dropped: it changed
+the field error from 3.16 to 3.05 %, because the error is mostly voltage model and start.
+
+What to expect: more coverage on a wrong model, paid for with width, and nothing on
+the first trips. If the OCV table itself is wrong, the audit inherits the error.
+
+**Test, fixed before running it.** Samsung INR21700-30T, 60 trips (everything except
+mixed cycles 1 and 2, which fit the cell model), in recorded order from 40 to -20 °C,
+20 simulated products with their own constant sensor errors, LG calibration. Reported:
+fixed band, self-correcting band, and a fixed band made equally wide, since simply
+being wider also raises coverage. Before this point only the recordings' quality,
+capacities and cell-model fit had been looked at. The LG and Panasonic trips are
+shown as well, but they had been seen.
+
 ## Data and split
 
 | Role | Tests used |
@@ -123,7 +174,9 @@ Primary cell: LG 18650HG2 (3 Ah, a common power-tool cell), -20 to 40 °C,
 [10.17632/cp3473x7xv.3](https://doi.org/10.17632/cp3473x7xv.3), CC BY 4.0.
 Second cell: Panasonic 18650PF,
 [10.17632/wykht8y7tg.1](https://doi.org/10.17632/wykht8y7tg.1), CC BY 4.0.
-Neither is committed here. A script fetches pinned copies.
+Third cell: Samsung INR21700-30T,
+[10.17632/9xyvy2njj3.2](https://doi.org/10.17632/9xyvy2njj3.2), CC BY 4.0.
+None is committed here. A script fetches pinned copies.
 
 **Reference SOC** is `1 + Ah/Q`, with `Q` the C/20 discharge capacity measured in
 the same temperature campaign. The LG cell loses about 10 % of C/20 capacity

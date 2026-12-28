@@ -21,5 +21,18 @@
    "10degC": 15.17,
    "0degC": 95.98
   }
+ },
+ "samsung_30t": {
+  "tau1_s": 10.0,
+  "tau2_s": 160.0,
+  "activation_k": 4500.0,
+  "held_out_voltage_rmse_mv": {
+   "40degC": 12.65,
+   "25degC": 14.42,
+   "10degC": 18.24,
+   "0degC": 20.0,
+   "-10degC": 25.07,
+   "-20degC": 39.96
+  }
  }
 }

@@ -13,6 +13,7 @@ import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
+from datetime import datetime
 from pathlib import Path
 
 import numpy as np
@@ -40,6 +41,8 @@ class Trip:
     soc: np.ndarray  # reference, at the end of each step
     q_ref_ah: float
     rest_voltage: float  # just before the trip
+    closing_charge_ah: float | None = None  # back to full, where recorded
+    closing_hours: float | None = None  # from the end of the trip until then
 
     @property
     def label(self) -> str:
@@ -166,6 +169,13 @@ PANASONIC_KINDS = {
 }
 
 
+def _read_mat(path: Path) -> list[np.ndarray]:
+    mat = loadmat(path, simplify_cells=True)
+    rec = next(v for k, v in mat.items() if not k.startswith("__"))
+    cols = ("Time", "Voltage", "Ah", "Battery_Temp_degC")
+    return [np.asarray(rec[c], dtype=float) for c in cols]
+
+
 def panasonic_trips(root: Path | None = None) -> list[Trip]:
     """Recordings from before the cell aged noticeably (March to June 2017).
 
@@ -174,12 +184,7 @@ def panasonic_trips(root: Path | None = None) -> list[Trip]:
     13 % of its 1C capacity by July and no reference exists in between.
     """
     root = root or DATA / "panasonic_18650pf"
-    raw = {}
-    for path in sorted(root.glob("*/*.mat")):
-        mat = loadmat(path, simplify_cells=True)
-        rec = next(v for k, v in mat.items() if not k.startswith("__"))
-        cols = ("Time", "Voltage", "Ah", "Battery_Temp_degC")
-        raw[path] = [np.asarray(rec[c], dtype=float) for c in cols]
+    raw = {path: _read_mat(path) for path in sorted(root.glob("*/*.mat"))}
     c20_path = next(p for p in raw if "Test_C20" in p.name)
     c20_ah = raw[c20_path][2]
     q = float(c20_ah[: c20_ah.argmin() + 1].max() - c20_ah.min())
@@ -210,3 +215,60 @@ def panasonic_trips(root: Path | None = None) -> list[Trip]:
             )
         )
     return trips
+
+
+# In the order the laboratory ran them.
+SAMSUNG_GROUPS = ("40degC", "25degC", "10degC", "0degC", "-10degC", "-20degC")
+
+
+def samsung_trips(root: Path | None = None) -> list[Trip]:
+    """All six campaigns in recorded order, each drive with the charge after it."""
+    root = root or DATA / "samsung_30t"
+    trips = []
+    for group in SAMSUNG_GROUPS:
+        paths = sorted((root / group).glob("*.mat"), key=_samsung_start)
+        q = None
+        for path, following in zip(paths, [*paths[1:], None], strict=True):
+            name = path.stem.split("_")[2]
+            if name.startswith("Charge"):
+                continue
+            t, v, ah, temp = _read_mat(path)
+            kind = {"HPPC": "hppc", "C20DisCh": "c20"}.get(name)
+            if kind == "c20":
+                q = float(ah[: ah.argmin() + 1].max() - ah.min())
+            if kind:
+                end = int(ah.argmin()) + 1
+                t, v, ah, temp = t[:end], v[:end], ah[:end], temp[:end]
+            else:
+                kind = "standard" if name in STANDARD else "mixed"
+            current, volts, temp_1, used = to_1hz(t, v, ah, temp)
+            trip = Trip(
+                "Samsung 30T",
+                name,
+                group,
+                kind,
+                current,
+                volts,
+                temp_1,
+                np.full(len(current), STEP_S),
+                used,  # turned into SOC below, once the capacity is known
+                0.0,
+                float(v[0]),
+            )
+            drive = kind in ("standard", "mixed")
+            if drive and following is not None and "_Charge" in following.name:
+                tc, _, charge, _ = _read_mat(following)
+                trip.closing_charge_ah = float(charge[-1] - charge[0])
+                gap = _samsung_start(following) - _samsung_start(path)
+                trip.closing_hours = (
+                    gap.total_seconds() - (t[-1] - t[0]) + tc[-1] - tc[0]
+                ) / 3600
+            trips.append(trip)
+        for trip in trips:
+            if trip.group == group:
+                trip.q_ref_ah, trip.soc = q, 1.0 + trip.soc / q
+    return trips
+
+
+def _samsung_start(path: Path) -> datetime:
+    return datetime.strptime(path.name[:14], "%m-%d-%y_%H.%M")

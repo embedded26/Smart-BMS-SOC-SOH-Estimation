@@ -6,8 +6,8 @@ WARN     = -Wall -Wextra -Wpedantic -Wconversion -Wdouble-promotion -Wshadow \
            -Werror
 CFLAGS  ?= -O2
 CSTD     = -std=c99 -Icore/include $(WARN)
-SRC      = core/src/sbms.c
-HDR      = core/include/sbms.h
+SRC      = core/src/sbms.c core/src/sbms_audit.c
+HDR      = core/include/sbms.h core/include/sbms_audit.h
 
 .PHONY: all test test-c test-py sanitize lint arm qemu data benchmark clean
 
@@ -48,9 +48,10 @@ ARM_FLAGS = $(CSTD) -mcpu=cortex-m4 -mthumb \
             -mfloat-abi=hard -mfpu=fpv4-sp-d16 -Os -ffunction-sections
 
 arm: | $(BUILD)
-	$(ARM_CC) $(ARM_FLAGS) -fstack-usage -c $(SRC) -o $(BUILD)/sbms_m4.o
-	arm-none-eabi-size $(BUILD)/sbms_m4.o
-	@sort -k2 -n -r $(BUILD)/sbms_m4.su | head -3
+	cd $(BUILD) && $(ARM_CC) $(ARM_FLAGS:-Icore/%=-I../core/%) \
+	  -fstack-usage -c $(SRC:%=../%)
+	arm-none-eabi-size $(BUILD)/sbms.o $(BUILD)/sbms_audit.o
+	@sort -t"$$(printf '\t')" -k2 -n -r $(BUILD)/sbms.su $(BUILD)/sbms_audit.su | head -4
 
 ARM_LINK  = --specs=rdimon.specs -T firmware/mps2_an386.ld -nostartfiles \
             -Wl,--gc-sections firmware/startup.c

@@ -1,5 +1,6 @@
 /* Unit tests that need nothing but a C compiler. Also run on Cortex-M. */
 #include "sbms.h"
+#include "sbms_audit.h"
 
 #include <math.h>
 #include <stdio.h>
@@ -182,6 +183,93 @@ static void test_stays_finite_under_abuse(void)
     CHECK(valid);
 }
 
+/* One made-up trip for the audit: full, 2 h at -1.2 A, rest, charge at 1.2 A.
+ * The sensor reads `offset` too much and the estimate is `error` too high. */
+static sbms_audit_result_t audited_trip(sbms_audit_t *a, float offset,
+                                        float error, float rest_temp)
+{
+    for (int i = 1; i <= 7200; i++) {
+        sbms_audit_count(a, -1.2f + offset, 1.0f);
+        sbms_audit_log(a, 1.0f - 0.8f * (float)i / 7200.0f + error, 0.01f);
+    }
+    sbms_audit_rest(a, &MODEL, 3.24f, rest_temp); /* OCV at 20 % */
+    sbms_audit_count(a, 1.2f + offset, 7200.0f);
+    return sbms_audit_full(a);
+}
+
+static void start_audit(sbms_audit_t *a)
+{
+    sbms_audit_config_t c;
+    sbms_audit_default_config(&c, 2.0f, 2.5f);
+    CHECK(sbms_audit_init(a, &c) == SBMS_OK);
+}
+
+static void test_audit_finds_offset_capacity_and_error(void)
+{
+    sbms_audit_t a;
+    start_audit(&a);
+    CHECK(fabsf(sbms_audit_band(&a) - 2.0f) < 1e-5f);
+    CHECK(audited_trip(&a, 0.05f, 0.02f, 25.0f) == SBMS_AUDIT_INSIDE);
+    CHECK(fabsf(a.current_offset_a - 0.05f) < 1e-3f);
+    CHECK(fabsf(a.capacity_ah - 3.0f) < 0.01f);
+    CHECK(fabsf(a.last_score - 2.0f) < 0.1f);
+}
+
+static void test_audit_band_moves_and_has_limits(void)
+{
+    sbms_audit_t a;
+    start_audit(&a);
+    CHECK(audited_trip(&a, 0.0f, 0.03f, 25.0f) == SBMS_AUDIT_OUTSIDE);
+    CHECK(fabsf(a.log_score - logf(2.5f) - 0.18f) < 1e-4f);
+    const float wider = sbms_audit_band(&a);
+    CHECK(wider > 2.0f);
+    CHECK(audited_trip(&a, 0.0f, 0.0f, 25.0f) == SBMS_AUDIT_INSIDE);
+    CHECK(sbms_audit_band(&a) < wider);
+    for (int i = 0; i < 40; i++) {
+        (void)audited_trip(&a, 0.0f, 0.0f, 25.0f);
+    }
+    CHECK(fabsf(sbms_audit_band(&a) - 2.0f) < 1e-3f);
+    for (int i = 0; i < 40; i++) {
+        (void)audited_trip(&a, 0.0f, 0.9f, 25.0f);
+    }
+    CHECK(expf(a.log_score) <= 25.01f);
+}
+
+static void test_audit_refuses_what_it_cannot_judge(void)
+{
+    sbms_audit_t a;
+    start_audit(&a);
+    CHECK(sbms_audit_full(&a) == SBMS_AUDIT_NO_TRIP);
+    CHECK(audited_trip(&a, 0.0f, 0.5f, -20.0f) == SBMS_AUDIT_NO_CAPACITY);
+    for (int i = 0; i < 3600; i++) {
+        sbms_audit_count(&a, -1.2f, 1.0f);
+        sbms_audit_log(&a, 0.9f, 0.01f);
+    }
+    CHECK(sbms_audit_full(&a) == SBMS_AUDIT_UNBALANCED);
+    sbms_audit_count(&a, NAN, 1.0f);
+    sbms_audit_count(&a, 1.0f, -1.0f);
+    CHECK(a.ms == 0u && a.ah == 0.0f);
+    CHECK(fabsf(sbms_audit_band(&a) - 2.0f) < 1e-5f);
+    sbms_audit_config_t bad = a.cfg;
+    bad.miss_rate = 1.0f;
+    CHECK(sbms_audit_init(&a, &bad) == SBMS_BAD_ARGUMENT);
+}
+
+/* A week-long trip must still fit, evenly spread and from start to end. */
+static void test_audit_log_spreads_over_any_trip(void)
+{
+    sbms_audit_t a;
+    start_audit(&a);
+    for (int i = 0; i < 7 * 24 * 60; i++) {
+        sbms_audit_count(&a, -0.01f, 60.0f);
+        sbms_audit_log(&a, 0.5f, 0.01f);
+    }
+    CHECK(a.n > SBMS_AUDIT_POINTS / 2 - 1 && a.n <= SBMS_AUDIT_POINTS);
+    CHECK(a.log[0].ms < a.ms / 10u);
+    CHECK(a.log[a.n - 1].ms > a.ms - a.ms / 10u);
+    CHECK(fabsf(a.ah + 1.68f) < 1e-4f);
+}
+
 int main(void)
 {
     test_rejects_bad_arguments();
@@ -192,6 +280,10 @@ int main(void)
     test_small_current_is_not_lost();
     test_bad_samples_do_no_harm();
     test_stays_finite_under_abuse();
+    test_audit_finds_offset_capacity_and_error();
+    test_audit_band_moves_and_has_limits();
+    test_audit_refuses_what_it_cannot_judge();
+    test_audit_log_spreads_over_any_trip();
     printf("%d checks, %d failures\n", checks, failures);
     return failures != 0;
 }
