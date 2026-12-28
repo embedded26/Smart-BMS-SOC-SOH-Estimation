@@ -524,7 +524,8 @@ static bool correct(sbms_t *e, float i_a, float v_v, temp_pos_t tp,
         e->n_cov[SBMS_Z][SBMS_Z] += open * open;
         e->nis = 1.0f;
         e->reopened++;
-    }    return !outlier;
+    }
+    return !outlier;
 }
 
 sbms_status_t sbms_step(sbms_t *e, float current_a, float voltage_v,
