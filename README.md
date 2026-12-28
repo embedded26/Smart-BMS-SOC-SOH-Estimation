@@ -99,14 +99,23 @@ sbms_step(&cell, current_a, voltage_v, temp_c, 1.0f);
 sbms_get(&cell, &now);       /* now.soc_low, now.soc_high, now.dominant ... */
 ```
 
+**Where it is valid.** The LG table covers -18 to 39 °C. Up to 5 °C beyond, its end row is
+used as it is. From there to 15 °C beyond (-33 to 54 °C) the band is widened, by rule of
+thumb and not by measurement. Further out the voltage is ignored: `sbms_step` returns
+`SBMS_COASTED`, and `sbms_init_from_rest` refuses with `SBMS_OUT_OF_MODEL`, as it does for
+a rest voltage more than 0.1 V off the curve. Always check the status when starting.
+
+Voltage outliers beyond 5 sigma are ignored too, until about 30 come in a row. Then the
+band opens up. `coasted` counts the samples since the voltage was last used.
+
 | Cost on Cortex-M4F, `-Os` | |
 |---|---|
-| Code | 4.3 kB, plus the C maths library |
+| Code | 4.7 kB, plus the C maths library |
 | Cell model in flash | 4.6 kB |
-| RAM per cell | 400 bytes, no heap |
+| RAM per cell | 404 bytes, no heap |
 | Optional audit | 1.1 kB of code, 596 bytes of RAM per cell |
-| Stack in `sbms_step` | 208 bytes, plus the maths library |
-| Work per step | about 5,400 instructions, counted in QEMU |
+| Stack in `sbms_step` | 224 bytes, plus the maths library |
+| Work per step | about 5,600 instructions, counted in QEMU |
 
 Cycle time on real silicon has not been measured.
 
@@ -122,6 +131,7 @@ Needs a C compiler, Python 3.11 or later, and about 500 MB of disk space.
 pip install -r requirements.txt
 make test                 # unit tests and a check against an independent filter
 make data benchmark       # fetch pinned data, fit, calibrate, test (about 5 minutes)
+make tune                 # repeat the search behind the filter settings (1 minute)
 make qemu                 # same tests and a replay on an emulated Cortex-M4
 ```
 

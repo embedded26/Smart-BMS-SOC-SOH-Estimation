@@ -9,7 +9,7 @@ CSTD     = -std=c99 -Icore/include $(WARN)
 SRC      = core/src/sbms.c core/src/sbms_audit.c
 HDR      = core/include/sbms.h core/include/sbms_audit.h
 
-.PHONY: all test test-c test-py sanitize lint arm qemu data benchmark clean
+.PHONY: all test test-c test-py sanitize lint arm qemu data benchmark tune clean
 
 all: $(BUILD)/libsbms.so
 
@@ -79,6 +79,9 @@ data:
 
 benchmark: $(BUILD)/libsbms.so
 	PYTHONPATH=bench $(PYTHON) -m sbms_bench all
+
+tune: $(BUILD)/libsbms.so
+	PYTHONPATH=bench $(PYTHON) -m sbms_bench tune
 
 clean:
 	rm -rf $(BUILD)

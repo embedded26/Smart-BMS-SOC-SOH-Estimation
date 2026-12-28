@@ -24,6 +24,9 @@
 #define SLOPE_MIN 0.02f    /* V per unit SOC, for inverting the OCV curve */
 #define NIS_SAMPLES 64.0f
 #define NIS_LIMIT 9.0f     /* mean squared surprise that ends trust */
+#define REST_EXCESS_MAX 0.1f    /* V beyond the ends of the OCV curve */
+#define OCV_EXCESS_MAX 0.5f     /* V, the same under load, where the voltage
+                                 * drop is uncertain as well */
 
 static float clampf(float x, float lo, float hi)
 {
@@ -49,6 +52,18 @@ static temp_pos_t locate_temp(const sbms_model_t *m, float temp_c)
     const float t0 = m->temp_c[p.row];
     p.w = clampf((temp_c - t0) / (m->temp_c[p.row + 1] - t0), 0.0f, 1.0f);
     return p;
+}
+
+/* Factor on the voltage-model error for a temperature beyond the table, or 0
+ * if it is too far away for the model to say anything. */
+static float temp_widening(const sbms_model_t *m, float temp_c)
+{
+    const float out = fmaxf(m->temp_c[0] - temp_c,
+                            temp_c - m->temp_c[m->n_temp - 1]);
+    if (out <= SBMS_TEMP_MARGIN) {
+        return 1.0f;
+    }
+    return out <= SBMS_TEMP_LIMIT ? out / SBMS_TEMP_MARGIN : 0.0f;
 }
 
 static float by_temp(const sbms_model_t *m, const float *v, temp_pos_t p)
@@ -204,6 +219,7 @@ void sbms_default_config(sbms_config_t *cfg)
     cfg->prior_current_a = 0.0f;
     cfg->load_error = 0.4f;
     cfg->model_error_length = 0.05f;
+    cfg->outlier_sigma = 5.0f;
     cfg->soc_band = 2.0f;
     cfg->capacity_band = 2.0f;
 }
@@ -225,7 +241,8 @@ static bool config_valid(const sbms_config_t *c)
            non_negative(c->polarisation_error) &&
            non_negative(c->prior_current_a) && non_negative(c->load_error) &&
            non_negative(c->model_error_length) &&
-           c->model_error_length > 0.0f && non_negative(c->soc_band) &&
+           c->model_error_length > 0.0f && non_negative(c->outlier_sigma) &&
+           non_negative(c->soc_band) &&
            non_negative(c->capacity_band);
 }
 
@@ -292,13 +309,23 @@ sbms_status_t sbms_init_from_rest(sbms_t *e, const sbms_model_t *model,
     if (st != SBMS_OK) {
         return st;
     }
+    const float widen = temp_widening(model, temp_c);
+    const float excess =
+        fmaxf(fmaxf(sbms_ocv(model, 0.0f, temp_c, NULL) - voltage_v,
+                    voltage_v - sbms_ocv(model, 1.0f, temp_c, NULL)),
+              0.0f);
+    if (!(widen > 0.0f) || excess > REST_EXCESS_MAX) {
+        memset(e, 0, sizeof *e); /* every later call then does nothing */
+        return SBMS_OUT_OF_MODEL;
+    }
     const float soc = sbms_soc_from_ocv(model, voltage_v, temp_c);
     float slope = 0.0f;
     (void)sbms_ocv(model, soc, temp_c, &slope);
     if (slope < SLOPE_MIN) {
         slope = SLOPE_MIN;
     }
-    const float sigma_b = model_sigma(e, locate_temp(model, temp_c), soc);
+    const float sigma_b =
+        widen * model_sigma(e, locate_temp(model, temp_c), soc) + excess;
     e->x[SBMS_Z] = soc;
 
     /* This SOC is wrong *because of* the voltage-model error, so it is booked
@@ -380,10 +407,54 @@ static void predict(sbms_t *e, float i_a, temp_pos_t tp, float dt_s)
     e->n_cov[SBMS_KAPPA][SBMS_KAPPA] += c->walk_kappa * c->walk_kappa * hours;
 }
 
-static void correct(sbms_t *e, float i_a, float v_v, temp_pos_t tp)
+/* The measurement update proper, for gain pht / s. */
+static void absorb(sbms_t *e, const meas_row_t *h, const float pht[NX],
+                   float s, float r, float sigma_b, float innovation)
+{
+    float *x = e->x;
+    float k[NX];
+    for (int i = 0; i < NX; i++) {
+        k[i] = pht[i] / s;
+        x[i] += k[i] * innovation;
+    }
+    e->z_carry = 0.0f;
+
+    for (int j = 0; j < SBMS_CONST_CAUSES; j++) {
+        apply_ikh(h, k, e->s[j]);
+    }
+
+    /* e+ = (I-KH) e + K (sigma_b beta + n), split between the two causes. */
+    float kb[NX];
+    apply_ikh(h, k, e->b_cross);
+    for (int i = 0; i < NX; i++) {
+        kb[i] = k[i] * sigma_b;
+    }
+    congruence_ikh(h, k, e->b_cov);
+    congruence_ikh(h, k, e->n_cov);
+    for (int i = 0; i < NX; i++) {
+        for (int j = 0; j < NX; j++) {
+            e->b_cov[i][j] += e->b_cross[i] * kb[j] + kb[i] * e->b_cross[j] +
+                              kb[i] * kb[j];
+            e->n_cov[i][j] += k[i] * k[j] * r;
+        }
+    }
+    for (int i = 0; i < NX; i++) {
+        e->b_cross[i] += kb[i];
+    }
+    symmetrise(e->b_cov);
+    symmetrise(e->n_cov);
+
+    x[SBMS_Z] = clampf(x[SBMS_Z], Z_MIN, Z_MAX);
+    x[SBMS_RHO] = clampf(x[SBMS_RHO], -RHO_ABS_MAX, RHO_ABS_MAX);
+    x[SBMS_KAPPA] = clampf(x[SBMS_KAPPA], KAPPA_MIN, KAPPA_MAX);
+}
+
+/* Returns false if the voltage was not used. */
+static bool correct(sbms_t *e, float i_a, float v_v, temp_pos_t tp,
+                    float widen)
 {
     const sbms_model_t *m = e->model;
-    float *x = e->x;
+    const float *x = e->x;
     const float z = x[SBMS_Z];
 
     meas_row_t h;
@@ -394,12 +465,24 @@ static void correct(sbms_t *e, float i_a, float v_v, temp_pos_t tp)
         by_temp_soc(m, m->r0_ohm, m->n_par, tp, z, false, NULL);
     h.rho = drop;
 
-    const float sigma_b = model_sigma(e, tp, z);
+    const float sigma_b = widen * model_sigma(e, tp, z);
     const float under_load = drop + x[SBMS_V1] + x[SBMS_V2];
     const float innovation = v_v - (ocv + under_load);
 
+    /* No charge state of this cell explains such a voltage: a loose sense wire
+     * or a stuck converter, however long it lasts. */
+    const float implied = v_v - under_load;
+    const float slack = OCV_EXCESS_MAX + fabsf(under_load);
+    if (e->cfg.outlier_sigma > 0.0f &&
+        (implied < by_temp_soc(m, m->ocv_v, m->n_ocv, tp, 0.0f, true, NULL) -
+                       slack ||
+         implied > by_temp_soc(m, m->ocv_v, m->n_ocv, tp, 1.0f, true, NULL) +
+                       slack)) {
+        return false;
+    }
+
     /* Fast mismatch grows with load, so a sample taken at rest counts more. */
-    const float load = e->cfg.load_error * under_load;
+    const float load = widen * e->cfg.load_error * under_load;
     const float r =
         e->cfg.sigma_voltage_noise * e->cfg.sigma_voltage_noise + load * load;
 
@@ -421,42 +504,15 @@ static void correct(sbms_t *e, float i_a, float v_v, temp_pos_t tp)
         s = r; /* rounding only; the exact value is never below r */
     }
 
-    float k[NX];
-    for (int i = 0; i < NX; i++) {
-        k[i] = pht[i] / s;
-        x[i] += k[i] * innovation;
+    /* One sample may neither move the state far nor use up the trust below. At
+     * the default settings about 30 outliers in a row do. */
+    const float limit = e->cfg.outlier_sigma * e->cfg.outlier_sigma;
+    const float surprise = innovation * innovation / s;
+    const bool outlier = limit > 0.0f && surprise > limit;
+    if (!outlier) {
+        absorb(e, &h, pht, s, r, sigma_b, innovation);
     }
-    e->z_carry = 0.0f;
-
-    for (int j = 0; j < SBMS_CONST_CAUSES; j++) {
-        apply_ikh(&h, k, e->s[j]);
-    }
-
-    /* e+ = (I-KH) e + K (sigma_b beta + n), split between the two causes. */
-    float kb[NX];
-    apply_ikh(&h, k, e->b_cross);
-    for (int i = 0; i < NX; i++) {
-        kb[i] = k[i] * sigma_b;
-    }
-    congruence_ikh(&h, k, e->b_cov);
-    congruence_ikh(&h, k, e->n_cov);
-    for (int i = 0; i < NX; i++) {
-        for (int j = 0; j < NX; j++) {
-            e->b_cov[i][j] += e->b_cross[i] * kb[j] + kb[i] * e->b_cross[j] +
-                              kb[i] * kb[j];
-            e->n_cov[i][j] += k[i] * k[j] * r;
-        }
-    }
-    for (int i = 0; i < NX; i++) {
-        e->b_cross[i] += kb[i];
-    }
-    symmetrise(e->b_cov);
-    symmetrise(e->n_cov);
-
-    x[SBMS_Z] = clampf(x[SBMS_Z], Z_MIN, Z_MAX);
-    x[SBMS_RHO] = clampf(x[SBMS_RHO], -RHO_ABS_MAX, RHO_ABS_MAX);
-    x[SBMS_KAPPA] = clampf(x[SBMS_KAPPA], KAPPA_MIN, KAPPA_MAX);
-    e->nis += (innovation * innovation / s - e->nis) / NIS_SAMPLES;
+    e->nis += ((outlier ? limit : surprise) - e->nis) / NIS_SAMPLES;
 
     /* A lasting mismatch this large contradicts the claimed uncertainty,
      * typically after a start that was several sigma off. A linear filter
@@ -468,7 +524,7 @@ static void correct(sbms_t *e, float i_a, float v_v, temp_pos_t tp)
         e->n_cov[SBMS_Z][SBMS_Z] += open * open;
         e->nis = 1.0f;
         e->reopened++;
-    }
+    }    return !outlier;
 }
 
 sbms_status_t sbms_step(sbms_t *e, float current_a, float voltage_v,
@@ -484,12 +540,13 @@ sbms_status_t sbms_step(sbms_t *e, float current_a, float voltage_v,
     }
     const temp_pos_t tp = locate_temp(e->model, temp_c);
     predict(e, current_a, tp, dt_s);
-    if (!(voltage_v > V_MIN && voltage_v < V_MAX)) {
+    const float widen = temp_widening(e->model, temp_c);
+    if (!(voltage_v > V_MIN && voltage_v < V_MAX) || !(widen > 0.0f) ||
+        !correct(e, current_a, voltage_v, tp, widen)) {
         e->coasted++;
         return SBMS_COASTED;
     }
     e->coasted = 0;
-    correct(e, current_a, voltage_v, tp);
     return SBMS_OK;
 }
 

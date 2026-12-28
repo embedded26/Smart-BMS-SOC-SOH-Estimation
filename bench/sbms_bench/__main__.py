@@ -1,4 +1,4 @@
-"""python -m sbms_bench {fetch,fit,test,all}"""
+"""python -m sbms_bench {fetch,fit,tune,test,all}"""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import json
 
 import numpy as np
 
-from . import datasets, evaluate, export, figure, life
+from . import datasets, evaluate, export, figure, life, tuning
 from .core import ROOT, CellModel
 from .identify import fit_cell
 
@@ -73,6 +73,15 @@ def fit() -> None:
         print(name, json.dumps(report[name]))
     RESULTS.mkdir(exist_ok=True)
     (RESULTS / "fit.json").write_text(json.dumps(report, indent=1) + "\n")
+
+
+def tune() -> None:
+    """Not part of `all`: it repeats a choice and changes no setting."""
+    trips = [t for t in datasets.lg_trips() if t.name in TUNE]
+    report = tuning.search(CellModel.load(PARAMS / "lg_hg2.json"), trips)
+    text = json.dumps(_rounded(report), indent=1)
+    (RESULTS / "tuning.json").write_text(text + "\n")
+    print(text)
 
 
 def test() -> None:
@@ -165,12 +174,14 @@ def _rounded(x):
 
 def main() -> None:
     parser = argparse.ArgumentParser(prog="sbms_bench")
-    parser.add_argument("command", choices=("fetch", "fit", "test", "all"))
+    parser.add_argument("command", choices=("fetch", "fit", "tune", "test", "all"))
     command = parser.parse_args().command
     if command in ("fetch", "all"):
         datasets.fetch()
     if command in ("fit", "all"):
         fit()
+    if command == "tune":
+        tune()
     if command in ("test", "all"):
         test()
 

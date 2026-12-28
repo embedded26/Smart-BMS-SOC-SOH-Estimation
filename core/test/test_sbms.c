@@ -183,6 +183,104 @@ static void test_stays_finite_under_abuse(void)
     CHECK(valid);
 }
 
+/* Ten minutes at rest, voltage and model in agreement. */
+static void rested(sbms_t *e, float volts, float temp)
+{
+    const sbms_config_t c = config();
+    CHECK(sbms_init_from_rest(e, &MODEL, &c, volts, temp, 3.0f) == SBMS_OK);
+    for (int i = 0; i < 600; i++) {
+        CHECK(sbms_step(e, 0.0f, volts, temp, 1.0f) == SBMS_OK);
+    }
+}
+
+static void test_glitches_change_nothing(void)
+{
+    static const float GLITCH[] = {0.6f, 1.0f, 1.3f, 2.0f, 2.6f, 5.0f, 5.9f};
+    sbms_t e;
+    sbms_estimate_t before;
+    sbms_estimate_t after;
+    for (size_t g = 0; g < sizeof GLITCH / sizeof GLITCH[0]; g++) {
+        rested(&e, 3.68f, 25.0f);
+        sbms_get(&e, &before);
+        for (int i = 0; i < 10; i++) {
+            CHECK(sbms_step(&e, 0.0f, GLITCH[g], 25.0f, 1.0f) ==
+                  SBMS_COASTED);
+        }
+        sbms_get(&e, &after);
+        CHECK(after.coasted == 10u && after.reopened == 0u);
+        CHECK(fabsf(after.soc - before.soc) < 1e-4f);
+        CHECK(fabsf(after.soc_high - before.soc_high) < 1e-3f);
+        CHECK(fabsf(after.soc_low - before.soc_low) < 1e-3f);
+    }
+}
+
+/* The gate must not lock out a filter that really is wrong. */
+static void test_a_lasting_mismatch_reopens_the_band(void)
+{
+    sbms_t e;
+    sbms_estimate_t o;
+    const sbms_config_t c = config();
+    CHECK(sbms_init(&e, &MODEL, &c, 0.9f, 0.01f, 3.0f) == SBMS_OK);
+    int first = 0;
+    for (int i = 1; i <= 7200; i++) {
+        (void)sbms_step(&e, 0.0f, 3.24f, 25.0f, 1.0f); /* 20 % */
+        if (first == 0 && e.reopened > 0u) {
+            first = i;
+        }
+    }
+    sbms_get(&e, &o);
+    CHECK(first >= 20 && first <= 60);
+    CHECK(o.soc_low <= 0.2f && o.soc_high >= 0.2f);
+    CHECK(fabsf(o.soc - 0.2f) < 0.05f);
+}
+
+static void test_voltage_stuck_at_an_impossible_value(void)
+{
+    sbms_t e;
+    sbms_estimate_t o;
+    rested(&e, 3.68f, 25.0f);
+    for (int i = 0; i < 3600; i++) {
+        (void)sbms_step(&e, 0.0f, 1.0f, 25.0f, 1.0f);
+    }
+    sbms_get(&e, &o);
+    CHECK(o.coasted == 3600u && o.reopened == 0u);
+    CHECK(o.soc_low < 0.5667f && o.soc_high > 0.5667f);
+}
+
+/* The made-up table ends at 0 and 25 degC, the OCV curve at 3.0 and 4.2 V. */
+static void test_limits_of_the_cell_model(void)
+{
+    sbms_t e;
+    sbms_estimate_t inside;
+    sbms_estimate_t o;
+    const sbms_config_t c = config();
+    static const float BAD[][2] = {
+        {4.9f, 25.0f}, {1.0f, 25.0f}, {3.6f, 41.0f}, {3.6f, -16.0f}};
+    for (size_t i = 0; i < 4; i++) {
+        CHECK(sbms_init_from_rest(&e, &MODEL, &c, BAD[i][0], BAD[i][1],
+                                  3.0f) == SBMS_OUT_OF_MODEL);
+        CHECK(sbms_step(&e, 0.0f, 3.6f, 25.0f, 1.0f) == SBMS_BAD_ARGUMENT);
+    }
+    /* A little above the curve: allowed, and wider for it. */
+    CHECK(sbms_init_from_rest(&e, &MODEL, &c, 4.2f, 25.0f, 3.0f) == SBMS_OK);
+    sbms_get(&e, &inside);
+    CHECK(sbms_init_from_rest(&e, &MODEL, &c, 4.25f, 25.0f, 3.0f) == SBMS_OK);
+    sbms_get(&e, &o);
+    CHECK(o.soc_sigma > 3.0f * inside.soc_sigma);
+    /* Temperature: same up to 5 degC beyond, wider up to 15, then no voltage. */
+    CHECK(sbms_init_from_rest(&e, &MODEL, &c, 3.6f, 25.0f, 3.0f) == SBMS_OK);
+    sbms_get(&e, &inside);
+    CHECK(sbms_init_from_rest(&e, &MODEL, &c, 3.6f, 30.0f, 3.0f) == SBMS_OK);
+    sbms_get(&e, &o);
+    CHECK(fabsf(o.soc_sigma - inside.soc_sigma) < 1e-6f);
+    CHECK(sbms_init_from_rest(&e, &MODEL, &c, 3.6f, 35.0f, 3.0f) == SBMS_OK);
+    sbms_get(&e, &o);
+    CHECK(fabsf(o.soc_sigma - 2.0f * inside.soc_sigma) < 1e-5f);
+    CHECK(sbms_step(&e, -1.0f, 3.5f, 39.0f, 1.0f) == SBMS_OK);
+    CHECK(sbms_step(&e, -1.0f, 3.5f, 41.0f, 1.0f) == SBMS_COASTED);
+    CHECK(sbms_step(&e, -1.0f, 3.5f, -16.0f, 1.0f) == SBMS_COASTED);
+}
+
 /* One made-up trip for the audit: full, 2 h at -1.2 A, rest, charge at 1.2 A.
  * The sensor reads `offset` too much and the estimate is `error` too high. */
 static sbms_audit_result_t audited_trip(sbms_audit_t *a, float offset,
@@ -280,6 +378,10 @@ int main(void)
     test_small_current_is_not_lost();
     test_bad_samples_do_no_harm();
     test_stays_finite_under_abuse();
+    test_glitches_change_nothing();
+    test_a_lasting_mismatch_reopens_the_band();
+    test_voltage_stuck_at_an_impossible_value();
+    test_limits_of_the_cell_model();
     test_audit_finds_offset_capacity_and_error();
     test_audit_band_moves_and_has_limits();
     test_audit_refuses_what_it_cannot_judge();

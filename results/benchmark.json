@@ -394,7 +394,7 @@
       57.045,
       87.5
      ],
-     "half_width_pct": 5.656
+     "half_width_pct": 5.658
     },
     "self_correcting": {
      "trip_coverage_pct": 77.727,
@@ -402,7 +402,7 @@
       62.273,
       90.455
      ],
-     "half_width_pct": 6.22
+     "half_width_pct": 6.221
     },
     "fixed_at_equal_width": {
      "trip_coverage_pct": 77.727,
@@ -410,7 +410,7 @@
       62.494,
       90.455
      ],
-     "half_width_pct": 6.22
+     "half_width_pct": 6.221
     },
     "first_half": {
      "fixed": {
@@ -419,7 +419,7 @@
        54.091,
        99.091
       ],
-      "half_width_pct": 4.439
+      "half_width_pct": 4.442
      },
      "self_correcting": {
       "trip_coverage_pct": 80.909,
@@ -427,7 +427,7 @@
        54.091,
        99.545
       ],
-      "half_width_pct": 4.686
+      "half_width_pct": 4.688
      }
     },
     "second_half": {
@@ -458,7 +458,7 @@
         62.5,
         100.0
        ],
-       "half_width_pct": 3.962
+       "half_width_pct": 3.965
       },
       "self_correcting": {
        "trip_coverage_pct": 87.5,
@@ -466,7 +466,7 @@
         62.5,
         100.0
        ],
-       "half_width_pct": 4.119
+       "half_width_pct": 4.122
       }
      },
      "10degC": {
@@ -671,7 +671,7 @@
        54.464,
        78.214
       ],
-      "half_width_pct": 2.895
+      "half_width_pct": 2.896
      },
      "self_correcting": {
       "trip_coverage_pct": 74.464,
@@ -679,7 +679,7 @@
        64.643,
        83.571
       ],
-      "half_width_pct": 3.075
+      "half_width_pct": 3.076
      }
     },
     "second_half": {
@@ -710,7 +710,7 @@
         90.714,
         97.857
        ],
-       "half_width_pct": 2.35
+       "half_width_pct": 2.355
       },
       "self_correcting": {
        "trip_coverage_pct": 94.286,
@@ -718,7 +718,7 @@
         90.714,
         97.857
        ],
-       "half_width_pct": 2.366
+       "half_width_pct": 2.371
       }
      },
      "25degC": {
@@ -1486,9 +1486,9 @@
      87.273
     ],
     "two_sigma_trip_coverage_pct": 66.136,
-    "capacity_rms_pct": 2.366,
+    "capacity_rms_pct": 2.364,
     "capacity_band": 1.644,
-    "capacity_half_width_pct": 2.939,
+    "capacity_half_width_pct": 2.942,
     "capacity_coverage_pct": 78.636,
     "share": {
      "initial SOC": 0.018,
@@ -1522,7 +1522,7 @@
      },
      "25degC": {
       "trips": 8,
-      "soc_rmse_pct": 0.499,
+      "soc_rmse_pct": 0.498,
       "half_width_pct": 1.636,
       "trip_coverage_pct": 85.625
      }
@@ -1670,17 +1670,17 @@
     "worst_error_median_pct": 5.979,
     "capacity_prior_rms_pct": 4.869,
     "band": 2.36,
-    "half_width_pct": 5.655,
+    "half_width_pct": 5.656,
     "trip_coverage_pct": 74.318,
     "trip_coverage_95ci_pct": [
      58.636,
      87.955
     ],
     "two_sigma_trip_coverage_pct": 67.5,
-    "capacity_rms_pct": 4.105,
+    "capacity_rms_pct": 4.104,
     "capacity_band": 1.644,
-    "capacity_half_width_pct": 6.866,
-    "capacity_coverage_pct": 89.091,
+    "capacity_half_width_pct": 6.87,
+    "capacity_coverage_pct": 89.318,
     "share": {
      "initial SOC": 0.053,
      "capacity": 0.038,
@@ -1696,7 +1696,7 @@
       78.182,
       99.091
      ],
-     "half_width_pct": 10.13
+     "half_width_pct": 10.133
     },
     "by_group": {
      "0degC": {
@@ -1714,7 +1714,7 @@
      "25degC": {
       "trips": 8,
       "soc_rmse_pct": 1.387,
-      "half_width_pct": 3.961,
+      "half_width_pct": 3.965,
       "trip_coverage_pct": 87.5
      }
     }
@@ -1859,20 +1859,20 @@
    "sbms": {
     "trips": 57,
     "runs": 1140,
-    "soc_rmse_pct": 1.624,
-    "worst_error_median_pct": 2.687,
+    "soc_rmse_pct": 1.623,
+    "worst_error_median_pct": 2.689,
     "capacity_prior_rms_pct": 4.934,
     "band": 2.36,
-    "half_width_pct": 2.77,
-    "trip_coverage_pct": 58.947,
+    "half_width_pct": 2.771,
+    "trip_coverage_pct": 59.035,
     "trip_coverage_95ci_pct": [
-     46.84,
+     46.928,
      70.0
     ],
     "two_sigma_trip_coverage_pct": 42.193,
-    "capacity_rms_pct": 2.536,
+    "capacity_rms_pct": 2.539,
     "capacity_band": 1.644,
-    "capacity_half_width_pct": 2.486,
+    "capacity_half_width_pct": 2.487,
     "capacity_coverage_pct": 81.93,
     "share": {
      "initial SOC": 0.054,
@@ -1884,18 +1884,18 @@
     },
     "reopened_pct": 0.0,
     "recalibrated": {
-     "trip_coverage_pct": 91.228,
+     "trip_coverage_pct": 91.316,
      "trip_coverage_95ci_pct": [
-      84.035,
-      96.93
+      84.208,
+      97.018
      ],
-     "half_width_pct": 3.948
+     "half_width_pct": 3.949
     },
     "by_group": {
      "40degC": {
       "trips": 7,
-      "soc_rmse_pct": 0.512,
-      "half_width_pct": 1.735,
+      "soc_rmse_pct": 0.514,
+      "half_width_pct": 1.738,
       "trip_coverage_pct": 99.286
      },
      "25degC": {
@@ -1924,9 +1924,9 @@
      },
      "-20degC": {
       "trips": 10,
-      "soc_rmse_pct": 2.189,
-      "half_width_pct": 4.139,
-      "trip_coverage_pct": 73.5
+      "soc_rmse_pct": 2.188,
+      "half_width_pct": 4.143,
+      "trip_coverage_pct": 74.0
      }
     }
    },
@@ -2127,9 +2127,9 @@
      67.807
     ],
     "two_sigma_trip_coverage_pct": 39.211,
-    "capacity_rms_pct": 4.202,
+    "capacity_rms_pct": 4.204,
     "capacity_band": 1.644,
-    "capacity_half_width_pct": 5.303,
+    "capacity_half_width_pct": 5.304,
     "capacity_coverage_pct": 88.246,
     "share": {
      "initial SOC": 0.025,
@@ -2151,8 +2151,8 @@
     "by_group": {
      "40degC": {
       "trips": 7,
-      "soc_rmse_pct": 0.86,
-      "half_width_pct": 2.351,
+      "soc_rmse_pct": 0.862,
+      "half_width_pct": 2.355,
       "trip_coverage_pct": 95.0
      },
      "25degC": {

@@ -216,3 +216,11 @@ Made after the Samsung trips were scored:
 7. **The self-correcting band missed its goal** (76 % against 90 %), and simple widening
    did better at equal width. It stays as an optional module, because it can report that
    a calibration does not fit. See [results](results.md#self-correcting-band).
+8. **Bad voltage samples.** The way back in revision 3 could be triggered by a single
+   sample: two readings of 1.0 V moved a rested cell from 57 % to 0 %. A sample beyond 5 sigma
+   is now ignored and counts for at most 25 in the average, so about 30 in a row are needed.
+   A voltage that no state of charge can explain is always ignored. The baseline EKFs run
+   without this gate, as before. No figure in the tables changed.
+9. **Limits of the cell model.** The voltage error is widened more than 5 °C outside the
+   temperature table, and voltage is not used more than 15 °C outside. The widening is a
+   rule of thumb. No data exists there to check it.

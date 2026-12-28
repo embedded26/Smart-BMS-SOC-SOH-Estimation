@@ -1,0 +1,50 @@
+{
+ "sbms": {
+  "tried": 500,
+  "best_objective": 2.854,
+  "best": {
+   "voltage_error_table": 1.012,
+   "sigma_voltage_noise": 0.107,
+   "load_error": 1.426,
+   "model_error_length": 0.036,
+   "polarisation_error": 0.014,
+   "walk_rho": 0.172,
+   "sigma_rho": 0.151
+  },
+  "committed_objective": 2.882,
+  "committed": {
+   "voltage_error_table": 1.0,
+   "sigma_voltage_noise": 0.1,
+   "load_error": 0.4,
+   "model_error_length": 0.05,
+   "polarisation_error": 0.05,
+   "walk_rho": 0.2,
+   "sigma_rho": 0.2
+  },
+  "better_than_committed": 1
+ },
+ "ekf_tuned": {
+  "tried": 200,
+  "best_objective": 3.463,
+  "best": {
+   "voltage_error_table": 0.0,
+   "sigma_voltage_noise": 0.229,
+   "load_error": 0.0,
+   "model_error_length": 0.172,
+   "polarisation_error": 0.035,
+   "walk_rho": 0.145,
+   "sigma_rho": 0.118
+  },
+  "committed_objective": 3.409,
+  "committed": {
+   "voltage_error_table": 0.0,
+   "sigma_voltage_noise": 0.25,
+   "load_error": 0.0,
+   "model_error_length": 0.05,
+   "polarisation_error": 0.018,
+   "walk_rho": 0.14,
+   "sigma_rho": 0.06
+  },
+  "better_than_committed": 0
+ }
+}

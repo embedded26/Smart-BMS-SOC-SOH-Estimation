@@ -142,6 +142,7 @@ def run_ekf(
         sigma_current_gain=0.0,
         sigma_voltage_offset=0.0,
         prior_current_a=scenario.prior_current_a,
+        outlier_sigma=0.0,
         **settings,
     )
     est = Estimator(CellModel(model.q_nominal_ah, **arrays), cfg)

@@ -19,6 +19,12 @@ The settings were committed before the test trips were scored, and were not
 changed afterwards. The LG set has no usable Mixed 5 to 8 trips at 40 °C, no HWFET
 at 25 °C and no LA92 at 10 °C, because those files are cut short or missing.
 
+The settings came from a random search, 500 tries for this filter and 200 for the EKF, on
+the same trips and objective, and were then rounded by hand. `make tune` repeats it with
+fresh random draws and writes `results/tuning.json`. Of those tries one beats this filter's
+committed settings, by 3 % on the combined error and width score, and none beats the
+EKF's. The settings were left alone.
+
 "Band" is the mean half-width. "Inside" counts a trip only if the true SOC never
 leaves the band. The bracket is a 95 % bootstrap interval over trips.
 

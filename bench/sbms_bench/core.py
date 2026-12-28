@@ -63,6 +63,7 @@ class Config(ct.Structure):
             "prior_current_a",
             "load_error",
             "model_error_length",
+            "outlier_sigma",
             "soc_band",
             "capacity_band",
         )

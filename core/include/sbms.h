@@ -43,10 +43,20 @@ typedef enum {
 
 typedef enum {
     SBMS_OK = 0,
-    SBMS_COASTED,   /* voltage unusable: current was integrated only      */
+    SBMS_COASTED,   /* voltage not used: impossible, an outlier, or too far
+                       outside the temperature table. Current was integrated */
     SBMS_REJECTED,  /* current or dt unusable: nothing was updated        */
-    SBMS_BAD_ARGUMENT
+    SBMS_BAD_ARGUMENT,
+    SBMS_OUT_OF_MODEL /* start refused: the cell model does not reach there */
 } sbms_status_t;
+
+/*
+ * How far the temperature may leave the model's table, in degC. Up to
+ * SBMS_TEMP_MARGIN the end row is used as it is. From there the voltage error
+ * is widened, and beyond SBMS_TEMP_LIMIT voltage is not used at all.
+ */
+#define SBMS_TEMP_MARGIN 5.0f
+#define SBMS_TEMP_LIMIT 15.0f
 
 /*
  * Cell model. Tables are row-major [temperature][soc]; the SOC axis is
@@ -88,6 +98,8 @@ typedef struct {
                                     voltage drop under load               */
     float model_error_length;    /* SOC change that decorrelates the
                                     voltage-model error                   */
+    float outlier_sigma;         /* a voltage further off than this is not used
+                                    until it has lasted; 0 switches it off */
     float soc_band;              /* calibrated multiplier for the SOC band */
     float capacity_band;         /* calibrated multiplier for capacity    */
 } sbms_config_t;
@@ -135,7 +147,9 @@ sbms_status_t sbms_init(sbms_t *e, const sbms_model_t *model,
 
 /*
  * Start from a rested terminal voltage. The SOC uncertainty then follows from
- * the voltage-model error and the slope of the OCV curve.
+ * the voltage-model error and the slope of the OCV curve. A voltage slightly
+ * beyond the end of the curve widens it. More than 0.1 V beyond, or outside
+ * the temperature limit, gives SBMS_OUT_OF_MODEL and nothing is started.
  */
 sbms_status_t sbms_init_from_rest(sbms_t *e, const sbms_model_t *model,
                                   const sbms_config_t *cfg, float voltage_v,
