@@ -185,6 +185,10 @@ class CellModel:
         c.n_par = self.r0_ohm.shape[1]
         self._c = c
 
+    def __reduce__(self):  # the C pointers are rebuilt in the other process
+        arrays = [getattr(self, name) for name in self.ARRAYS]
+        return CellModel, (self.q_nominal_ah, *arrays)
+
     def save(self, path: Path) -> None:
         doc = {"q_nominal_ah": self.q_nominal_ah}
         for name in self.ARRAYS:

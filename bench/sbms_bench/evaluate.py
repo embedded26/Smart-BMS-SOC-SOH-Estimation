@@ -44,8 +44,13 @@ def _run(method: str, model: CellModel, scenario, case: Case) -> np.ndarray | No
     return None
 
 
-def _one(model: CellModel, job: tuple[str, str, Trip, int]) -> Result:
-    method, scenario_name, trip, seed = job
+def _draws(model: CellModel, method: str, scenario: str, trip: Trip) -> list[Result]:
+    return [_one(model, method, scenario, trip, seed) for seed in range(DRAWS)]
+
+
+def _one(
+    model: CellModel, method: str, scenario_name: str, trip: Trip, seed: int
+) -> Result:
     scenario = SCENARIOS[scenario_name]
     case = draw(trip, scenario, seed)
     prior = case.capacity0 / trip.q_ref_ah - 1
@@ -85,10 +90,8 @@ def run_all(
     model: CellModel, trips: list[Trip], method: str, scenario: str
 ) -> list[list[Result]]:
     """Results as [trip][draw]."""
-    jobs = [(method, scenario, t, d) for t in trips for d in range(DRAWS)]
     with ProcessPoolExecutor() as pool:
-        flat = list(pool.map(partial(_one, model), jobs, chunksize=20))
-    return [flat[k : k + DRAWS] for k in range(0, len(flat), DRAWS)]
+        return list(pool.map(partial(_draws, model, method, scenario), trips))
 
 
 def grid(results: list[list[Result]], get: Callable[[Result], float]) -> np.ndarray:
