@@ -1,0 +1,135 @@
+# Design: a battery estimator that knows how wrong it can be
+
+Written before the code. Where measurement later contradicted this page, the
+change is recorded under [Revisions](#revisions) instead of being edited away.
+
+## Problem
+
+A battery-management system reports state of charge (SOC) as one number. The
+firmware that consumes it (cut-off, power limits, "minutes left") needs to know
+how far off that number can be. An extended Kalman filter (EKF) does carry a
+variance, but in practice it is far too small, for a structural reason:
+
+* the filter assumes voltage-model error is **white noise**, so every sample
+  counts as fresh evidence and the variance falls roughly as 1/n;
+* the real error is mostly **systematic**. It comes from an OCV curve that is
+  a few millivolts off at this SOC, a current sensor with an offset, a capacity
+  that has faded. A cell resting for an hour gives 3600 samples of the *same*
+  error, not 3600 independent ones.
+
+## Requirements
+
+| # | Requirement | How it is checked |
+|---|---|---|
+| R1 | SOC estimate with an interval whose coverage is measured on trips never used for fitting | benchmark, held-out trips |
+| R2 | The interval says *why* it is wide: a variance budget by cause that sums exactly to the total | unit test on the identity |
+| R3 | Capacity (SOH) is estimated with its own uncertainty | benchmark, wrong capacity prior |
+| R4 | C99, single precision, no heap, no global state, bounded time per step | static checks, Cortex-M build |
+| R5 | One implementation. The benchmark drives the same C code that ships | Python calls the C library |
+| R6 | Anyone can repeat the numbers from pinned public data | one command, checksums |
+
+## Prior work, and what is different here
+
+* Model-based SOC filters on small microcontrollers are well covered, for
+  example an adaptive EKF on an STM32 ([arXiv:2504.05936](https://arxiv.org/abs/2504.05936)).
+  Open-source C implementations of coulomb counting plus EKF also exist.
+* Mendoza et al. ([J. Energy Storage 11, 2017](https://pure.psu.edu/en/publications/on-the-relative-contributions-of-bias-and-noise-to-lithium-ion-ba/))
+  showed experimentally that SOC error is dominated by bias rather than noise.
+  That is the premise of this design.
+* Field estimation with SOC and SOH bands from Gaussian processes exists for
+  offline use ([arXiv:2609.04487](https://arxiv.org/abs/2609.04487)).
+* Conformal prediction has been applied to forecasting SOH
+  ([arXiv:2610.41696](https://arxiv.org/abs/2610.41696)).
+
+None of the building blocks below is new. The Schmidt ("consider") filter dates
+from the 1960s and split conformal prediction is standard. What a short search
+did not turn up is this combination: a consider filter whose covariance is
+**stored by cause**, a voltage-model error that is **correlated in SOC instead of
+time**, and a calibration step that covers **whole trips** rather than single
+samples, in code small enough for a microcontroller. The search was a few hours,
+not a systematic review, so treat this as "not found", not "first".
+
+## Estimator
+
+Current is positive when charging. State `x = [z, v1, v2, rho, kappa]`:
+
+* `z` SOC, `v1`/`v2` polarisation voltages of two RC branches
+* `rho` log of a common resistance multiplier (tracks ageing and self-heating)
+* `kappa = Q_nominal / Q`, inverse relative capacity. SOC is linear in it.
+
+```
+z'  = z + kappa * I * dt / Q_nominal
+v1' = a1*v1 + (1-a1) * exp(rho) * R1(z,T) * g(I),   g(I) = I0(T) * asinh(I / I0(T))
+v2' = a2*v2 + (1-a2) * exp(rho) * R2(z,T) * I
+V   = OCV(z,T) + exp(rho)*R0(z,T)*I + v1 + v2 + b + noise
+```
+
+`g` is the inverse Butler-Volmer shape. It matters below 0 °C, where resistance
+falls visibly as current rises.
+
+### Errors that are considered, not estimated
+
+`b` (voltage-model error), current-sensor offset and current-sensor gain cannot
+be separated reliably from SOC and capacity using terminal voltage alone. The
+filter does not pretend otherwise. They get no state estimate, but their effect
+on every state is carried in the covariance and in the gain.
+
+`b = sigma_b(z,T) * beta`, where `beta` has unit variance and decorrelates with
+**charge moved**, not with time: `phi = exp(-|dz| / L)`. The error of an OCV
+table is a function of SOC, so resting gives no new information about it. This
+one choice is what stops the interval collapsing.
+
+### Covariance stored by cause
+
+With one shared gain `K`, the error is a linear sum of independent causes, so
+the covariance is a sum of separately propagated parts:
+
+| Cause | Storage | Why |
+|---|---|---|
+| initial SOC, capacity prior, current offset, current gain | one 5-vector each | one random constant each, so rank 1 |
+| voltage model | 5x5 plus a 5-vector cross term | correlated process |
+| sensor and process noise | 5x5 | white |
+
+The sum is exact by construction. It costs one more 5x5 update than a plain EKF.
+
+## Calibration
+
+The filter's sigma is still a modelling claim. Split conformal calibration turns
+it into a measured one. The score of a calibration trip is
+
+`s = max over the trip of |z_est - z_ref| / sigma_z`
+
+and the reported interval is `z_est +/- q * sigma_z`, with `q` the
+`ceil((n+1)(1-alpha))`-th smallest score. Using the maximum makes a **trip** the
+unit, so the strong correlation between samples of one trip does no harm, and
+the statement is the one a user cares about: "for 90 % of trips the true SOC
+never leaves the band".
+
+The guarantee needs calibration and future trips to be exchangeable. A new cell
+type, or an aged cell, is not. The benchmark therefore also reports coverage
+where that assumption is broken.
+
+## Data and split
+
+| Role | Tests used |
+|---|---|
+| Fit the cell model | HPPC, C/20, mixed cycles 1 and 2 |
+| Set `sigma_b` | mixed cycles 1 and 2, cross-fitted |
+| Calibrate `q` | mixed cycles 3 to 8 |
+| Report | UDDS, HWFET, LA92, US06. Run only after the rest is frozen |
+
+Primary cell: LG 18650HG2 (3 Ah, a common power-tool cell), -20 to 40 °C,
+[10.17632/cp3473x7xv.3](https://doi.org/10.17632/cp3473x7xv.3), CC BY 4.0.
+Second cell: Panasonic 18650PF,
+[10.17632/wykht8y7tg.1](https://doi.org/10.17632/wykht8y7tg.1), CC BY 4.0.
+Neither is committed here. A script fetches pinned copies.
+
+**Reference SOC** is `1 + Ah/Q`, with `Q` the C/20 discharge capacity measured in
+the same temperature campaign. The LG cell loses about 10 % of C/20 capacity
+across the campaigns (2.78 to 2.49 Ah), so using one fixed `Q`, as is common,
+would put an error of several percent into the reference itself.
+
+## Not in scope
+
+Balancing, protection and cell-monitor drivers. Safety cut-offs must stay in
+hardware and never depend on this estimate.
