@@ -44,7 +44,7 @@ lint:
 
 # ---- Cortex-M ------------------------------------------------------------
 ARM_CC    = arm-none-eabi-gcc
-ARM_FLAGS = -std=c99 -Icore/include $(WARN) -mcpu=cortex-m4 -mthumb \
+ARM_FLAGS = $(CSTD) -mcpu=cortex-m4 -mthumb \
             -mfloat-abi=hard -mfpu=fpv4-sp-d16 -Os -ffunction-sections
 
 arm: | $(BUILD)
@@ -52,12 +52,25 @@ arm: | $(BUILD)
 	arm-none-eabi-size $(BUILD)/sbms_m4.o
 	@sort -k2 -n -r $(BUILD)/sbms_m4.su | head -3
 
+ARM_LINK  = --specs=rdimon.specs -T firmware/mps2_an386.ld -nostartfiles \
+            -Wl,--gc-sections firmware/startup.c
+QEMU      = qemu-system-arm -M mps2-an386 -nographic -semihosting \
+            -icount shift=0
+
+# The unit tests must pass on the target, and a two-hour replay must print the
+# same digits as on the host.
 qemu: | $(BUILD)
-	$(ARM_CC) $(ARM_FLAGS) --specs=rdimon.specs -T firmware/mps2_an386.ld \
-	  -nostartfiles firmware/startup.c core/test/test_sbms.c $(SRC) \
+	$(ARM_CC) $(ARM_FLAGS) $(ARM_LINK) core/test/test_sbms.c $(SRC) \
 	  -o $(BUILD)/test_m4.elf -lm
-	qemu-system-arm -M mps2-an386 -nographic -semihosting \
-	  -kernel $(BUILD)/test_m4.elf
+	$(ARM_CC) $(ARM_FLAGS) -Iparams $(ARM_LINK) firmware/replay.c $(SRC) \
+	  -o $(BUILD)/replay_m4.elf -lm
+	$(CC) $(CSTD) $(CFLAGS) -Iparams firmware/replay.c $(SRC) \
+	  -o $(BUILD)/replay_host -lm
+	$(QEMU) -kernel $(BUILD)/test_m4.elf
+	$(BUILD)/replay_host > $(BUILD)/replay_host.txt
+	$(QEMU) -kernel $(BUILD)/replay_m4.elf > $(BUILD)/replay_m4.txt
+	cat $(BUILD)/replay_m4.txt
+	diff $(BUILD)/replay_host.txt $(BUILD)/replay_m4.txt
 
 # ---- Benchmark -----------------------------------------------------------
 data:

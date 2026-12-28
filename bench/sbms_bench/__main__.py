@@ -7,7 +7,7 @@ import json
 
 import numpy as np
 
-from . import datasets, evaluate, export
+from . import datasets, evaluate, export, figure
 from .core import ROOT, CellModel
 from .identify import fit_cell
 
@@ -89,6 +89,8 @@ def test() -> None:
             for scenario in evaluate.SCENARIOS:
                 res = evaluate.run_all(model, trips, method, scenario)
                 block = evaluate.summarise(res, band, capacity_band)
+                if set_name == "panasonic_transfer" and band is not None:
+                    block["recalibrated"] = evaluate.leave_one_out_coverage(res)
                 block["by_group"] = {
                     g: {
                         k: v
@@ -111,6 +113,9 @@ def test() -> None:
     (RESULTS / "benchmark.json").write_text(text + "\n")
     bands = report["bands"]["sbms"]
     export.write_header(lg_model, bands, PARAMS / "lg_hg2.h")
+    # Fixed before drawing, so the picture is not a selected best case.
+    shown = next(t for t in lg if t.label == "0degC/LA92")
+    figure.draw_trip(lg_model, shown, bands["soc"], RESULTS / "example.png")
     export.write_tables(report, RESULTS / "tables.md")
     print((RESULTS / "tables.md").read_text())
 

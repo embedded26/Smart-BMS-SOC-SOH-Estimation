@@ -112,6 +112,20 @@ def conformal_factor(scores: np.ndarray, miss_rate: float = MISS_RATE) -> float:
     return float(np.median(np.sort(scores, axis=0)[rank - 1]))
 
 
+def leave_one_out_coverage(results: list[list[Result]]) -> dict:
+    """Coverage and width if the band were calibrated on the cell's own trips."""
+    score = grid(results, lambda r: r.score)
+    sigma = grid(results, lambda r: r.sigma)
+    keep = ~np.eye(len(score), dtype=bool)
+    bands = np.array([conformal_factor(score[k]) for k in keep])
+    covered = (score <= bands[:, None]).mean(1)
+    return {
+        "trip_coverage_pct": 100 * float(covered.mean()),
+        "trip_coverage_95ci_pct": [100 * v for v in interval_of_mean(covered)],
+        "half_width_pct": 100 * float((bands[:, None] * sigma).mean()),
+    }
+
+
 def interval_of_mean(per_trip: np.ndarray, seed: int = 0) -> tuple[float, float]:
     """95 % bootstrap interval, resampling trips."""
     rng = np.random.default_rng(seed)

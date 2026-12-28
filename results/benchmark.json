@@ -511,6 +511,14 @@
      "noise": 0.335
     },
     "reopened_pct": 0.0,
+    "recalibrated": {
+     "trip_coverage_pct": 91.136,
+     "trip_coverage_95ci_pct": [
+      78.636,
+      99.318
+     ],
+     "half_width_pct": 3.821
+    },
     "by_group": {
      "0degC": {
       "trips": 7,
@@ -559,6 +567,14 @@
      "noise": 0.739
     },
     "reopened_pct": 0.0,
+    "recalibrated": {
+     "trip_coverage_pct": 91.136,
+     "trip_coverage_95ci_pct": [
+      79.545,
+      100.0
+     ],
+     "half_width_pct": 4.457
+    },
     "by_group": {
      "0degC": {
       "trips": 7,
@@ -607,6 +623,14 @@
      "noise": 0.915
     },
     "reopened_pct": 0.0,
+    "recalibrated": {
+     "trip_coverage_pct": 90.909,
+     "trip_coverage_95ci_pct": [
+      77.273,
+      100.0
+     ],
+     "half_width_pct": 4.393
+    },
     "by_group": {
      "0degC": {
       "trips": 7,
@@ -678,6 +702,14 @@
      "noise": 0.381
     },
     "reopened_pct": 0.0,
+    "recalibrated": {
+     "trip_coverage_pct": 90.682,
+     "trip_coverage_95ci_pct": [
+      78.182,
+      99.091
+     ],
+     "half_width_pct": 10.13
+    },
     "by_group": {
      "0degC": {
       "trips": 7,
@@ -726,6 +758,14 @@
      "noise": 0.821
     },
     "reopened_pct": 0.0,
+    "recalibrated": {
+     "trip_coverage_pct": 92.727,
+     "trip_coverage_95ci_pct": [
+      82.5,
+      98.864
+     ],
+     "half_width_pct": 8.507
+    },
     "by_group": {
      "0degC": {
       "trips": 7,
@@ -774,6 +814,14 @@
      "noise": 0.897
     },
     "reopened_pct": 0.682,
+    "recalibrated": {
+     "trip_coverage_pct": 91.364,
+     "trip_coverage_95ci_pct": [
+      80.0,
+      99.318
+     ],
+     "half_width_pct": 15.968
+    },
     "by_group": {
      "0degC": {
       "trips": 7,
