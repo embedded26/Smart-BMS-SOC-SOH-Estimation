@@ -9,4 +9,5 @@ The format follows [Keep a Changelog](https://keepachangelog.com/).
   uncertainty by cause.
 - Error band calibrated on whole trips, and an optional audit that checks the band after every full charge.
 - Benchmark on public data from three cells, against two Kalman filters and coulomb counting. One command repeats it.
+- Test coverage in CI, which fails below 95 % of the lines in `core/src`.
 - Tests on the host with sanitizers, a check against an independent filter, and a replay on an emulated Cortex-M4.

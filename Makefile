@@ -9,7 +9,7 @@ CSTD     = -std=c99 -Icore/include $(WARN)
 SRC      = core/src/sbms.c core/src/sbms_audit.c
 HDR      = core/include/sbms.h core/include/sbms_audit.h
 
-.PHONY: all test test-c test-py sanitize lint arm qemu data benchmark tune clean
+.PHONY: all test test-c test-py sanitize coverage lint arm qemu data benchmark tune clean
 
 all: $(BUILD)/libsbms.so
 
@@ -32,6 +32,19 @@ sanitize: | $(BUILD)
 	  -fno-sanitize-recover=all core/test/test_sbms.c $(SRC) \
 	  -o $(BUILD)/test_sanitize -lm
 	$(BUILD)/test_sanitize
+
+# Coverage of core/src by the C tests; fails below COVERAGE_MIN percent of lines.
+COVERAGE_MIN ?= 95
+coverage: | $(BUILD)
+	mkdir -p $(BUILD)/coverage
+	cd $(BUILD)/coverage && rm -f *.gcda && \
+	  $(CC) $(CSTD:-Icore/%=-I../../core/%) -O0 --coverage \
+	    ../../core/test/test_sbms.c $(SRC:%=../../%) -o test_coverage -lm && \
+	  ./test_coverage && gcov -b test_coverage-sbms.gcno test_coverage-sbms_audit.gcno | \
+	  awk -F'[:% ]+' '/^File/ {src=/core\/src\//; if (src) print} \
+	    src && /^(Lines|Taken)/ {print "  " $$0} \
+	    src && /^Lines/ && $$3+0 < $(COVERAGE_MIN) {bad=1} \
+	    END {if (bad) {print "Line coverage is below $(COVERAGE_MIN) percent"; exit 1}}'
 
 test-py: $(BUILD)/libsbms.so
 	PYTHONPATH=bench $(PYTHON) -m pytest -q tests

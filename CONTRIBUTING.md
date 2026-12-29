@@ -1,0 +1,18 @@
+# Contributing
+
+1. Create a branch, make the change, and add a test that fails without it.
+2. Run `make test lint sanitize coverage`. With the Arm tools and QEMU installed, also run `make arm qemu`.
+3. Update the README, `docs/` and `CHANGELOG.md` if behaviour or numbers change.
+4. Open a pull request. `main` accepts it only when both CI jobs pass.
+
+## Rules for the core
+
+- C99, no heap, no recursion, no global state, and no loop whose length depends on unchecked input.
+- Use `float`, and avoid silent conversion to `double`. The compiler flags in the Makefile reject it.
+- Every output is finite or comes with a status that says why it is not usable.
+
+## Changes that move the results
+
+The published numbers belong to the pinned package versions in `requirements.txt`. If a change affects the estimator, the
+fit or the calibration, run `make data benchmark` and commit the new `params/` and `results/` together with the change.
+Do not tune on the Samsung 30T data: it is the test that nothing else has seen.
