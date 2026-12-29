@@ -368,6 +368,80 @@ static void test_audit_log_spreads_over_any_trip(void)
     CHECK(fabsf(a.ah + 1.68f) < 1e-4f);
 }
 
+static bool nothing_known(const sbms_estimate_t *o)
+{
+    return o->soc_low == 0.0f && o->soc_high == 1.0f && o->soc_sigma == 1.0f &&
+           o->capacity_ah == 0.0f && o->coasted == 0u;
+}
+
+/* A refused start must not leave the caller with an old or random result. */
+static void test_a_refused_start_reports_that_nothing_is_known(void)
+{
+    sbms_t e;
+    sbms_estimate_t o;
+    const sbms_config_t c = config();
+    CHECK(sbms_init_from_rest(&e, &MODEL, &c, 1.0f, 25.0f, 3.0f) ==
+          SBMS_OUT_OF_MODEL);
+    memset(&o, 0x5A, sizeof o);
+    sbms_get(&e, &o);
+    CHECK(nothing_known(&o));
+    memset(&o, 0x5A, sizeof o);
+    sbms_get(NULL, &o);
+    CHECK(nothing_known(&o));
+}
+
+static void test_restart_with_its_own_configuration(void)
+{
+    sbms_t e;
+    sbms_audit_t a;
+    const sbms_config_t c = config();
+    CHECK(sbms_init(&e, &MODEL, &c, 0.9f, 0.1f, 3.0f) == SBMS_OK);
+    CHECK(sbms_init_from_rest(&e, e.model, &e.cfg, 3.6f, 25.0f, 3.0f) ==
+          SBMS_OK);
+    CHECK(e.cfg.sigma_voltage_noise == c.sigma_voltage_noise);
+    CHECK(e.cfg.soc_band == c.soc_band);
+    start_audit(&a);
+    CHECK(sbms_audit_init(&a, &a.cfg) == SBMS_OK);
+    CHECK(a.cfg.max_offset_a > 0.0f);
+    CHECK(fabsf(sbms_audit_band(&a) - 2.0f) < 1e-5f);
+}
+
+/* Readings that no resting cell gives must not become its capacity. */
+static void test_audit_ignores_an_impossible_rest(void)
+{
+    static const float BAD[][2] = {{0.0f, 25.0f},     {1.0f, 25.0f},
+                                   {2.8f, 25.0f},     {NAN, 25.0f},
+                                   {3.24f, INFINITY}, {3.24f, 60.0f}};
+    sbms_audit_t a;
+    for (size_t i = 0; i < sizeof BAD / sizeof BAD[0]; i++) {
+        start_audit(&a);
+        sbms_audit_count(&a, -1.0f, 3600.0f);
+        sbms_audit_log(&a, 0.67f, 0.01f);
+        sbms_audit_count(&a, 0.0f, 100.0f);
+        sbms_audit_log(&a, 0.67f, 0.01f);
+        sbms_audit_rest(&a, &MODEL, BAD[i][0], BAD[i][1]);
+        sbms_audit_count(&a, 1.0f, 3600.0f);
+        CHECK(sbms_audit_full(&a) == SBMS_AUDIT_NO_CAPACITY);
+        CHECK(a.capacity_ah == 0.0f);
+    }
+}
+
+/* In storage for months. The clock used to wrap, and the 10 mA offset then
+ * looked like 58 mA. */
+static void test_audit_refuses_a_trip_of_two_months(void)
+{
+    sbms_audit_t a;
+    start_audit(&a);
+    for (int i = 0; i < 60 * 24; i++) {
+        sbms_audit_count(&a, 0.01f, 3600.0f);
+        sbms_audit_log(&a, 0.5f, 0.01f);
+        CHECK(a.n <= SBMS_AUDIT_POINTS && a.period_ms > 0u);
+    }
+    CHECK(sbms_audit_full(&a) == SBMS_AUDIT_TOO_LONG);
+    CHECK(a.current_offset_a == 0.0f);
+    CHECK(audited_trip(&a, 0.05f, 0.02f, 25.0f) == SBMS_AUDIT_INSIDE);
+}
+
 int main(void)
 {
     test_rejects_bad_arguments();
@@ -386,6 +460,10 @@ int main(void)
     test_audit_band_moves_and_has_limits();
     test_audit_refuses_what_it_cannot_judge();
     test_audit_log_spreads_over_any_trip();
+    test_a_refused_start_reports_that_nothing_is_known();
+    test_restart_with_its_own_configuration();
+    test_audit_ignores_an_impossible_rest();
+    test_audit_refuses_a_trip_of_two_months();
     printf("%d checks, %d failures\n", checks, failures);
     return failures != 0;
 }

@@ -162,12 +162,16 @@ sbms_status_t sbms_init_from_rest(sbms_t *e, const sbms_model_t *model,
 sbms_status_t sbms_step(sbms_t *e, float current_a, float voltage_v,
                         float temp_c, float dt_s);
 
+/* Before a successful start the result is "nothing is known": a band of 0 to 1,
+ * soc and capacity_ah 0. */
 void sbms_get(const sbms_t *e, sbms_estimate_t *out);
 
 const char *sbms_cause_name(sbms_cause_t cause);
 
 /* Model lookups, exposed for tests and tools. */
 float sbms_ocv(const sbms_model_t *m, float soc, float temp_c, float *slope);
+/* False if the model cannot turn this rest into an SOC: see sbms_init_from_rest. */
+bool sbms_rest_usable(const sbms_model_t *m, float voltage_v, float temp_c);
 float sbms_soc_from_ocv(const sbms_model_t *m, float voltage_v, float temp_c);
 
 #ifdef __cplusplus

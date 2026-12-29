@@ -8,6 +8,12 @@
 #define MS_PER_HOUR 3.6e6f
 #define CURRENT_ABS_MAX 1000.0f
 #define DT_MAX_S 1.0e6f
+#define TOO_LONG_MS UINT32_MAX /* 49 days: the time stops there */
+
+static uint32_t add_ms(uint32_t a, uint32_t b)
+{
+    return b < TOO_LONG_MS - a ? a + b : TOO_LONG_MS;
+}
 
 void sbms_audit_default_config(sbms_audit_config_t *cfg, float band,
                                float score)
@@ -47,8 +53,9 @@ sbms_status_t sbms_audit_init(sbms_audit_t *a, const sbms_audit_config_t *cfg)
         !positive(cfg->max_offset_a) || !(cfg->max_rest_soc < 1.0f)) {
         return SBMS_BAD_ARGUMENT;
     }
+    const sbms_audit_config_t copy = *cfg; /* cfg may be &a->cfg */
     memset(a, 0, sizeof *a);
-    a->cfg = *cfg;
+    a->cfg = copy;
     a->log_score = logf(cfg->score);
     start_trip(a);
     return SBMS_OK;
@@ -64,15 +71,18 @@ void sbms_audit_count(sbms_audit_t *a, float current_a, float dt_s)
     const float sum = a->ah + add;
     a->ah_carry = (sum - a->ah) - add;
     a->ah = sum;
-    a->ms += (uint32_t)(dt_s * 1000.0f + 0.5f);
+    a->ms = add_ms(a->ms, (uint32_t)(dt_s * 1000.0f + 0.5f));
 }
 
 /* A fixed number of points for a trip of any length: when the log is full,
  * drop every other point and log half as often. */
 void sbms_audit_log(sbms_audit_t *a, float soc, float soc_sigma)
 {
+    if (a->ms == TOO_LONG_MS) {
+        return;
+    }
     if (a->n == 0 && a->due_ms == 0u) {
-        a->due_ms = a->ms + a->period_ms;
+        a->due_ms = add_ms(a->ms, a->period_ms);
     }
     if (a->ms < a->due_ms || !isfinite(soc) || !positive(soc_sigma)) {
         return;
@@ -86,17 +96,19 @@ void sbms_audit_log(sbms_audit_t *a, float soc, float soc_sigma)
     }
     const sbms_audit_point_t p = {a->ah, soc, soc_sigma, a->ms};
     a->log[a->n++] = p;
-    a->due_ms = a->ms + a->period_ms;
+    a->due_ms = add_ms(a->ms, a->period_ms);
 }
 
 void sbms_audit_rest(sbms_audit_t *a, const sbms_model_t *m, float voltage_v,
                      float temp_c)
 {
-    if (!isfinite(voltage_v) || !(temp_c >= a->cfg.min_rest_temp_c)) {
+    /* A loose sense wire reads 0 V, which would pass for an empty cell. */
+    if (!(temp_c >= a->cfg.min_rest_temp_c) ||
+        !sbms_rest_usable(m, voltage_v, temp_c)) {
         return;
     }
     const float soc = sbms_soc_from_ocv(m, voltage_v, temp_c);
-    if (isfinite(soc) && soc <= a->cfg.max_rest_soc) {
+    if (soc <= a->cfg.max_rest_soc) {
         a->rest_soc = soc;
         a->rest_ah = a->ah;
         a->rest_ms = a->ms;
@@ -112,6 +124,9 @@ static sbms_audit_result_t judge(sbms_audit_t *a)
 {
     if (a->n == 0 || a->ms == 0u) {
         return SBMS_AUDIT_NO_TRIP;
+    }
+    if (a->ms == TOO_LONG_MS) {
+        return SBMS_AUDIT_TOO_LONG;
     }
     const float offset = a->ah / ((float)a->ms / MS_PER_HOUR);
     if (!(fabsf(offset) <= a->cfg.max_offset_a)) {

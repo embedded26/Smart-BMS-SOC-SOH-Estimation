@@ -142,6 +142,8 @@ ways, OCV bent by 30 mV):
 |---|---|
 | A single full charge is not used as the reference | With 5 % capacity error and a 30 mA offset the hindsight SOC is off by 4 %, as much as the estimate |
 | Rests below about 0 °C are ignored | After ten minutes the capacity is within 2.2 % above 0 °C, but 4 % off at -10 °C and 14 % at -20 °C. The last good capacity is kept |
+| A rest voltage more than 0.1 V off the OCV curve is ignored | A loose sense wire reads 0 V, which would pass for an empty cell and give a wrong capacity |
+| No verdict after 49 days or more | The millisecond counter ends there |
 | The audit's own error is subtracted in quadrature | Otherwise a good cell would widen its band for no reason. The amount comes from the calibration trips |
 | The band never goes below the fleet's `q0` | Without this floor, warm trips narrowed the band and the cold trips after them were missed |
 | Step 0.2 | Larger steps repaired wrong models faster but cost width on the right one |

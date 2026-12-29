@@ -110,10 +110,10 @@ band opens up. `coasted` counts the samples since the voltage was last used.
 
 | Cost on Cortex-M4F, `-Os` | |
 |---|---|
-| Code | 4.7 kB, plus the C maths library |
+| Code | 4.9 kB, plus the C maths library |
 | Cell model in flash | 4.6 kB |
 | RAM per cell | 404 bytes, no heap |
-| Optional audit | 1.1 kB of code, 596 bytes of RAM per cell |
+| Optional audit | 1.2 kB of code, 596 bytes of RAM per cell |
 | Stack in `sbms_step` | 224 bytes, plus the maths library |
 | Work per step | about 5,600 instructions, counted in QEMU |
 
