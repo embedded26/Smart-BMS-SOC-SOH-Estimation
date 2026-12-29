@@ -1,7 +1,7 @@
 # Contributing
 
 1. Create a branch, make the change, and add a test that fails without it.
-2. Run `make test lint sanitize coverage`. With the Arm tools and QEMU installed, also run `make arm qemu`.
+2. Run `make test lint sanitize coverage`. With the Arm tools and QEMU installed, also run `make arm qemu board`.
 3. Update the README, `docs/` and `CHANGELOG.md` if behaviour or numbers change.
 4. Open a pull request. `main` accepts it only when both CI jobs pass.
 

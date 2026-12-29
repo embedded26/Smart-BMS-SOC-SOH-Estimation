@@ -1,4 +1,4 @@
-/* Minimal start-up code for running the tests in QEMU with semihosting. */
+/* Minimal start-up code for running the tests on an emulated or real Cortex-M4. */
 #include <stdint.h>
 #include <stdlib.h>
 
