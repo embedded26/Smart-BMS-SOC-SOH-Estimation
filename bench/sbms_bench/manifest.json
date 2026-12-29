@@ -1,0 +1,1171 @@
+{
+ "lg_hg2": {
+  "source": "https://doi.org/10.17632/cp3473x7xv.3",
+  "license": "CC BY 4.0",
+  "base_url": "https://raw.githubusercontent.com/ArpanBiswas99/Battery-State-of-Charge-Estimation/486d31407fff83f831ac65dc01cba1949a94172c/dataset/LG_HG2_parsed/",
+  "files": {
+   "25degC/549_C20DisCh_parsed.csv": {
+    "path": "25degC/549_C20DisCh_parsed.csv",
+    "sha256": "f6f0f96ef73c2d5bc62cb4c150f729a08c1bf26a191ee13920434f7350fda36f"
+   },
+   "25degC/549_HPPC_parsed.csv": {
+    "path": "25degC/549_HPPC_parsed.csv",
+    "sha256": "3958432e5ae8315435c9ba5bf185d99a20386fc43df338870e7149a41a4009de"
+   },
+   "25degC/551_LA92_parsed.csv": {
+    "path": "25degC/551_LA92_parsed.csv",
+    "sha256": "707003c97ee633e34c3c82edc282709db0f919c5203c0564a44a633788738c03"
+   },
+   "25degC/551_Mixed1_parsed.csv": {
+    "path": "25degC/551_Mixed1_parsed.csv",
+    "sha256": "4e19758ae3b00ec34c667cb9f9b284fb74d7d7ad7999c6e177461c516d6e65a8"
+   },
+   "25degC/551_Mixed2_parsed.csv": {
+    "path": "25degC/551_Mixed2_parsed.csv",
+    "sha256": "71a011d64145da461e71440e3e6bad5ed1bd67b4f028536f2ea99c910b9e1c23"
+   },
+   "25degC/551_UDDS_parsed.csv": {
+    "path": "25degC/551_UDDS_parsed.csv",
+    "sha256": "f4e8765a9065aec2aec5ada3d5713dbbbb325e6bf4eae46af2be2673336e78e4"
+   },
+   "25degC/551_US06_parsed.csv": {
+    "path": "25degC/551_US06_parsed.csv",
+    "sha256": "2e8d3d4553162d6a76c198d02578f881d7e47ce2ef99be3b39249c301af22277"
+   },
+   "25degC/552_Mixed3_parsed.csv": {
+    "path": "25degC/552_Mixed3_parsed.csv",
+    "sha256": "fe3ca94fed7739232576f68bfd478ebec82a42114025a768149c1756250e3ab1"
+   },
+   "25degC/552_Mixed4_parsed.csv": {
+    "path": "25degC/552_Mixed4_parsed.csv",
+    "sha256": "b4b9aff0c809df4e4a41492a4a086e1df74db537d813aafb9c1b115a0c96969d"
+   },
+   "25degC/552_Mixed5_parsed.csv": {
+    "path": "25degC/552_Mixed5_parsed.csv",
+    "sha256": "fd1c850135cc5456539a61ca4d44de49ceacf12ab47987af1b4e9e84656238f8"
+   },
+   "25degC/552_Mixed6_parsed.csv": {
+    "path": "25degC/552_Mixed6_parsed.csv",
+    "sha256": "790d6f4ed78a145ed2e650554ca1921c5d53bce03e2b03dbe88230ec1b1b7b8a"
+   },
+   "25degC/552_Mixed7_parsed.csv": {
+    "path": "25degC/552_Mixed7_parsed.csv",
+    "sha256": "84c92c9495782b75ae111d5151ea11bee4144d9bc86fa57fcc2f0a74eb506350"
+   },
+   "25degC/552_Mixed8_parsed.csv": {
+    "path": "25degC/552_Mixed8_parsed.csv",
+    "sha256": "0b636e688b876736b7d6105bde0de20fcc04783410b9cb51eea65ca401ef23b2"
+   },
+   "40degC/555_C20DisCh_parsed.csv": {
+    "path": "40degC/555_C20DisCh_parsed.csv",
+    "sha256": "30222fbbc360daad71c3f3bd6df3ee3daaef213c39903cb5ff7f6d0887597c37"
+   },
+   "40degC/555_HPPC_parsed.csv": {
+    "path": "40degC/555_HPPC_parsed.csv",
+    "sha256": "7db8e696915e020467e3ccbeb8dd0081cc886fbb7572312ac23dfdb516e3cbf5"
+   },
+   "40degC/556_HWFET_parsed.csv": {
+    "path": "40degC/556_HWFET_parsed.csv",
+    "sha256": "42c73cc4629c8ddc1da92e353d0c4686cc006ec566a7d19344a2a531620da619"
+   },
+   "40degC/556_LA92_parsed.csv": {
+    "path": "40degC/556_LA92_parsed.csv",
+    "sha256": "b978ecd6719eab7e5eeccd02c291c4911f9d1afbdbe8c90b825c07eb3fcfafea"
+   },
+   "40degC/556_Mixed1_parsed.csv": {
+    "path": "40degC/556_Mixed1_parsed.csv",
+    "sha256": "5982583a8f1b21151adfb5bfa2848308cfe84044d1436f82f5cd9919ef09e7d1"
+   },
+   "40degC/556_Mixed2_parsed.csv": {
+    "path": "40degC/556_Mixed2_parsed.csv",
+    "sha256": "923a5df9e4db3b22218ccf1c5c66e44787cd8dbf0bbe77cb1c1d45957fcb4a0c"
+   },
+   "40degC/556_UDDS_parsed.csv": {
+    "path": "40degC/556_UDDS_parsed.csv",
+    "sha256": "32d4c1c3a63dca4285e40cd3c8c66c88ffc1cf95e32ac5715a2d6871aa31ea15"
+   },
+   "40degC/556_US06_parsed.csv": {
+    "path": "40degC/556_US06_parsed.csv",
+    "sha256": "b2a16c7cf6a72330abeb16b0ec10cc9e48f61247f032488748f97b9b63b95b51"
+   },
+   "40degC/557_Mixed3_parsed.csv": {
+    "path": "40degC/557_Mixed3_parsed.csv",
+    "sha256": "c433bc6bad95ead3be24332043e5b108740f437758669558c8a71b9ee88dd3fe"
+   },
+   "10degC/567_Mixed1_parsed.csv": {
+    "path": "10degC/567_Mixed1_parsed.csv",
+    "sha256": "b87f8210c1157f3344df3641a498896a94bf666dfbbf85948b120475b0fc197a"
+   },
+   "10degC/567_Mixed2_parsed.csv": {
+    "path": "10degC/567_Mixed2_parsed.csv",
+    "sha256": "eca77ace3570aae42db08132040c92f0f830c6870f1cc01eea83c61a58f5086a"
+   },
+   "10degC/567_US06_parsed.csv": {
+    "path": "10degC/567_US06_parsed.csv",
+    "sha256": "49f7ad939acb806c38d0d290045f146ffc2a50b75d3f76a85523cfe82e598653"
+   },
+   "10degC/571_Mixed4_parsed.csv": {
+    "path": "10degC/571_Mixed4_parsed.csv",
+    "sha256": "abf5483d7796d0d516025504a79bcb1a9580f8677b2bf95a9153d875d65a625d"
+   },
+   "10degC/571_Mixed5_parsed.csv": {
+    "path": "10degC/571_Mixed5_parsed.csv",
+    "sha256": "4d6e86c4ee83fd4aeae04cf8af28f59515bc5d96a128abbeb418eee96ceb15ef"
+   },
+   "10degC/571_Mixed6_parsed.csv": {
+    "path": "10degC/571_Mixed6_parsed.csv",
+    "sha256": "a9b537866b7c00f018cabbce33f6b2537b015c74ce1bef4da9e78c5d648b72ed"
+   },
+   "10degC/571_Mixed7_parsed.csv": {
+    "path": "10degC/571_Mixed7_parsed.csv",
+    "sha256": "cae484eff87de6248668ae13b78824db89d2ac280d98596e46df5780b61333bc"
+   },
+   "10degC/571_Mixed8_parsed.csv": {
+    "path": "10degC/571_Mixed8_parsed.csv",
+    "sha256": "66879c05376db3f5fad9e7b392e16e73eef9dff82c4c3da8bffb7bc47f0fc35b"
+   },
+   "10degC/575_C20DisCh_parsed.csv": {
+    "path": "10degC/575_C20DisCh_parsed.csv",
+    "sha256": "218019504b51c090e7e2fa298898c80c54767dc2441b75201d68cc658f384e89"
+   },
+   "10degC/575_HPPC_parsed.csv": {
+    "path": "10degC/575_HPPC_parsed.csv",
+    "sha256": "6216461476548251cfef1f11f3172d55bf2493ca86425b30b5f20932f4a0864d"
+   },
+   "10degC/576_HWFET_parsed.csv": {
+    "path": "10degC/576_HWFET_parsed.csv",
+    "sha256": "0492ede218923559fd15f8277aeaa055d6b9d2a4f0a241fd4249821a6e9b95e3"
+   },
+   "10degC/576_UDDS_parsed.csv": {
+    "path": "10degC/576_UDDS_parsed.csv",
+    "sha256": "4f41a0204728dafbf274fd46fbd9a911a69960402a246ae236c443529fc8ebfe"
+   },
+   "0degC/585_C20DisCh_parsed.csv": {
+    "path": "0degC/585_C20DisCh_parsed.csv",
+    "sha256": "6d6be17b6794c0754fc7220d1da8c8df4914637cf0c3b186a05ae2ecf1f906c4"
+   },
+   "0degC/585_HPPC_parsed.csv": {
+    "path": "0degC/585_HPPC_parsed.csv",
+    "sha256": "5000e0c7328167da07f03dfdaab7b2e10c24f6764943210ce3e4b39955de258c"
+   },
+   "0degC/589_HWFET_parsed.csv": {
+    "path": "0degC/589_HWFET_parsed.csv",
+    "sha256": "4d5054af8426e95723f4729871961e8ca46765d8fc1541c856aeef95aa215188"
+   },
+   "0degC/589_LA92_parsed.csv": {
+    "path": "0degC/589_LA92_parsed.csv",
+    "sha256": "ba28409d9305b92d775441e88fce1f3c5121d5a53c23966b5cf4f9142a4c93fa"
+   },
+   "0degC/589_Mixed1_parsed.csv": {
+    "path": "0degC/589_Mixed1_parsed.csv",
+    "sha256": "d6d051952721e52e8fbba36cb600a2d468375da7df1255028ca4112b94e57dde"
+   },
+   "0degC/589_Mixed2_parsed.csv": {
+    "path": "0degC/589_Mixed2_parsed.csv",
+    "sha256": "7e782d1341685ca99c9a86c3bb506603fdd597768fea3c024b0f1a9db2e97e77"
+   },
+   "0degC/589_UDDS_parsed.csv": {
+    "path": "0degC/589_UDDS_parsed.csv",
+    "sha256": "5acda05329d9077dc560a136fed14a4ec6ae9e5c01662e966cb83a5941eff513"
+   },
+   "0degC/589_US06_parsed.csv": {
+    "path": "0degC/589_US06_parsed.csv",
+    "sha256": "e3f3bfd2cf9c95ef52a04050428a10b56876209489b4fb44668fc5e01de50961"
+   },
+   "0degC/590_Mixed4_parsed.csv": {
+    "path": "0degC/590_Mixed4_parsed.csv",
+    "sha256": "465831396ac1041561ff5e3fb7a48ef664faa5450d947f3148e3521ed618742c"
+   },
+   "0degC/590_Mixed5_parsed.csv": {
+    "path": "0degC/590_Mixed5_parsed.csv",
+    "sha256": "d94dca573e4ef73972088b08073de3b831aeaef62899324354bab2e00b43ffbe"
+   },
+   "0degC/590_Mixed6_parsed.csv": {
+    "path": "0degC/590_Mixed6_parsed.csv",
+    "sha256": "a5726a16ebbae1d12a02d69d1a9c4b4659ccba4b8f55e63c6cc295e00902eb04"
+   },
+   "0degC/590_Mixed7_parsed.csv": {
+    "path": "0degC/590_Mixed7_parsed.csv",
+    "sha256": "a36c88bfd75354377fc74107aa53c20ba3db1d61511f5a0a5cc8d259e9574e0a"
+   },
+   "0degC/590_Mixed8_parsed.csv": {
+    "path": "0degC/590_Mixed8_parsed.csv",
+    "sha256": "e05d8823fe190748b062d020314585a2e4847fb89886007f83a1ea77fc228f87"
+   },
+   "n10degC/593_C20DisCh_parsed.csv": {
+    "path": "n10degC/593_C20DisCh_parsed.csv",
+    "sha256": "0b0fe6e1746e2c69475e5741dcf834d9b47c8bdf3ec938c4c4662266cea1c1a7"
+   },
+   "n10degC/593_HPPC_parsed.csv": {
+    "path": "n10degC/593_HPPC_parsed.csv",
+    "sha256": "ba6469c3bc420a2d4d89c1609ee04c101ebfbb4d379d0f07964a38eecf7148a0"
+   },
+   "n10degC/596_HWFET_parsed.csv": {
+    "path": "n10degC/596_HWFET_parsed.csv",
+    "sha256": "60e730af9c99c10f8ceea5cc16af499e2098b528fcf46fda18406e14755636ed"
+   },
+   "n10degC/596_LA92_parsed.csv": {
+    "path": "n10degC/596_LA92_parsed.csv",
+    "sha256": "e18dd23aa0f28d2491d46913bb12b8a56d89d18e18e1ec39ed377a2ace3b5aeb"
+   },
+   "n10degC/596_UDDS_parsed.csv": {
+    "path": "n10degC/596_UDDS_parsed.csv",
+    "sha256": "d818ee515368647ef18a1c46a063d4c07b39ca0b33eebfb905ca64a3b9e59e60"
+   },
+   "n10degC/601_Mixed1_parsed.csv": {
+    "path": "n10degC/601_Mixed1_parsed.csv",
+    "sha256": "216a25e816d8d125080556a37ab90521ac35b629a030844ff39f56d12e6835fa"
+   },
+   "n10degC/601_Mixed2_parsed.csv": {
+    "path": "n10degC/601_Mixed2_parsed.csv",
+    "sha256": "a96ac22f2f1a56c505656c95fed7f89af19b657e666cc1497e42a00462b7f34c"
+   },
+   "n10degC/601_US06_parsed.csv": {
+    "path": "n10degC/601_US06_parsed.csv",
+    "sha256": "85570b8ef021c01181ac15f7371de40ce6ad61f4bd73910bd25001083a620200"
+   },
+   "n10degC/602_Mixed4_parsed.csv": {
+    "path": "n10degC/602_Mixed4_parsed.csv",
+    "sha256": "9b5985259ad9575cff3a63cee0b7eaca06a2ecb09724f26cd7763a0271fd5c37"
+   },
+   "n10degC/602_Mixed5_parsed.csv": {
+    "path": "n10degC/602_Mixed5_parsed.csv",
+    "sha256": "57707194ef25c3cf73ca77fe61788f65933aff5a66dcece3c2545960ccc778f1"
+   },
+   "n10degC/604_Mixed3_parsed.csv": {
+    "path": "n10degC/604_Mixed3_parsed.csv",
+    "sha256": "f7ad88f0098bcb7323e8c44d06c525de3f069e92fa22dd8c7877912f02afb066"
+   },
+   "n10degC/604_Mixed6_parsed.csv": {
+    "path": "n10degC/604_Mixed6_parsed.csv",
+    "sha256": "5f9500d54101bd58b23081fdd4c3327893aecdcce04bf514401e06533389a966"
+   },
+   "n10degC/604_Mixed7_parsed.csv": {
+    "path": "n10degC/604_Mixed7_parsed.csv",
+    "sha256": "fb6e42092c2df743bd06000a25017c1101c44c2df7bdc1c3e4dbfa6a44619170"
+   },
+   "n10degC/604_Mixed8_parsed.csv": {
+    "path": "n10degC/604_Mixed8_parsed.csv",
+    "sha256": "3a4c40e5ade556221c2b605c566ce8a4a9c88a9529160e86872b3c93d21545c2"
+   },
+   "n20degC/607_C20DisCh_parsed.csv": {
+    "path": "n20degC/607_C20DisCh_parsed.csv",
+    "sha256": "d2eb393d7eb8ddb006278a079a0385d0ced32af3d1d96db9facc0ff50de451a6"
+   },
+   "n20degC/607_HPPC_parsed.csv": {
+    "path": "n20degC/607_HPPC_parsed.csv",
+    "sha256": "d4efb3b21d717a7e64a4a346a1c0ab222b595ec973724a5abcedc1a12949d22f"
+   },
+   "n20degC/610_HWFET_parsed.csv": {
+    "path": "n20degC/610_HWFET_parsed.csv",
+    "sha256": "c67344f70dd6ea7b10e9dd0adcca7a8334780a9ef65cf33fccec8f2b1806e348"
+   },
+   "n20degC/610_LA92_parsed.csv": {
+    "path": "n20degC/610_LA92_parsed.csv",
+    "sha256": "daf638b6cec6d1a82b570768dde697a5d081432e0d84bc37e1426b3f503fa9f5"
+   },
+   "n20degC/610_Mixed1_parsed.csv": {
+    "path": "n20degC/610_Mixed1_parsed.csv",
+    "sha256": "8b3bae32fbba5b2b3caada1db0d38c6396065c3d34f044c238e9f77fe68b5427"
+   },
+   "n20degC/610_Mixed2_parsed.csv": {
+    "path": "n20degC/610_Mixed2_parsed.csv",
+    "sha256": "92e5c9fa967d6f3d714adc11249a75511583666034b242eb35c00ee60e7ffa7e"
+   },
+   "n20degC/610_UDDS_parsed.csv": {
+    "path": "n20degC/610_UDDS_parsed.csv",
+    "sha256": "9d2801c376240ade117d47180c296321836f62d9ddd7418901329bfc77ecbfc0"
+   },
+   "n20degC/610_US06_parsed.csv": {
+    "path": "n20degC/610_US06_parsed.csv",
+    "sha256": "1cc9b29b4d07f1c83968bf89b95cf3e93f67f7a29ff5d28a91dca9729bbe5f07"
+   },
+   "n20degC/611_Mixed3_parsed.csv": {
+    "path": "n20degC/611_Mixed3_parsed.csv",
+    "sha256": "edc7e89b1213541b2e3bfe9f9c061b9c8055177230fd24f71748949ed1f1801f"
+   },
+   "n20degC/611_Mixed4_parsed.csv": {
+    "path": "n20degC/611_Mixed4_parsed.csv",
+    "sha256": "cbc023ba3765db53c6cf9951699d6c78d110ddad021b54a3c69eb1ca5c18fb2f"
+   },
+   "n20degC/611_Mixed5_parsed.csv": {
+    "path": "n20degC/611_Mixed5_parsed.csv",
+    "sha256": "58ca0649037e8321945db5f7fd0fd04c8cc0643b9e049c59ef08d12fc62f9964"
+   },
+   "n20degC/611_Mixed6_parsed.csv": {
+    "path": "n20degC/611_Mixed6_parsed.csv",
+    "sha256": "32fb9b6e23d2d4395b1cb339f9a19e5ff6e7429019fcab9390c1cc2619dd8e38"
+   },
+   "n20degC/611_Mixed7_parsed.csv": {
+    "path": "n20degC/611_Mixed7_parsed.csv",
+    "sha256": "c8b9a02253777af607010ffa35397327eb76b33028dfcee123fe2cb1bbc4d26e"
+   },
+   "n20degC/611_Mixed8_parsed.csv": {
+    "path": "n20degC/611_Mixed8_parsed.csv",
+    "sha256": "244bbd996c8bf00034f52939ff938cbd970c084a1ef0cd3e0aa698a29f3d46bc"
+   }
+  }
+ },
+ "panasonic_18650pf": {
+  "source": "https://doi.org/10.17632/wykht8y7tg.1",
+  "license": "CC BY 4.0",
+  "base_url": "https://raw.githubusercontent.com/fededc88/Panasonic-18650PF-Data/6d720489c9b5b95624e448d44e8e2c0e48bdacaf/",
+  "files": {
+   "25degC/03-11-17_08.47 25degC_5Pulse_HPPC_Pan18650PF.mat": {
+    "path": "Panasonic 18650PF Data/25degC/5 pulse disch/03-11-17_08.47 25degC_5Pulse_HPPC_Pan18650PF.mat",
+    "sha256": "21f5d94812f5059bc484ce44cccf1485c3b0dc02e36f36d80f9d24173ac1a8e6"
+   },
+   "25degC/05-08-17_13.26 C20 OCV Test_C20_25dC.mat": {
+    "path": "Panasonic 18650PF Data/25degC/C20 OCV and 1C discharge tests_start_of_tests/05-08-17_13.26 C20 OCV Test_C20_25dC.mat",
+    "sha256": "c52c1941bc6ef8897578efea5316521297a05d5f6c042d07e66003bd5427f7fa"
+   },
+   "25degC/03-18-17_02.17 25degC_Cycle_1_Pan18650PF.mat": {
+    "path": "Panasonic 18650PF Data/25degC/Drive cycles/03-18-17_02.17 25degC_Cycle_1_Pan18650PF.mat",
+    "sha256": "2926d32c3790062a5b29eeb5fdde7a580ae4d09b7a50b4ee9951ae5a42f24e28"
+   },
+   "25degC/03-19-17_03.25 25degC_Cycle_2_Pan18650PF.mat": {
+    "path": "Panasonic 18650PF Data/25degC/Drive cycles/03-19-17_03.25 25degC_Cycle_2_Pan18650PF.mat",
+    "sha256": "9e716ba5040ead435bec2c3d382c87db1b8f7580ea262e2d8613bc109e3e67ea"
+   },
+   "25degC/03-19-17_09.07 25degC_Cycle_3_Pan18650PF.mat": {
+    "path": "Panasonic 18650PF Data/25degC/Drive cycles/03-19-17_09.07 25degC_Cycle_3_Pan18650PF.mat",
+    "sha256": "e7623286ed0f3269021141e2efdba95eb648a68e725d2c63520ce693623511fb"
+   },
+   "25degC/03-19-17_14.31 25degC_Cycle_4_Pan18650PF.mat": {
+    "path": "Panasonic 18650PF Data/25degC/Drive cycles/03-19-17_14.31 25degC_Cycle_4_Pan18650PF.mat",
+    "sha256": "5623114bb567a4afd9ffc5167a8d3961682d5d332030d070e735659c18082895"
+   },
+   "25degC/03-20-17_01.43 25degC_US06_Pan18650PF.mat": {
+    "path": "Panasonic 18650PF Data/25degC/Drive cycles/03-20-17_01.43 25degC_US06_Pan18650PF.mat",
+    "sha256": "c12a57f8fa2bfcb7fcd30f243781390e1567acb369da647e6bdc08885deb0ac4"
+   },
+   "25degC/03-20-17_05.56 25degC_HWFTa_Pan18650PF.mat": {
+    "path": "Panasonic 18650PF Data/25degC/Drive cycles/03-20-17_05.56 25degC_HWFTa_Pan18650PF.mat",
+    "sha256": "333d23b6eb7615d673190ee77d74e54f76ddbdc2b607eae6d1dd57ef6ed0e77b"
+   },
+   "25degC/03-20-17_19.27 25degC_HWFTb_Pan18650PF.mat": {
+    "path": "Panasonic 18650PF Data/25degC/Drive cycles/03-20-17_19.27 25degC_HWFTb_Pan18650PF.mat",
+    "sha256": "ecb2fe03608f26ea03b3d8520f86ad1eb51f7d358a97b290467afebc885af325"
+   },
+   "25degC/03-21-17_00.29 25degC_UDDS_Pan18650PF.mat": {
+    "path": "Panasonic 18650PF Data/25degC/Drive cycles/03-21-17_00.29 25degC_UDDS_Pan18650PF.mat",
+    "sha256": "cb9d830727474c17a8eb624bfd16bbf1f4c306c8d32f831ed58ccdb820f0376a"
+   },
+   "25degC/03-21-17_09.38 25degC_LA92_Pan18650PF.mat": {
+    "path": "Panasonic 18650PF Data/25degC/Drive cycles/03-21-17_09.38 25degC_LA92_Pan18650PF.mat",
+    "sha256": "808e837526a8c319b9ea5c63466205de900eab6d708445318e9db0a082fe6f31"
+   },
+   "25degC/03-21-17_16.27 25degC_NN_Pan18650PF.mat": {
+    "path": "Panasonic 18650PF Data/25degC/Drive cycles/03-21-17_16.27 25degC_NN_Pan18650PF.mat",
+    "sha256": "972a98f2fc86307dbcf9c3c9300ff7650bb6bb25943c245d789bce09e889630c"
+   },
+   "10degC/03-27-17_09.06 10degC_5Pulse_HPPC_Pan18650PF.mat": {
+    "path": "10degC/5 pulse test/03-27-17_09.06 10degC_5Pulse_HPPC_Pan18650PF.mat",
+    "sha256": "9916ab97e0ea0bac54bed89695e8f638e24302b22633deceee2f77beb5f1e07b"
+   },
+   "10degC/03-27-17_09.06 10degC_HWFET_Pan18650PF.mat": {
+    "path": "10degC/Drive Cycles/03-27-17_09.06 10degC_HWFET_Pan18650PF.mat",
+    "sha256": "f37d7b28acbdf8d68d63a50cd5359eb5a37ba755a939007ccd21fa276207d4cd"
+   },
+   "10degC/03-27-17_09.06 10degC_LA92_Pan18650PF.mat": {
+    "path": "10degC/Drive Cycles/03-27-17_09.06 10degC_LA92_Pan18650PF.mat",
+    "sha256": "fa07e78f300ec15d58e110675268c1ca9c20a606526330b3b2d0ec40b1e15c9c"
+   },
+   "10degC/03-27-17_09.06 10degC_NN_Pan18650PF.mat": {
+    "path": "10degC/Drive Cycles/03-27-17_09.06 10degC_NN_Pan18650PF.mat",
+    "sha256": "1fdb4734379eb58b92f9a167e93b4022e9914f482ad294c4549375b88caf2125"
+   },
+   "10degC/03-27-17_09.06 10degC_UDDS_Pan18650PF.mat": {
+    "path": "10degC/Drive Cycles/03-27-17_09.06 10degC_UDDS_Pan18650PF.mat",
+    "sha256": "971ac1c69feeb81e1f469b6385044660df13cc200f78d204d26ef0f70a7f35bb"
+   },
+   "10degC/03-27-17_09.06 10degC_US06_Pan18650PF.mat": {
+    "path": "10degC/Drive Cycles/03-27-17_09.06 10degC_US06_Pan18650PF.mat",
+    "sha256": "7020ba0944112eb635430ceaddbe287576d06f55ee56840ac3c30feec65af7cd"
+   },
+   "10degC/03-28-17_12.51 10degC_Cycle_1_Pan18650PF.mat": {
+    "path": "10degC/Drive Cycles/03-28-17_12.51 10degC_Cycle_1_Pan18650PF.mat",
+    "sha256": "a90db19e0336657d808e8238e705030dd0b68aeaa4f3b5b523c13e95b074bc24"
+   },
+   "10degC/03-28-17_18.18 10degC_Cycle_2_Pan18650PF.mat": {
+    "path": "10degC/Drive Cycles/03-28-17_18.18 10degC_Cycle_2_Pan18650PF.mat",
+    "sha256": "0d256045162ad5be8ee23b11a331d1646bce92562e266b3270aca42397894d33"
+   },
+   "10degC/04-05-17_17.04 10degC_Cycle_3_Pan18650PF.mat": {
+    "path": "10degC/Drive Cycles/04-05-17_17.04 10degC_Cycle_3_Pan18650PF.mat",
+    "sha256": "aec8445ad51a676cc1451444cd14f9aca62d6355b2fcb1c0b54d3e61655fb769"
+   },
+   "10degC/04-05-17_22.50 10degC_Cycle_4_Pan18650PF.mat": {
+    "path": "10degC/Drive Cycles/04-05-17_22.50 10degC_Cycle_4_Pan18650PF.mat",
+    "sha256": "79a6fd2ab41341003f8c4a6451258bab7d29430fabb1b71a01298fd88edfb799"
+   },
+   "0degC/05-20-17_10.44 0degC_5pulse_HPPC_Pan18650PF.mat": {
+    "path": "0degC/5 pulse/05-20-17_10.44 0degC_5pulse_HPPC_Pan18650PF.mat",
+    "sha256": "c887b5837935a101802c4f99ff7a6a594d630dcc92ffcdcf0a15319793c9fe39"
+   },
+   "0degC/05-30-17_12.56 0degC_Cycle_1_Pan18650PF.mat": {
+    "path": "0degC/Drive cycles/05-30-17_12.56 0degC_Cycle_1_Pan18650PF.mat",
+    "sha256": "b40c5d6cb7ee52b22e140f7b9fa22fd1ca03fe6c998edaa4ad54cad1786efaa1"
+   },
+   "0degC/05-30-17_20.16 0degC_Cycle_2_Pan18650PF.mat": {
+    "path": "0degC/Drive cycles/05-30-17_20.16 0degC_Cycle_2_Pan18650PF.mat",
+    "sha256": "c3329eae2d18622cfc2a0aeb3b4c64bd6e426ad782166b4e6e452d7fd0d4c3e5"
+   },
+   "0degC/06-01-17_10.36 0degC_LA92_Pan18650PF.mat": {
+    "path": "0degC/Drive cycles/06-01-17_10.36 0degC_LA92_Pan18650PF.mat",
+    "sha256": "3225340cb1a3b8ef2527c703b71953ff7e47b853bf2442b9eb0185e37c5d7e4a"
+   },
+   "0degC/06-01-17_10.36 0degC_NN_Pan18650PF.mat": {
+    "path": "0degC/Drive cycles/06-01-17_10.36 0degC_NN_Pan18650PF.mat",
+    "sha256": "697d8d0a1a79fceb1eb6e52609de815bcbceaf8bc336242f245ac4fda601522c"
+   },
+   "0degC/06-01-17_15.36 0degC_Cycle_3_Pan18650PF.mat": {
+    "path": "0degC/Drive cycles/06-01-17_15.36 0degC_Cycle_3_Pan18650PF.mat",
+    "sha256": "6a37121c2ab6d7794dcb502b01e97aa1de1ca3f3ee6d0a628b56f2f96cb5de9c"
+   },
+   "0degC/06-01-17_22.03 0degC_Cycle_4_Pan18650PF.mat": {
+    "path": "0degC/Drive cycles/06-01-17_22.03 0degC_Cycle_4_Pan18650PF.mat",
+    "sha256": "56f0ee7bd700df37cb272e8bafbb8618add3a324ad351199d59f596ea5c2be49"
+   },
+   "0degC/06-02-17_04.58 0degC_US06_Pan18650PF.mat": {
+    "path": "0degC/Drive cycles/06-02-17_04.58 0degC_US06_Pan18650PF.mat",
+    "sha256": "03707d28515c2d83ebcf9f29d52246c76706384b6846fd6a1adade88b624038e"
+   },
+   "0degC/06-02-17_10.43 0degC_HWFET_Pan18650PF.mat": {
+    "path": "0degC/Drive cycles/06-02-17_10.43 0degC_HWFET_Pan18650PF.mat",
+    "sha256": "63e95c5d0c1c071f77137ad4518c1550845f20f9acded0440b8a34a8ce77927c"
+   },
+   "0degC/06-02-17_17.14 0degC_UDDS_Pan18650PF.mat": {
+    "path": "0degC/Drive cycles/06-02-17_17.14 0degC_UDDS_Pan18650PF.mat",
+    "sha256": "f43128fcacbd3f2c65955e02a0431be32addd1c0c847677cbe30e9d9054c6aa5"
+   }
+  }
+ },
+ "samsung_30t": {
+  "source": "https://doi.org/10.17632/9xyvy2njj3.2",
+  "license": "CC BY 4.0",
+  "base_url": "https://raw.githubusercontent.com/ghanrabban/MATLAB-Extended-Kalman-Filter-for-EV-Battery/10cf68facd9587466b8302ebeb52866f4d254cf3/Battery%20Datasets/Raw%20Dataset/",
+  "files": {
+   "-10degC/06-14-19_17.40 847_HPPC_-10degC_IN21700_30T.mat": {
+    "path": "-10degC/06-14-19_17.40 847_HPPC_-10degC_IN21700_30T.mat",
+    "sha256": "0f68be7b64d5f612cee2ef4f63f1aaee9e26ca3fe34b3eb7a9b5247cd1481176"
+   },
+   "-10degC/06-16-19_00.42 847_C20DisCh_-10degC_IN21700_30T.mat": {
+    "path": "-10degC/06-16-19_00.42 847_C20DisCh_-10degC_IN21700_30T.mat",
+    "sha256": "d8878e6a04c4cbb7e3a2aa9861c2529988f63d4357cf3c9b4190bb2a2055b558"
+   },
+   "-10degC/06-23-19_11.02 859_Charge1_-10degC_IN21700_30T.mat": {
+    "path": "-10degC/06-23-19_11.02 859_Charge1_-10degC_IN21700_30T.mat",
+    "sha256": "170567cedc417872e77041732e86cc0da0c421eb4716ec35873eef13ae76e1aa"
+   },
+   "-10degC/06-23-19_13.40 859_Charge2_-10degC_IN21700_30T.mat": {
+    "path": "-10degC/06-23-19_13.40 859_Charge2_-10degC_IN21700_30T.mat",
+    "sha256": "3057fca8069ee62ceb0ccaa684512b92a9b34b4585d615c62f239b2977d37ef6"
+   },
+   "-10degC/06-23-19_16.48 859_UDDS_-10degC_IN21700_30T.mat": {
+    "path": "-10degC/06-23-19_16.48 859_UDDS_-10degC_IN21700_30T.mat",
+    "sha256": "ec5b1ebdad1b85a42a2adc90208e125d1b09518ecf0420ca84360fb15d9da462"
+   },
+   "-10degC/06-23-19_18.11 859_Charge3_-10degC_IN21700_30T.mat": {
+    "path": "-10degC/06-23-19_18.11 859_Charge3_-10degC_IN21700_30T.mat",
+    "sha256": "a15aaa159e63d14bb347dd5dc9db751fe6398d50ba735f94789eade9d2573e77"
+   },
+   "-10degC/06-24-19_02.36 859_HWFET_-10degC_IN21700_30T.mat": {
+    "path": "-10degC/06-24-19_02.36 859_HWFET_-10degC_IN21700_30T.mat",
+    "sha256": "25b08b15fd10513f08f39bc9cff2149157028833ee288cfbe2c412289eaa1d8c"
+   },
+   "-10degC/06-24-19_03.14 859_Charge4_-10degC_IN21700_30T.mat": {
+    "path": "-10degC/06-24-19_03.14 859_Charge4_-10degC_IN21700_30T.mat",
+    "sha256": "627d5c65111e208d2b196e0c8cdbdee0cac41c7093746df252a53b3c1eb68a38"
+   },
+   "-10degC/06-24-19_07.58 859_LA92_-10degC_IN21700_30T.mat": {
+    "path": "-10degC/06-24-19_07.58 859_LA92_-10degC_IN21700_30T.mat",
+    "sha256": "493868506da29eac1f4e2846c01633ea84303fec8d7fe0df1352abd45227379a"
+   },
+   "-10degC/06-24-19_08.49 859_Charge5_-10degC_IN21700_30T.mat": {
+    "path": "-10degC/06-24-19_08.49 859_Charge5_-10degC_IN21700_30T.mat",
+    "sha256": "8b29b3acf33178ed3bfda4ba947bfd05c9dc78b7fbd27fc603b9f02d7c737eda"
+   },
+   "-10degC/06-24-19_15.10 859_US06_-10degC_IN21700_30T.mat": {
+    "path": "-10degC/06-24-19_15.10 859_US06_-10degC_IN21700_30T.mat",
+    "sha256": "421da08710d83d4bdac241b054ed710e532ff1ce20220e39b4ee2bfd35b50c85"
+   },
+   "-10degC/06-24-19_15.37 859_Charge6_-10degC_IN21700_30T.mat": {
+    "path": "-10degC/06-24-19_15.37 859_Charge6_-10degC_IN21700_30T.mat",
+    "sha256": "24c6ae23302a8564a67de343dc87991d65f2fa58e0713a5c2cbcf56d13994b65"
+   },
+   "-10degC/06-24-19_19.52 859_Mixed1_-10degC_IN21700_30T.mat": {
+    "path": "-10degC/06-24-19_19.52 859_Mixed1_-10degC_IN21700_30T.mat",
+    "sha256": "2cb80d625f53f71ce4cf195fc407e49287a451ec8e9d77b8d3055787924074dc"
+   },
+   "-10degC/06-24-19_20.37 859_Charge7_-10degC_IN21700_30T.mat": {
+    "path": "-10degC/06-24-19_20.37 859_Charge7_-10degC_IN21700_30T.mat",
+    "sha256": "5e3b339d62e4f0a4fd23ab26c5e8367badd46717266c1ccb6b20ffff794d30ab"
+   },
+   "-10degC/06-25-19_02.09 859_Mixed2_-10degC_IN21700_30T.mat": {
+    "path": "-10degC/06-25-19_02.09 859_Mixed2_-10degC_IN21700_30T.mat",
+    "sha256": "25b31ea1a4c7b94442fabde050fa4a0a0a5baa56be7b017c227de8237755178d"
+   },
+   "-10degC/06-25-19_03.02 859_Charge8_-10degC_IN21700_30T.mat": {
+    "path": "-10degC/06-25-19_03.02 859_Charge8_-10degC_IN21700_30T.mat",
+    "sha256": "2916364d3c15ae777990c0b37158c4746de2010e1e35b57f0abb94eef8e26ba1"
+   },
+   "-10degC/06-25-19_08.36 863_Charge9_-10degC_IN21700_30T.mat": {
+    "path": "-10degC/06-25-19_08.36 863_Charge9_-10degC_IN21700_30T.mat",
+    "sha256": "ab91ab996d56be06e9fb6166766c5a40f692da129c69b37884f18f7d3cc0aced"
+   },
+   "-10degC/06-25-19_11.00 863_Charge10_-10degC_IN21700_30T.mat": {
+    "path": "-10degC/06-25-19_11.00 863_Charge10_-10degC_IN21700_30T.mat",
+    "sha256": "9c0457c5892374deee2b1fd05a9d39ede74ee0920bb3751b43021ee08b53da5d"
+   },
+   "-10degC/06-25-19_13.31 863_Mixed3_-10degC_IN21700_30T.mat": {
+    "path": "-10degC/06-25-19_13.31 863_Mixed3_-10degC_IN21700_30T.mat",
+    "sha256": "1fff042c46cd1a7a3de5385551a27d2a1477b9b0b312b26e3369115ff9c5eb88"
+   },
+   "-10degC/06-25-19_14.04 863_Charge11_-10degC_IN21700_30T.mat": {
+    "path": "-10degC/06-25-19_14.04 863_Charge11_-10degC_IN21700_30T.mat",
+    "sha256": "02dc17ab09cedf5cceefaa6ebeafeafae1e3c95ea47698e334d374ba9ddf96b6"
+   },
+   "-10degC/06-25-19_19.34 863_Mixed4_-10degC_IN21700_30T.mat": {
+    "path": "-10degC/06-25-19_19.34 863_Mixed4_-10degC_IN21700_30T.mat",
+    "sha256": "b437b6eb4e1b386973f829fae5da435fe3e42595385eb45c95851dd40c285af9"
+   },
+   "-10degC/06-25-19_20.20 863_Charge12_-10degC_IN21700_30T.mat": {
+    "path": "-10degC/06-25-19_20.20 863_Charge12_-10degC_IN21700_30T.mat",
+    "sha256": "2f51eb5c644b30bb646a83a26c06b86bb9b1a125114c414d90d0eb4e97ec0ed3"
+   },
+   "-10degC/06-26-19_01.46 863_Mixed5_-10degC_IN21700_30T.mat": {
+    "path": "-10degC/06-26-19_01.46 863_Mixed5_-10degC_IN21700_30T.mat",
+    "sha256": "caf21f6ffd4e38e574374e9a4796abaf81ece90c7be812ded763c2a355a9039d"
+   },
+   "-10degC/06-26-19_02.28 863_Charge13_-10degC_IN21700_30T.mat": {
+    "path": "-10degC/06-26-19_02.28 863_Charge13_-10degC_IN21700_30T.mat",
+    "sha256": "e4c57d9bd7fcc1660f0b760f974efefe8f1c0253a7c18af7d6403f672e4ec5b2"
+   },
+   "-10degC/06-26-19_07.50 863_Mixed6_-10degC_IN21700_30T.mat": {
+    "path": "-10degC/06-26-19_07.50 863_Mixed6_-10degC_IN21700_30T.mat",
+    "sha256": "b1eee3adfcb449cc8db6a42fa2ae0cfc1775de52ce48d65f1107f84be57afd02"
+   },
+   "-10degC/06-26-19_08.34 863_Charge14_-10degC_IN21700_30T.mat": {
+    "path": "-10degC/06-26-19_08.34 863_Charge14_-10degC_IN21700_30T.mat",
+    "sha256": "b1e61234b55e63143f99916062e035a4e384675bb2ca09197e5d04666d2dd600"
+   },
+   "-10degC/06-26-19_14.07 863_Mixed7_-10degC_IN21700_30T.mat": {
+    "path": "-10degC/06-26-19_14.07 863_Mixed7_-10degC_IN21700_30T.mat",
+    "sha256": "1b3885e6e20f5242d8c15d00cc9c6e620c3be292a930f4d5857764278e034403"
+   },
+   "-10degC/06-26-19_14.44 863_Charge15_-10degC_IN21700_30T.mat": {
+    "path": "-10degC/06-26-19_14.44 863_Charge15_-10degC_IN21700_30T.mat",
+    "sha256": "8ecb53b5ff760cd49b2ebc3a7a5eb1ffa2d1b1058eee831db72f938ab47322c6"
+   },
+   "-10degC/06-26-19_20.17 863_Mixed8_-10degC_IN21700_30T.mat": {
+    "path": "-10degC/06-26-19_20.17 863_Mixed8_-10degC_IN21700_30T.mat",
+    "sha256": "0bf3c09625805e770e7bc63514a292bd35c9e5b6e114c14b4722c99379ffe110"
+   },
+   "-10degC/06-26-19_21.16 863_Charge16_-10degC_IN21700_30T.mat": {
+    "path": "-10degC/06-26-19_21.16 863_Charge16_-10degC_IN21700_30T.mat",
+    "sha256": "d93aff2bed52a368bc1f69cf82e9b71185dcdd47d3cd575ff45cd845dbea8e93"
+   },
+   "-20degC/06-28-19_20.09 866_HPPC_-20degC_IN21700_30T.mat": {
+    "path": "-20degC/06-28-19_20.09 866_HPPC_-20degC_IN21700_30T.mat",
+    "sha256": "628f00682101b68f483c8a55cca3272dca523a7845a755c542977f81e3d39542"
+   },
+   "-20degC/07-02-19_14.28 866_C20DisCh_-20degC_IN21700_30T.mat": {
+    "path": "-20degC/07-02-19_14.28 866_C20DisCh_-20degC_IN21700_30T.mat",
+    "sha256": "12f69042e37883157dd13d719df531deeebd14626fe771337425a86a06a8448f"
+   },
+   "-20degC/07-05-19_17.31 873_Charge1_-20degC_IN21700_30T.mat": {
+    "path": "-20degC/07-05-19_17.31 873_Charge1_-20degC_IN21700_30T.mat",
+    "sha256": "02403450c2e39d710f780eefa725c9c30acad2af5d3a11daa2b848ed5f52ffce"
+   },
+   "-20degC/07-05-19_17.34 875_Charge1_-20degC_IN21700_30T.mat": {
+    "path": "-20degC/07-05-19_17.34 875_Charge1_-20degC_IN21700_30T.mat",
+    "sha256": "703c9ef76ca74315e75d414c43482a9b4ba0e460f1b45eb7f8e2e22ef4cfd5b8"
+   },
+   "-20degC/07-05-19_19.52 875_Charge2_-20degC_IN21700_30T.mat": {
+    "path": "-20degC/07-05-19_19.52 875_Charge2_-20degC_IN21700_30T.mat",
+    "sha256": "42e0b7232ebeb9ca6ced52c766be440213ff3d25299a99a6ce1de11fb0b21a7d"
+   },
+   "-20degC/07-05-19_22.23 875_UDDS_-20degC_IN21700_30T.mat": {
+    "path": "-20degC/07-05-19_22.23 875_UDDS_-20degC_IN21700_30T.mat",
+    "sha256": "b0344549a743e25ea8288a4bdf1cf1b5ca78ac7f375bb7ea7de8d21c59ae41b1"
+   },
+   "-20degC/07-05-19_23.30 875_Charge3_-20degC_IN21700_30T.mat": {
+    "path": "-20degC/07-05-19_23.30 875_Charge3_-20degC_IN21700_30T.mat",
+    "sha256": "a4d2c94406cb69da48082b76a8c71bcc3391b46b26fc87df26cde461ea0c795c"
+   },
+   "-20degC/07-06-19_02.00 875_HWFET_-20degC_IN21700_30T.mat": {
+    "path": "-20degC/07-06-19_02.00 875_HWFET_-20degC_IN21700_30T.mat",
+    "sha256": "02ffedf8aa6d79cbad487de80bffcdf4f08ab3b2b0f7b56eb888ba8d19967de8"
+   },
+   "-20degC/07-06-19_02.34 875_Charge4_-20degC_IN21700_30T.mat": {
+    "path": "-20degC/07-06-19_02.34 875_Charge4_-20degC_IN21700_30T.mat",
+    "sha256": "76d0fbf3507de3a93d3c6a6d51e72d17cc25b00308ab3f045dc0fa75284d94b3"
+   },
+   "-20degC/07-06-19_05.04 875_LA92_-20degC_IN21700_30T.mat": {
+    "path": "-20degC/07-06-19_05.04 875_LA92_-20degC_IN21700_30T.mat",
+    "sha256": "a20266b9f4cf3f25191f5590f60e3bf9291ef96c7de9726686ba0fc67adfc9e7"
+   },
+   "-20degC/07-06-19_05.49 875_Charge5_-20degC_IN21700_30T.mat": {
+    "path": "-20degC/07-06-19_05.49 875_Charge5_-20degC_IN21700_30T.mat",
+    "sha256": "941d3fc073ac74e3b209381b154a3de1d70e9b8b447579c15a940ea8bc3378f6"
+   },
+   "-20degC/07-06-19_08.19 875_US06_-20degC_IN21700_30T.mat": {
+    "path": "-20degC/07-06-19_08.19 875_US06_-20degC_IN21700_30T.mat",
+    "sha256": "1c109a45cbee1b367297490734bc618e8664a3bec3239cc6ea81a840f34543cd"
+   },
+   "-20degC/07-06-19_08.44 875_Charge6_-20degC_IN21700_30T.mat": {
+    "path": "-20degC/07-06-19_08.44 875_Charge6_-20degC_IN21700_30T.mat",
+    "sha256": "8616f4a7c90a1a052c657019fbdf930ffbf51dd32976330643edf8f365dbc4bc"
+   },
+   "-20degC/07-06-19_11.15 875_Mixed1_-20degC_IN21700_30T.mat": {
+    "path": "-20degC/07-06-19_11.15 875_Mixed1_-20degC_IN21700_30T.mat",
+    "sha256": "8a2f2a22787b1ca110f313cb4edc74167c80eb4441afe02487137a8c2030d563"
+   },
+   "-20degC/07-06-19_11.57 875_Charge7_-20degC_IN21700_30T.mat": {
+    "path": "-20degC/07-06-19_11.57 875_Charge7_-20degC_IN21700_30T.mat",
+    "sha256": "57ba2d7d5961f818d9e60293d12289da48d25bf75c30721cb132eae134406788"
+   },
+   "-20degC/07-06-19_14.28 875_Mixed2_-20degC_IN21700_30T.mat": {
+    "path": "-20degC/07-06-19_14.28 875_Mixed2_-20degC_IN21700_30T.mat",
+    "sha256": "1d07a712825a3e84298163bc7e4ba026e3b643ce81cb4201c43f7804b08a508f"
+   },
+   "-20degC/07-06-19_15.18 875_Charge8_-20degC_IN21700_30T.mat": {
+    "path": "-20degC/07-06-19_15.18 875_Charge8_-20degC_IN21700_30T.mat",
+    "sha256": "a42768a8c11407150e591067275a7b800202961efcd5c3ac07be7036c4fc777b"
+   },
+   "-20degC/07-06-19_17.48 879_Charge9_-20degC_IN21700_30T.mat": {
+    "path": "-20degC/07-06-19_17.48 879_Charge9_-20degC_IN21700_30T.mat",
+    "sha256": "03432663034cd6821b3a237d297a9e202e5516ed7e2e2e30c51aa52aaccc79f2"
+   },
+   "-20degC/07-06-19_20.16 879_Charge10_-20degC_IN21700_30T.mat": {
+    "path": "-20degC/07-06-19_20.16 879_Charge10_-20degC_IN21700_30T.mat",
+    "sha256": "03583da0d5684e7c8110fb24730a84cb05c85477476ffef267814cbfc421c764"
+   },
+   "-20degC/07-06-19_22.47 879_Mixed3_-20degC_IN21700_30T.mat": {
+    "path": "-20degC/07-06-19_22.47 879_Mixed3_-20degC_IN21700_30T.mat",
+    "sha256": "c9f4aa8cfffac31f5e98f2185bc8fe9b3b6f6940ed21e3b56c76595bccc6670d"
+   },
+   "-20degC/07-06-19_23.15 879_Charge11_-20degC_IN21700_30T.mat": {
+    "path": "-20degC/07-06-19_23.15 879_Charge11_-20degC_IN21700_30T.mat",
+    "sha256": "eaa9c6c75cd821ae2ab7024119a0f3a1d35550e10ee0758e6baf821b838181b0"
+   },
+   "-20degC/07-07-19_01.45 879_Mixed4_-20degC_IN21700_30T.mat": {
+    "path": "-20degC/07-07-19_01.45 879_Mixed4_-20degC_IN21700_30T.mat",
+    "sha256": "15bd05ff3a81f4d9eb5749bec339323ce7c74fad2bf572fb50d1019826844b81"
+   },
+   "-20degC/07-07-19_02.28 879_Charge12_-20degC_IN21700_30T.mat": {
+    "path": "-20degC/07-07-19_02.28 879_Charge12_-20degC_IN21700_30T.mat",
+    "sha256": "4a4cb4cd4b79998e7d0487db81157838e7b8bc26d2b82f5b4e4139b622757842"
+   },
+   "-20degC/07-07-19_04.57 879_Mixed5_-20degC_IN21700_30T.mat": {
+    "path": "-20degC/07-07-19_04.57 879_Mixed5_-20degC_IN21700_30T.mat",
+    "sha256": "0f99814ad3671f5640fedbd053c6eff21c374c0d41f1ba1e1a21342b0fb1ec35"
+   },
+   "-20degC/07-07-19_05.36 879_Charge13_-20degC_IN21700_30T.mat": {
+    "path": "-20degC/07-07-19_05.36 879_Charge13_-20degC_IN21700_30T.mat",
+    "sha256": "41fba2fb7cf3be359c8292cd0ab5c5207e433dd05d861da9484381934be01c9e"
+   },
+   "-20degC/07-07-19_08.06 879_Mixed6_-20degC_IN21700_30T.mat": {
+    "path": "-20degC/07-07-19_08.06 879_Mixed6_-20degC_IN21700_30T.mat",
+    "sha256": "b13ae476ce53cc274ba4c95beff6b2575bc5d5185a1530f6239171b534c636e1"
+   },
+   "-20degC/07-07-19_08.39 879_Charge14_-20degC_IN21700_30T.mat": {
+    "path": "-20degC/07-07-19_08.39 879_Charge14_-20degC_IN21700_30T.mat",
+    "sha256": "a85e914f911a0ba14eabf2b30e586b08bac59f69a6764a2d6b7b9f3fbeeb1682"
+   },
+   "-20degC/07-07-19_11.08 879_Mixed7_-20degC_IN21700_30T.mat": {
+    "path": "-20degC/07-07-19_11.08 879_Mixed7_-20degC_IN21700_30T.mat",
+    "sha256": "419bb6c0da4b1b694fde03729ebdb7c657ce9348f783fb6ea0e26b16a377fd72"
+   },
+   "-20degC/07-07-19_11.42 879_Charge15_-20degC_IN21700_30T.mat": {
+    "path": "-20degC/07-07-19_11.42 879_Charge15_-20degC_IN21700_30T.mat",
+    "sha256": "7a6f8766915199e8a4d7e498ffb3a6a16f99c91d0a614edcf606b84b5711cc0e"
+   },
+   "-20degC/07-07-19_14.11 879_Mixed8_-20degC_IN21700_30T.mat": {
+    "path": "-20degC/07-07-19_14.11 879_Mixed8_-20degC_IN21700_30T.mat",
+    "sha256": "60fd8ca0a32f79065118449b2122329761ddbe882dc921a12c6089f828f1d3e4"
+   },
+   "-20degC/07-07-19_15.04 879_Charge16_-20degC_IN21700_30T.mat": {
+    "path": "-20degC/07-07-19_15.04 879_Charge16_-20degC_IN21700_30T.mat",
+    "sha256": "4657b91e4f8620fd6ea3b487a298e249be16578159f0cc26b6e4535ff4c782d5"
+   },
+   "0degC/05-28-19_19.04 814_HPPC_0degC_IN21700_30T.mat": {
+    "path": "0degC/05-28-19_19.04 814_HPPC_0degC_IN21700_30T.mat",
+    "sha256": "eea515b985fc2e181a78ca69d980b13c4fced1bfd2d8ab1ca7c0f2322679a7b6"
+   },
+   "0degC/05-31-19_14.26 819_C20DisCh_0degC_IN21700_30T.mat": {
+    "path": "0degC/05-31-19_14.26 819_C20DisCh_0degC_IN21700_30T.mat",
+    "sha256": "71cd92722fff573a21116c036d592c1292def8a1ef64b84a032e55acc3dc11a7"
+   },
+   "0degC/06-02-19_14.27 824_Charge1_0degC_IN21700_30T.mat": {
+    "path": "0degC/06-02-19_14.27 824_Charge1_0degC_IN21700_30T.mat",
+    "sha256": "3a21610b230b99b78749cb9db9a3515f7865d5c22d8ae0fe2a94d6e4783f9ce8"
+   },
+   "0degC/06-02-19_17.03 824_Charge2_0degC_IN21700_30T.mat": {
+    "path": "0degC/06-02-19_17.03 824_Charge2_0degC_IN21700_30T.mat",
+    "sha256": "fae7deaac44ef7088c0bbfd0eed987a31d89c41686f05681f62eda754a5c44fd"
+   },
+   "0degC/06-02-19_19.05 824_UDDS_0degC_IN21700_30T.mat": {
+    "path": "0degC/06-02-19_19.05 824_UDDS_0degC_IN21700_30T.mat",
+    "sha256": "edee23e92b74b9b46550efa0bc285a8a75924006f6c815dd1ca9dc25f016b5f2"
+   },
+   "0degC/06-02-19_20.29 824_Charge3_0degC_IN21700_30T.mat": {
+    "path": "0degC/06-02-19_20.29 824_Charge3_0degC_IN21700_30T.mat",
+    "sha256": "26ec0c352e1c1c61c87c2c390d0e400962ce7b1f5b8a6e23cb8207000be6682d"
+   },
+   "0degC/06-02-19_22.28 824_HWFET_0degC_IN21700_30T.mat": {
+    "path": "0degC/06-02-19_22.28 824_HWFET_0degC_IN21700_30T.mat",
+    "sha256": "695945f28dc5d4081f758594037898ccf44ae6d89b2ad59c37d7e16ab3c6e835"
+   },
+   "0degC/06-02-19_23.09 824_Charge4_0degC_IN21700_30T.mat": {
+    "path": "0degC/06-02-19_23.09 824_Charge4_0degC_IN21700_30T.mat",
+    "sha256": "ca1e8788c6abb852ecc97393adb9b073a3eb6ce53f5a89f8aee6e99cbf15e538"
+   },
+   "0degC/06-03-19_01.11 824_LA92_0degC_IN21700_30T.mat": {
+    "path": "0degC/06-03-19_01.11 824_LA92_0degC_IN21700_30T.mat",
+    "sha256": "b79222540cf21bee50b624f762e69249730a77b48cefbcadd58575d89737365c"
+   },
+   "0degC/06-03-19_02.05 824_Charge5_0degC_IN21700_30T.mat": {
+    "path": "0degC/06-03-19_02.05 824_Charge5_0degC_IN21700_30T.mat",
+    "sha256": "25a1760b1a939d467dfaa8a1a47a7a50a354b436a4700b5959adff3555efeb7e"
+   },
+   "0degC/06-03-19_04.11 824_US06_0degC_IN21700_30T.mat": {
+    "path": "0degC/06-03-19_04.11 824_US06_0degC_IN21700_30T.mat",
+    "sha256": "f86860981d25d2a419e0945344e6ce62df69b68a6e3cd92f74978ee23aa27432"
+   },
+   "0degC/06-03-19_04.38 824_Charge6_0degC_IN21700_30T.mat": {
+    "path": "0degC/06-03-19_04.38 824_Charge6_0degC_IN21700_30T.mat",
+    "sha256": "5767ad9567cba1a486270b5970cebe85ccce7a4d0e25d78966033d525c1eb4e8"
+   },
+   "0degC/06-03-19_06.49 824_Mixed1_0degC_IN21700_30T.mat": {
+    "path": "0degC/06-03-19_06.49 824_Mixed1_0degC_IN21700_30T.mat",
+    "sha256": "660e784d32e4f3fbd2af17c35a5fa8985e886f00d8c858b342fa75c879baf428"
+   },
+   "0degC/06-03-19_07.35 824_Charge7_0degC_IN21700_30T.mat": {
+    "path": "0degC/06-03-19_07.35 824_Charge7_0degC_IN21700_30T.mat",
+    "sha256": "7cfeee71cf7e55232ff076b96d227cf34398acae0c7d6ff08f6984100c5953e7"
+   },
+   "0degC/06-03-19_09.44 824_Mixed2_0degC_IN21700_30T.mat": {
+    "path": "0degC/06-03-19_09.44 824_Mixed2_0degC_IN21700_30T.mat",
+    "sha256": "9dea403d60290a8a68707762c0093b648b675039b78d5db278c93a9a5f0f0a12"
+   },
+   "0degC/06-03-19_10.40 824_Charge8_0degC_IN21700_30T.mat": {
+    "path": "0degC/06-03-19_10.40 824_Charge8_0degC_IN21700_30T.mat",
+    "sha256": "9e83aba610ffb31b0b177fe4c625ad0f17447b0c9b8d17ee21d4a2890f3f563d"
+   },
+   "0degC/06-04-19_15.50 832_Charge9_0degC_IN21700_30T.mat": {
+    "path": "0degC/06-04-19_15.50 832_Charge9_0degC_IN21700_30T.mat",
+    "sha256": "d7fe3c3ddc99ccbeb7cfa217483143ece824355ca85cea304e288988f0e64e94"
+   },
+   "0degC/06-04-19_19.19 832_Charge10_0degC_IN21700_30T.mat": {
+    "path": "0degC/06-04-19_19.19 832_Charge10_0degC_IN21700_30T.mat",
+    "sha256": "b9019517893a4652149fb0cc99bc7dffb0f6c7d2848a4ffd5ba1521ec5cf498a"
+   },
+   "0degC/06-04-19_21.43 832_Mixed3_0degC_IN21700_30T.mat": {
+    "path": "0degC/06-04-19_21.43 832_Mixed3_0degC_IN21700_30T.mat",
+    "sha256": "d953f2e4ccc76468eb249cf8eaa2535f30d7c4dc8d274e9c40bfcf29f6bfa7ae"
+   },
+   "0degC/06-04-19_22.19 832_Charge11_0degC_IN21700_30T.mat": {
+    "path": "0degC/06-04-19_22.19 832_Charge11_0degC_IN21700_30T.mat",
+    "sha256": "f5d3bce69aa6064e65d3c31492c1ff19a42f2f103b6ca09f399cb4ceff78190c"
+   },
+   "0degC/06-05-19_03.49 832_Mixed4_0degC_IN21700_30T.mat": {
+    "path": "0degC/06-05-19_03.49 832_Mixed4_0degC_IN21700_30T.mat",
+    "sha256": "497124a1fb59cad2d7736cb6d511455b471031a5fc7aa16b7aa37d7162f30b58"
+   },
+   "0degC/06-05-19_04.36 832_Charge12_0degC_IN21700_30T.mat": {
+    "path": "0degC/06-05-19_04.36 832_Charge12_0degC_IN21700_30T.mat",
+    "sha256": "d73ba3d67a892dab15c1b443917132f72987b0ca33f5504198c171a2bd186449"
+   },
+   "0degC/06-05-19_09.52 832_Mixed5_0degC_IN21700_30T.mat": {
+    "path": "0degC/06-05-19_09.52 832_Mixed5_0degC_IN21700_30T.mat",
+    "sha256": "63063bbe1a14d2a8765c392cf358663eea9ab8ac1f0bf2f94dceadf2f00ae599"
+   },
+   "0degC/06-05-19_10.34 832_Charge13_0degC_IN21700_30T.mat": {
+    "path": "0degC/06-05-19_10.34 832_Charge13_0degC_IN21700_30T.mat",
+    "sha256": "3374312a737e9495f9c559f2ced449f52be7dc4b334b3dd5dd63e318142d29ec"
+   },
+   "0degC/06-05-19_16.01 832_Mixed6_0degC_IN21700_30T.mat": {
+    "path": "0degC/06-05-19_16.01 832_Mixed6_0degC_IN21700_30T.mat",
+    "sha256": "046c22f4f70f55e91d41b467c5efd5fb2adc57aa1aa0f46d6f1c33865c3cc8c4"
+   },
+   "0degC/06-05-19_16.52 832_Charge14_0degC_IN21700_30T.mat": {
+    "path": "0degC/06-05-19_16.52 832_Charge14_0degC_IN21700_30T.mat",
+    "sha256": "fa6dba85e3b405bb7aec3b59752581d9f9201398d326dc5deb3a1f66550ecd6e"
+   },
+   "0degC/06-05-19_22.02 832_Mixed7_0degC_IN21700_30T.mat": {
+    "path": "0degC/06-05-19_22.02 832_Mixed7_0degC_IN21700_30T.mat",
+    "sha256": "4eeb5ed8295d2d0e40ca8228efc44e3b5c6bf5e6fca204aebe46f04977e85604"
+   },
+   "0degC/06-05-19_22.43 832_Charge15_0degC_IN21700_30T.mat": {
+    "path": "0degC/06-05-19_22.43 832_Charge15_0degC_IN21700_30T.mat",
+    "sha256": "4ea1f5febf1ec22f027da92434a71d026aaa8466e5130f0bc5b0d53c47ae73c0"
+   },
+   "0degC/06-06-19_04.09 832_Mixed8_0degC_IN21700_30T.mat": {
+    "path": "0degC/06-06-19_04.09 832_Mixed8_0degC_IN21700_30T.mat",
+    "sha256": "d1f1b60ff56c30b32a61fa2bf5b3f7893c5eb36091e0a8fe11d6d60a8971fb44"
+   },
+   "0degC/06-06-19_05.11 832_Charge16_0degC_IN21700_30T.mat": {
+    "path": "0degC/06-06-19_05.11 832_Charge16_0degC_IN21700_30T.mat",
+    "sha256": "16f0ffe4a9fd6947d8e3f4f43610c7310d92e601ba263c439b093fb1fc2e7b5f"
+   },
+   "10degC/03-22-19_15.28 746_HPPC_10degC_IN21700_30T.mat": {
+    "path": "10degC/03-22-19_15.28 746_HPPC_10degC_IN21700_30T.mat",
+    "sha256": "9fe6a7fdc9f208c739cd24c0c34d78ec8157193b8c3143d9b7d9a6fbdf1386c3"
+   },
+   "10degC/03-24-19_06.06 746_C20DisCh_10degC_IN21700_30T.mat": {
+    "path": "10degC/03-24-19_06.06 746_C20DisCh_10degC_IN21700_30T.mat",
+    "sha256": "e73c5206759a4ef7a1cb4162f81063a26836b6561c89d8a2f3cc5278887d9a6a"
+   },
+   "10degC/03-27-19_23.52 752_Charge1_10degC_IN21700_30T.mat": {
+    "path": "10degC/03-27-19_23.52 752_Charge1_10degC_IN21700_30T.mat",
+    "sha256": "5d4a0c4cb30e064b37b64e0cb31931abf109eeaf27440d04cfb2fa307410804e"
+   },
+   "10degC/03-28-19_02.43 752_Charge2_10degC_IN21700_30T.mat": {
+    "path": "10degC/03-28-19_02.43 752_Charge2_10degC_IN21700_30T.mat",
+    "sha256": "5e6bc55e9a68065d4d79925ac4bf9febd842f09d240fda2b869ab32a5d6e8397"
+   },
+   "10degC/03-28-19_06.00 752_UDDS_10degC_IN21700_30T.mat": {
+    "path": "10degC/03-28-19_06.00 752_UDDS_10degC_IN21700_30T.mat",
+    "sha256": "f031ac7955df7a47cdb500a2d691fb1fdcbe487a77fe1f52bba9c7480b88fc11"
+   },
+   "10degC/03-28-19_07.44 752_Charge3_10degC_IN21700_30T.mat": {
+    "path": "10degC/03-28-19_07.44 752_Charge3_10degC_IN21700_30T.mat",
+    "sha256": "365858f978889fca24ca63e24c25f10f7cbd4007091c0a156c1507129666215c"
+   },
+   "10degC/03-28-19_12.43 752_HWFET_10degC_IN21700_30T.mat": {
+    "path": "10degC/03-28-19_12.43 752_HWFET_10degC_IN21700_30T.mat",
+    "sha256": "db7a082943974de7d00da32a62a2c2d74a1dffc6276e2efac7617c76e0f4d0a3"
+   },
+   "10degC/03-28-19_13.25 752_Charge4_10degC_IN21700_30T.mat": {
+    "path": "10degC/03-28-19_13.25 752_Charge4_10degC_IN21700_30T.mat",
+    "sha256": "b9f693baeb7ff21bd713ffaf574816a991f5d42a15c4b0676a971b9f96a67377"
+   },
+   "10degC/03-28-19_17.06 752_LA92_10degC_IN21700_30T.mat": {
+    "path": "10degC/03-28-19_17.06 752_LA92_10degC_IN21700_30T.mat",
+    "sha256": "37e5a4b31b483673b87d57db2c557ea52b7830e3f41838285a43cd0a71b66e5e"
+   },
+   "10degC/03-28-19_18.10 752_Charge5_10degC_IN21700_30T.mat": {
+    "path": "10degC/03-28-19_18.10 752_Charge5_10degC_IN21700_30T.mat",
+    "sha256": "9b2c83752b1608870558c0105af4558f0c0ea6b50a357b28c8f0f9265ed75ffe"
+   },
+   "10degC/03-28-19_22.22 752_US06_10degC_IN21700_30T.mat": {
+    "path": "10degC/03-28-19_22.22 752_US06_10degC_IN21700_30T.mat",
+    "sha256": "a72a3bd5dcc0557b8602fcc9ca53ef498c19ae80deef2a3fd23640930f5b7543"
+   },
+   "10degC/03-28-19_22.53 752_Charge6_10degC_IN21700_30T.mat": {
+    "path": "10degC/03-28-19_22.53 752_Charge6_10degC_IN21700_30T.mat",
+    "sha256": "36c81e1b994b698e658f9a142d30a989d8cb4d4e35a492b2d78777755314d920"
+   },
+   "10degC/03-29-19_02.25 752_Mixed1_10degC_IN21700_30T.mat": {
+    "path": "10degC/03-29-19_02.25 752_Mixed1_10degC_IN21700_30T.mat",
+    "sha256": "df5e3c53d058780a8b752ae3b09a88c50748658469841b73e6219b5125985f2d"
+   },
+   "10degC/03-29-19_03.12 752_Charge7_10degC_IN21700_30T.mat": {
+    "path": "10degC/03-29-19_03.12 752_Charge7_10degC_IN21700_30T.mat",
+    "sha256": "f8169118632086f9870be7158390e008254825d687450240b94d500937eb82fe"
+   },
+   "10degC/03-29-19_07.22 752_Mixed2_10degC_IN21700_30T.mat": {
+    "path": "10degC/03-29-19_07.22 752_Mixed2_10degC_IN21700_30T.mat",
+    "sha256": "222dc6e21135974555dbb0fd3544a8d114f8f141ad3bab724ab9c1b8b51e1e61"
+   },
+   "10degC/03-29-19_08.21 752_Charge8_10degC_IN21700_30T.mat": {
+    "path": "10degC/03-29-19_08.21 752_Charge8_10degC_IN21700_30T.mat",
+    "sha256": "807572e6fd874beb95746078ebc668c3ee54a221900823e13fb3f6a1c8cdbd9d"
+   },
+   "10degC/03-29-19_15.02 756_Charge10_10degC_IN21700_30T.mat": {
+    "path": "10degC/03-29-19_15.02 756_Charge10_10degC_IN21700_30T.mat",
+    "sha256": "ce4ab764d0c3c6aef0333696405da198471fdd84ff9ba7d26baa56ed76b5e918"
+   },
+   "10degC/03-29-19_18.17 756_Mixed3_10degC_IN21700_30T.mat": {
+    "path": "10degC/03-29-19_18.17 756_Mixed3_10degC_IN21700_30T.mat",
+    "sha256": "523db900705f89823cf846b90eaa3ac1ef40879ab6bce355c597475c8b881e9a"
+   },
+   "10degC/03-29-19_18.57 756_Charge11_10degC_IN21700_30T.mat": {
+    "path": "10degC/03-29-19_18.57 756_Charge11_10degC_IN21700_30T.mat",
+    "sha256": "b67d5295509082ee3c2c02140b9edfdb3762f678c51e02d5076402fc3a012d68"
+   },
+   "10degC/03-29-19_22.58 756_Mixed4_10degC_IN21700_30T.mat": {
+    "path": "10degC/03-29-19_22.58 756_Mixed4_10degC_IN21700_30T.mat",
+    "sha256": "8dbff87a5c6b9f823038927e3af2436008edf2d4f75369c8cce6455df3ccb2d3"
+   },
+   "10degC/03-29-19_23.53 756_Charge12_10degC_IN21700_30T.mat": {
+    "path": "10degC/03-29-19_23.53 756_Charge12_10degC_IN21700_30T.mat",
+    "sha256": "2d0cfd30f94b1ff6c096674917226c38055ff783f92de85aa2e6b0ff0e0d927b"
+   },
+   "10degC/03-30-19_04.00 756_Mixed5_10degC_IN21700_30T.mat": {
+    "path": "10degC/03-30-19_04.00 756_Mixed5_10degC_IN21700_30T.mat",
+    "sha256": "5fcdb07f315f5a4896288e6c40ba8183ba24054c6b87cd7f340b8420f3f99ec0"
+   },
+   "10degC/03-30-19_04.44 756_Charge13_10degC_IN21700_30T.mat": {
+    "path": "10degC/03-30-19_04.44 756_Charge13_10degC_IN21700_30T.mat",
+    "sha256": "c256f1def4cab03812efa4758d09c259bb1226a0cd83306d5dfc4883872e8f1a"
+   },
+   "10degC/03-30-19_08.57 756_Mixed6_10degC_IN21700_30T.mat": {
+    "path": "10degC/03-30-19_08.57 756_Mixed6_10degC_IN21700_30T.mat",
+    "sha256": "899239bd88161e68066cf92bfc0a2e08cda85ad753d866867bbbec15b5e5c091"
+   },
+   "10degC/03-30-19_09.53 756_Charge14_10degC_IN21700_30T.mat": {
+    "path": "10degC/03-30-19_09.53 756_Charge14_10degC_IN21700_30T.mat",
+    "sha256": "47e486b72450c99ad35cb2a17609eba19279a533b6f813557005f10419ac7e05"
+   },
+   "10degC/03-30-19_13.50 756_Mixed7_10degC_IN21700_30T.mat": {
+    "path": "10degC/03-30-19_13.50 756_Mixed7_10degC_IN21700_30T.mat",
+    "sha256": "cfab80167c58b31270bc3bec648f5eb023af68b7d3c6a0b9de775b8e0c042405"
+   },
+   "10degC/03-30-19_14.37 756_Charge15_10degC_IN21700_30T.mat": {
+    "path": "10degC/03-30-19_14.37 756_Charge15_10degC_IN21700_30T.mat",
+    "sha256": "bcdeeb6b224d6d6f15225671634f9bda92d85e31f72e996dc177223425f33be2"
+   },
+   "10degC/03-30-19_18.49 756_Mixed8_10degC_IN21700_30T.mat": {
+    "path": "10degC/03-30-19_18.49 756_Mixed8_10degC_IN21700_30T.mat",
+    "sha256": "eed3b703469c2ab3f0bdc828d479a79a11a46c79bf33274e3ab301b0dea22c3f"
+   },
+   "10degC/03-30-19_19.57 756_Charge16_10degC_IN21700_30T.mat": {
+    "path": "10degC/03-30-19_19.57 756_Charge16_10degC_IN21700_30T.mat",
+    "sha256": "a8d7c178a9f603fbaf58885af844abedb97602761044f9ad1359db152f3e0d1c"
+   },
+   "25degC/03-14-19_17.34 729_HPPC_25degC_IN21700_30T.mat": {
+    "path": "25degC/03-14-19_17.34 729_HPPC_25degC_IN21700_30T.mat",
+    "sha256": "4ae3d81a765ea5f232a8ea8d307b15b29d0b9ab82e1c85513a2abc67053c8c81"
+   },
+   "25degC/03-16-19_04.00 729_C20DisCh_25degC_IN21700_30T.mat": {
+    "path": "25degC/03-16-19_04.00 729_C20DisCh_25degC_IN21700_30T.mat",
+    "sha256": "6040e52f02005ef5278a966ea5be0b48717881fc71b58ea3a6d2bf50eaef1cc4"
+   },
+   "25degC/03-18-19_13.03 734_Charge1_25degC_IN21700_30T.mat": {
+    "path": "25degC/03-18-19_13.03 734_Charge1_25degC_IN21700_30T.mat",
+    "sha256": "0c80c8c636b1ca4616ee2f19a62d8504383a23675fff724790a9ccc663a267f2"
+   },
+   "25degC/03-18-19_14.47 734_Charge2_25degC_IN21700_30T.mat": {
+    "path": "25degC/03-18-19_14.47 734_Charge2_25degC_IN21700_30T.mat",
+    "sha256": "5ef4c1c0a395ff461d3ff605ddc0ac9169265b2324eb39211f5f52a58b7dcb5a"
+   },
+   "25degC/03-18-19_16.26 734_UDDS_25degC_IN21700_30T.mat": {
+    "path": "25degC/03-18-19_16.26 734_UDDS_25degC_IN21700_30T.mat",
+    "sha256": "136f3311aa9312cecd4b27b21defebacac7ed8a4219e6dc410fe5bbb4ed1a48b"
+   },
+   "25degC/03-18-19_18.16 734_Charge3_25degC_IN21700_30T.mat": {
+    "path": "25degC/03-18-19_18.16 734_Charge3_25degC_IN21700_30T.mat",
+    "sha256": "e06ba3f9d83a3a2634d04d212b6a3402a232c4e0b8b18c96d8e726a7ea5171bb"
+   },
+   "25degC/03-18-19_19.53 734_HWFET_25degC_IN21700_30T.mat": {
+    "path": "25degC/03-18-19_19.53 734_HWFET_25degC_IN21700_30T.mat",
+    "sha256": "cbd910b02942e355b81413a0b7a6eac747ac964d88b399fd5c1f1813b1d22135"
+   },
+   "25degC/03-18-19_20.36 734_Charge4_25degC_IN21700_30T.mat": {
+    "path": "25degC/03-18-19_20.36 734_Charge4_25degC_IN21700_30T.mat",
+    "sha256": "6baa23e0350e5c323363909dc72435e6ac74887e2f643b96e8c9bd0158f8bd88"
+   },
+   "25degC/03-18-19_22.13 734_LA92_25degC_IN21700_30T.mat": {
+    "path": "25degC/03-18-19_22.13 734_LA92_25degC_IN21700_30T.mat",
+    "sha256": "58fb413ad6fbcdf15ac323c65745d4d1736f3ece875b9c970dcf64208fc82b3f"
+   },
+   "25degC/03-18-19_23.25 734_Charge5_25degC_IN21700_30T.mat": {
+    "path": "25degC/03-18-19_23.25 734_Charge5_25degC_IN21700_30T.mat",
+    "sha256": "4f4bbaef1787aa9f76c2f86b24d3e6996d03ebc60b18a9a392369a968d058797"
+   },
+   "25degC/03-19-19_01.03 734_US06_25degC_IN21700_30T.mat": {
+    "path": "25degC/03-19-19_01.03 734_US06_25degC_IN21700_30T.mat",
+    "sha256": "2133faa52ee32dce48467566a2432828360630b33812894aad38e1af82bcad87"
+   },
+   "25degC/03-19-19_01.36 734_Charge6_25degC_IN21700_30T.mat": {
+    "path": "25degC/03-19-19_01.36 734_Charge6_25degC_IN21700_30T.mat",
+    "sha256": "577caf9a149fa6523ae70aa7653fcea424b26951b0cfbb2ccce20f54877ddb4c"
+   },
+   "25degC/03-19-19_03.13 734_Mixed1_25degC_IN21700_30T.mat": {
+    "path": "25degC/03-19-19_03.13 734_Mixed1_25degC_IN21700_30T.mat",
+    "sha256": "590eb5330880cae182eef4a3f5eff542df8be98b68009bac59fc03ef620201e8"
+   },
+   "25degC/03-19-19_04.07 734_Charge7_25degC_IN21700_30T.mat": {
+    "path": "25degC/03-19-19_04.07 734_Charge7_25degC_IN21700_30T.mat",
+    "sha256": "43620b8629abcf1131133356636c55395a07c3347909929840c06d7a2e516c96"
+   },
+   "25degC/03-19-19_05.44 734_Mixed2_25degC_IN21700_30T.mat": {
+    "path": "25degC/03-19-19_05.44 734_Mixed2_25degC_IN21700_30T.mat",
+    "sha256": "39a03c859e8ece89a3477b46de503919dd48c2a8da11b0a23d272196018779d0"
+   },
+   "25degC/03-19-19_06.45 734_Charge8_25degC_IN21700_30T.mat": {
+    "path": "25degC/03-19-19_06.45 734_Charge8_25degC_IN21700_30T.mat",
+    "sha256": "23b36fda69ab9041b4170338e177b4bb0c4fab02bae931c5fe4e3b5ef2d1eb88"
+   },
+   "25degC/03-20-19_17.52 740_Charge9_25degC_IN21700_30T.mat": {
+    "path": "25degC/03-20-19_17.52 740_Charge9_25degC_IN21700_30T.mat",
+    "sha256": "2b5b0e6c2c7fd6989bc6ddaa3a4c56a47d1d65bcb6cf76b0662726592d31d0e0"
+   },
+   "25degC/03-20-19_19.37 740_Charge10_25degC_IN21700_30T.mat": {
+    "path": "25degC/03-20-19_19.37 740_Charge10_25degC_IN21700_30T.mat",
+    "sha256": "6b6efc606932d383ea9b53a2bced8f326831ce14ea086de08ba37b6e91f73409"
+   },
+   "25degC/03-20-19_21.16 740_Mixed3_25degC_IN21700_30T.mat": {
+    "path": "25degC/03-20-19_21.16 740_Mixed3_25degC_IN21700_30T.mat",
+    "sha256": "728fbd054f758cf7d0e40744053113ee40563d37c97dfd82cd1b4b53215a7e81"
+   },
+   "25degC/03-20-19_22.00 740_Charge11_25degC_IN21700_30T.mat": {
+    "path": "25degC/03-20-19_22.00 740_Charge11_25degC_IN21700_30T.mat",
+    "sha256": "a4652ccb24416464c201b2542c265682951e213e71ebdca582249e9c30b25fc3"
+   },
+   "25degC/03-20-19_23.37 740_Mixed4_25degC_IN21700_30T.mat": {
+    "path": "25degC/03-20-19_23.37 740_Mixed4_25degC_IN21700_30T.mat",
+    "sha256": "dbb0c8e2651afff5efa8f8658a641107ca64a474d0973c1de6b241c9539b2db3"
+   },
+   "25degC/03-21-19_00.39 740_Charge12_25degC_IN21700_30T.mat": {
+    "path": "25degC/03-21-19_00.39 740_Charge12_25degC_IN21700_30T.mat",
+    "sha256": "04bfa323f0fc3054533b52e9c7979ce67a702ede6188477a5f96bc6d9c9a8e8f"
+   },
+   "25degC/03-21-19_02.16 740_Mixed5_25degC_IN21700_30T.mat": {
+    "path": "25degC/03-21-19_02.16 740_Mixed5_25degC_IN21700_30T.mat",
+    "sha256": "a85aeb3d5fce6efb5cdcc1a08e2cd445e329533a744d18191ba4b1b5c9cc769b"
+   },
+   "25degC/03-21-19_03.00 740_Charge13_25degC_IN21700_30T.mat": {
+    "path": "25degC/03-21-19_03.00 740_Charge13_25degC_IN21700_30T.mat",
+    "sha256": "69e6ade55d7675217d8f861d1f25c74ec034e04a05c3991bec246f0f274959cb"
+   },
+   "25degC/03-21-19_04.37 740_Mixed6_25degC_IN21700_30T.mat": {
+    "path": "25degC/03-21-19_04.37 740_Mixed6_25degC_IN21700_30T.mat",
+    "sha256": "43fd6c1d8a192423c788706974fab8e694e578c5546af92c205d808b806aefda"
+   },
+   "25degC/03-21-19_05.35 740_Charge14_25degC_IN21700_30T.mat": {
+    "path": "25degC/03-21-19_05.35 740_Charge14_25degC_IN21700_30T.mat",
+    "sha256": "9c7070065f4310f5fbd20cd563e90b796793bf3a6802f9e65f9905ff845fd694"
+   },
+   "25degC/03-21-19_07.12 740_Mixed7_25degC_IN21700_30T.mat": {
+    "path": "25degC/03-21-19_07.12 740_Mixed7_25degC_IN21700_30T.mat",
+    "sha256": "2d38ecd615eca7aed532275ceca7f3cc26eec80ba6702c6ecf8a5196202e4dc2"
+   },
+   "25degC/03-21-19_08.01 740_Charge15_25degC_IN21700_30T.mat": {
+    "path": "25degC/03-21-19_08.01 740_Charge15_25degC_IN21700_30T.mat",
+    "sha256": "41a5a45f8a99aebd22a57ffe4907b375b88c0ddd6be6c2793f2afed70318c9e0"
+   },
+   "25degC/03-21-19_09.39 740_Mixed8_25degC_IN21700_30T.mat": {
+    "path": "25degC/03-21-19_09.39 740_Mixed8_25degC_IN21700_30T.mat",
+    "sha256": "a79b4f3e9bf28e2be5170b71de7821b35637325413bfda4300e3020c12d178a0"
+   },
+   "25degC/03-21-19_10.49 740_Charge16_25degC_IN21700_30T.mat": {
+    "path": "25degC/03-21-19_10.49 740_Charge16_25degC_IN21700_30T.mat",
+    "sha256": "16662e0d316e956e9093fc0a92fa49ba61400c20510654dec40551415b56a794"
+   },
+   "40degC/02-24-19_17.19 697_C20DisCh_40degC_IN21700_30T.mat": {
+    "path": "40degC/02-24-19_17.19 697_C20DisCh_40degC_IN21700_30T.mat",
+    "sha256": "6fd7441960ad884fd4757c828d738c36b20f69cdbf7e4cdd04abeb87bc91e862"
+   },
+   "40degC/03-01-19_19.23 705_HPPC_40degC_IN21700_30T.mat": {
+    "path": "40degC/03-01-19_19.23 705_HPPC_40degC_IN21700_30T.mat",
+    "sha256": "922e9c6f142e54efeb06514f9dc2ca6fea65853c74d1a4184a5b4d171a068b03"
+   },
+   "40degC/03-04-19_11.31 710_Charge1_40degC_IN21700_30T.mat": {
+    "path": "40degC/03-04-19_11.31 710_Charge1_40degC_IN21700_30T.mat",
+    "sha256": "37cae2fcaa7b7d70f79bd6354065cb56ff95a61791f8cab1ad7541fd9f3f218e"
+   },
+   "40degC/03-04-19_18.25 710_Charge2_40degC_IN21700_30T.mat": {
+    "path": "40degC/03-04-19_18.25 710_Charge2_40degC_IN21700_30T.mat",
+    "sha256": "dd7d14906f93311df3a7fbe804310faa1c14a9253f59f11c12c6a3485572b573"
+   },
+   "40degC/03-04-19_21.54 710_UDDS_40degC_IN21700_30T.mat": {
+    "path": "40degC/03-04-19_21.54 710_UDDS_40degC_IN21700_30T.mat",
+    "sha256": "942ea3cefe9c04f5e7d0df019041d20f8d56fe618b9af81f9a2a042574e750ec"
+   },
+   "40degC/03-04-19_23.50 710_Charge3_40degC_IN21700_30T.mat": {
+    "path": "40degC/03-04-19_23.50 710_Charge3_40degC_IN21700_30T.mat",
+    "sha256": "84d5e14d399307f2458ac3a4fa8d62ba65b7e1fdbd48abf858d8ecfeb0ffb9a0"
+   },
+   "40degC/03-06-19_12.58 710_HWFET_40degC_IN21700_30T.mat": {
+    "path": "40degC/03-06-19_12.58 710_HWFET_40degC_IN21700_30T.mat",
+    "sha256": "3d9cd1891546649c8d848fb6454b41b0185d4955616458abb33093f016a9c624"
+   },
+   "40degC/03-06-19_13.43 710_Charge4_40degC_IN21700_30T.mat": {
+    "path": "40degC/03-06-19_13.43 710_Charge4_40degC_IN21700_30T.mat",
+    "sha256": "55521636a49153895a174735fde5198918622d4f0a055bf6c0fa85c986e84c0b"
+   },
+   "40degC/03-06-19_19.00 710_LA92_40degC_IN21700_30T.mat": {
+    "path": "40degC/03-06-19_19.00 710_LA92_40degC_IN21700_30T.mat",
+    "sha256": "fdc1d18a090110486f89fc5dbac72743d897cda492cbc3f5d2c377c24805c4c4"
+   },
+   "40degC/03-06-19_20.13 710_Charge5_40degC_IN21700_30T.mat": {
+    "path": "40degC/03-06-19_20.13 710_Charge5_40degC_IN21700_30T.mat",
+    "sha256": "6a4e9dd0842946fe2a2a7642cf0e401d4bb8ac38574c0ff2bdf4b5c2f3e4067c"
+   },
+   "40degC/03-07-19_02.21 710_US06_40degC_IN21700_30T.mat": {
+    "path": "40degC/03-07-19_02.21 710_US06_40degC_IN21700_30T.mat",
+    "sha256": "f1eaf2f8d34b466f9b87d6ca8d07a93c3936c1c7ac7ecbfcd7f1f42c344fca69"
+   },
+   "40degC/03-07-19_02.56 710_Charge6_40degC_IN21700_30T.mat": {
+    "path": "40degC/03-07-19_02.56 710_Charge6_40degC_IN21700_30T.mat",
+    "sha256": "ddd17ebfc94868852ab6dc77ab5e88a87f6db88c2c904b48d906cbbad22be284"
+   },
+   "40degC/03-07-19_07.48 710_Mixed1_40degC_IN21700_30T.mat": {
+    "path": "40degC/03-07-19_07.48 710_Mixed1_40degC_IN21700_30T.mat",
+    "sha256": "620083c186758162fd2536c1c6836ec1f00d96013bedfd21a98c37638f3e0834"
+   },
+   "40degC/03-07-19_08.44 710_Charge7_40degC_IN21700_30T.mat": {
+    "path": "40degC/03-07-19_08.44 710_Charge7_40degC_IN21700_30T.mat",
+    "sha256": "9787afdabf96ce0eb7358a0ea320e1aad30f42a906565266c3c8c9687d633970"
+   },
+   "40degC/03-07-19_15.31 710_Mixed2_40degC_IN21700_30T.mat": {
+    "path": "40degC/03-07-19_15.31 710_Mixed2_40degC_IN21700_30T.mat",
+    "sha256": "a87f9a006342c52cfb2e87bcce330f52bc143137992c78339f95a74243f9b09e"
+   },
+   "40degC/03-07-19_16.33 710_Charge8_40degC_IN21700_30T.mat": {
+    "path": "40degC/03-07-19_16.33 710_Charge8_40degC_IN21700_30T.mat",
+    "sha256": "61c9e5aa5c1604cc63f5b0b65dc1dff7205f199029aedd3c52985908a67dc01b"
+   },
+   "40degC/03-08-19_11.03 722_Charge9_40degC_IN21700_30T.mat": {
+    "path": "40degC/03-08-19_11.03 722_Charge9_40degC_IN21700_30T.mat",
+    "sha256": "9f4ca7719d9ff1f2d094942b572fbdb2280f52cd074cd595c6ddd5b6fcca77c0"
+   },
+   "40degC/03-08-19_13.14 722_Charge10_40degC_IN21700_30T.mat": {
+    "path": "40degC/03-08-19_13.14 722_Charge10_40degC_IN21700_30T.mat",
+    "sha256": "9a0eaf5630f60d92faa5a5da0e204e6d7b027c40ca3eae99c67b4c606eca1b7c"
+   },
+   "40degC/03-08-19_16.45 722_Mixed3_40degC_IN21700_30T.mat": {
+    "path": "40degC/03-08-19_16.45 722_Mixed3_40degC_IN21700_30T.mat",
+    "sha256": "6f2ea96b1fe40dd5f48bdba7f6b91040c7d3863ae32acd78b1f0f8b068377d06"
+   },
+   "40degC/03-08-19_17.34 722_Charge11_40degC_IN21700_30T.mat": {
+    "path": "40degC/03-08-19_17.34 722_Charge11_40degC_IN21700_30T.mat",
+    "sha256": "9c8306bc5085efbf50900c4a2a292262ca26bdf3a7e15dda17a7d0aeff049bff"
+   },
+   "40degC/03-09-19_00.02 722_Mixed4_40degC_IN21700_30T.mat": {
+    "path": "40degC/03-09-19_00.02 722_Mixed4_40degC_IN21700_30T.mat",
+    "sha256": "59baebc2f59c9ca9cac006536ef03b35fe42014e503e5a04caf3a61adb7e980e"
+   },
+   "40degC/03-09-19_01.05 722_Charge12_40degC_IN21700_30T.mat": {
+    "path": "40degC/03-09-19_01.05 722_Charge12_40degC_IN21700_30T.mat",
+    "sha256": "7b458d87a354107c1dbb85e4e284b2ababe472b98a0fd4e1e7ec36a07db2c592"
+   },
+   "40degC/03-09-19_07.34 722_Mixed5_40degC_IN21700_30T.mat": {
+    "path": "40degC/03-09-19_07.34 722_Mixed5_40degC_IN21700_30T.mat",
+    "sha256": "0eea888634a92e7a1761dd37dda765b114f2d4f0b6a2d402f34c4eee35a26ae2"
+   },
+   "40degC/03-09-19_08.22 722_Charge13_40degC_IN21700_30T.mat": {
+    "path": "40degC/03-09-19_08.22 722_Charge13_40degC_IN21700_30T.mat",
+    "sha256": "23dfffaa318756719435be1e50dce51b7fcbce26ce7069366256f8e2beb1896a"
+   },
+   "40degC/03-09-19_15.10 722_Mixed6_40degC_IN21700_30T.mat": {
+    "path": "40degC/03-09-19_15.10 722_Mixed6_40degC_IN21700_30T.mat",
+    "sha256": "6e5aa51daf6c2f418189853a6e9e31c9a72e44d99a185a5a4f88af03eda64cb4"
+   },
+   "40degC/03-09-19_16.26 722_Charge14_40degC_IN21700_30T.mat": {
+    "path": "40degC/03-09-19_16.26 722_Charge14_40degC_IN21700_30T.mat",
+    "sha256": "36dc2e1871d39e48d9b19d5151e5cb8b574cae5ca3cd82e3d0fa4b9f5126151b"
+   },
+   "40degC/03-13-19_18.56 722_Mixed7_40degC_IN21700_30T.mat": {
+    "path": "40degC/03-13-19_18.56 722_Mixed7_40degC_IN21700_30T.mat",
+    "sha256": "81ad38f4c4289994be6a063dacae45602cee41c640b81653896c8e5897c48899"
+   },
+   "40degC/03-13-19_20.03 722_Charge15_40degC_IN21700_30T.mat": {
+    "path": "40degC/03-13-19_20.03 722_Charge15_40degC_IN21700_30T.mat",
+    "sha256": "3b0c9cb16248212a3ca6cf4252ec36c7f16bf62e6b1adbd12cee1c1be93fafc5"
+   },
+   "40degC/03-14-19_02.03 722_Mixed8_40degC_IN21700_30T.mat": {
+    "path": "40degC/03-14-19_02.03 722_Mixed8_40degC_IN21700_30T.mat",
+    "sha256": "0ed60e9f1af8e05479fb1c0fc3207570cb6056986f22d6863668753b67185e5a"
+   },
+   "40degC/03-14-19_03.31 722_Charge16_40degC_IN21700_30T.mat": {
+    "path": "40degC/03-14-19_03.31 722_Charge16_40degC_IN21700_30T.mat",
+    "sha256": "7dee366a530ee6d6ed44d867555c20d4cecf20c08c95500ee42c65b598a0b38c"
+   }
+  }
+ }
+}
