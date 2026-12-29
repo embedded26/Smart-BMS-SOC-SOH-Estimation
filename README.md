@@ -117,7 +117,11 @@ band opens up. `coasted` counts the samples since the voltage was last used.
 | Stack in `sbms_step` | 224 bytes, plus the maths library |
 | Work per step | about 5,600 instructions, counted in QEMU |
 
-Cycle time on real silicon has not been measured.
+The unit tests and a two-hour replay also pass on an emulated STM32F446RE
+(`make board`), as the ELF files that a Nucleo-F446RE would run, and the replay
+prints the same digits as on the host. The emulator runs the real instructions but
+does not model how many cycles they take. Nothing here has run on a physical board
+yet, and cycle time on real silicon has not been measured.
 
 > [!WARNING]
 > Do not use this estimate for safety. Over-voltage, under-voltage, over-current
@@ -133,6 +137,7 @@ make test                 # unit tests and a check against an independent filter
 make data benchmark       # fetch pinned data, fit, calibrate, test (about 5 minutes)
 make tune                 # repeat the search behind the filter settings (1 minute)
 make qemu                 # same tests and a replay on an emulated Cortex-M4
+make board                # the same on an emulated STM32F446RE; downloads Renode into .renode
 ```
 
 `make benchmark` rewrites `params/` and `results/`. On the same package versions
@@ -144,7 +149,7 @@ make qemu                 # same tests and a replay on an emulated Cortex-M4
 core/       the estimator, the optional audit, and their unit tests
 bench/      data loading, model fit, scenarios, calibration, scoring
 params/     fitted cell models, as JSON and as a C header
-firmware/   start-up code and replay for the emulated Cortex-M4
+firmware/   start-up code and replay for the emulated Cortex-M4 and STM32F446RE
 results/    numbers and figure written by the benchmark
 docs/       design and full results
 ```

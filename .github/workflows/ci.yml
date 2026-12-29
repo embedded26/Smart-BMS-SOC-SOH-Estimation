@@ -39,3 +39,14 @@ jobs:
           gcc-arm-none-eabi libnewlib-arm-none-eabi qemu-system-arm
       - run: make arm
       - run: make qemu
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .renode
+          key: renode-${{ runner.os }}-${{ hashFiles('tools/install-renode.sh') }}
+      - name: The same on an emulated STM32F446RE
+        run: make board
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: board-test-log
+          path: build/board
