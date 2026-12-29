@@ -169,6 +169,10 @@ public GitHub mirrors, pinned to a commit and verified by SHA-256.
 Cell balancing, protection logic, monitor-chip drivers, hardware files, and tests
 on a real pack.
 
+## Licence
+
+[MIT](LICENSE) for the code. The recordings and the models fitted to them are covered by CC BY 4.0, see [Data](#data).
+
 ## Author
 
 **Daksh Patel** · [LinkedIn](https://www.linkedin.com/in/daksh-patel-55b688180/)
