@@ -118,7 +118,14 @@ class State(ct.Structure):
 
 
 AUDIT_POINTS = 32
-AUDIT_RESULTS = ("inside", "outside", "no trip", "no capacity", "unbalanced")
+AUDIT_RESULTS = (
+    "inside",
+    "outside",
+    "no trip",
+    "no capacity",
+    "unbalanced",
+    "too long",
+)
 
 
 class AuditConfig(ct.Structure):

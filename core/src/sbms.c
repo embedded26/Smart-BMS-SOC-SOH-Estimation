@@ -66,6 +66,20 @@ static float temp_widening(const sbms_model_t *m, float temp_c)
     return out <= SBMS_TEMP_LIMIT ? out / SBMS_TEMP_MARGIN : 0.0f;
 }
 
+static float beyond_curve(const sbms_model_t *m, float voltage_v, float temp_c)
+{
+    return fmaxf(fmaxf(sbms_ocv(m, 0.0f, temp_c, NULL) - voltage_v,
+                       voltage_v - sbms_ocv(m, 1.0f, temp_c, NULL)),
+                 0.0f);
+}
+
+bool sbms_rest_usable(const sbms_model_t *m, float voltage_v, float temp_c)
+{
+    return voltage_v > V_MIN && voltage_v < V_MAX && temp_c > T_MIN &&
+           temp_c < T_MAX && temp_widening(m, temp_c) > 0.0f &&
+           beyond_curve(m, voltage_v, temp_c) <= REST_EXCESS_MAX;
+}
+
 static float by_temp(const sbms_model_t *m, const float *v, temp_pos_t p)
 {
     return m->n_temp < 2 ? v[0] : v[p.row] + p.w * (v[p.row + 1] - v[p.row]);
@@ -273,9 +287,10 @@ sbms_status_t sbms_init(sbms_t *e, const sbms_model_t *model,
         !isfinite(capacity_ah)) {
         return SBMS_BAD_ARGUMENT;
     }
+    const sbms_config_t copy = *cfg; /* cfg may be &e->cfg, on a restart */
     memset(e, 0, sizeof *e);
     e->model = model;
-    e->cfg = *cfg;
+    e->cfg = copy;
     e->x[SBMS_Z] = clampf(soc, 0.0f, 1.0f);
     e->x[SBMS_KAPPA] =
         capacity_ah > 0.0f
@@ -310,11 +325,8 @@ sbms_status_t sbms_init_from_rest(sbms_t *e, const sbms_model_t *model,
         return st;
     }
     const float widen = temp_widening(model, temp_c);
-    const float excess =
-        fmaxf(fmaxf(sbms_ocv(model, 0.0f, temp_c, NULL) - voltage_v,
-                    voltage_v - sbms_ocv(model, 1.0f, temp_c, NULL)),
-              0.0f);
-    if (!(widen > 0.0f) || excess > REST_EXCESS_MAX) {
+    const float excess = beyond_curve(model, voltage_v, temp_c);
+    if (!sbms_rest_usable(model, voltage_v, temp_c)) {
         memset(e, 0, sizeof *e); /* every later call then does nothing */
         return SBMS_OUT_OF_MODEL;
     }
@@ -553,7 +565,17 @@ sbms_status_t sbms_step(sbms_t *e, float current_a, float voltage_v,
 
 void sbms_get(const sbms_t *e, sbms_estimate_t *out)
 {
-    if (e == NULL || out == NULL || e->model == NULL) {
+    if (out == NULL) {
+        return;
+    }
+    if (e == NULL || e->model == NULL) {
+        /* Nothing was started. Say that nothing is known, rather than leave
+         * whatever the caller had in there. */
+        memset(out, 0, sizeof *out);
+        out->soc_sigma = 1.0f;
+        out->soc_high = 1.0f;
+        out->share[SBMS_CAUSE_INITIAL_SOC] = 1.0f;
+        out->dominant = SBMS_CAUSE_INITIAL_SOC;
         return;
     }
     float part[SBMS_CAUSE_COUNT];

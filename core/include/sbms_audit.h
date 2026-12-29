@@ -38,7 +38,8 @@ typedef enum {
     SBMS_AUDIT_OUTSIDE,     /* audited, the trip left the band               */
     SBMS_AUDIT_NO_TRIP,     /* nothing was logged since the last full charge */
     SBMS_AUDIT_NO_CAPACITY, /* no usable rest seen yet                       */
-    SBMS_AUDIT_UNBALANCED   /* the two full charges do not match             */
+    SBMS_AUDIT_UNBALANCED,  /* the two full charges do not match             */
+    SBMS_AUDIT_TOO_LONG     /* 49 days or more since the last full charge    */
 } sbms_audit_result_t;
 
 typedef struct {
@@ -53,7 +54,7 @@ typedef struct {
     float current_offset_a;/* found at the last full charge                  */
     float last_score;      /* of the last audited trip                       */
     float ah, ah_carry;    /* charge since full, compensated summation       */
-    uint32_t ms;           /* time since full, wraps after 49 days           */
+    uint32_t ms;           /* time since full, stops at 49 days              */
     float rest_ah, rest_soc;
     uint32_t rest_ms;      /* 0 if there was no usable rest                  */
     uint32_t period_ms, due_ms;
