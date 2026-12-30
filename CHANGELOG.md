@@ -2,7 +2,7 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/).
 
-## [Unreleased]
+## [3.0.0] - 2026-12-30
 
 ### Added
 - State-of-charge and capacity estimator in C99 that carries sensor and model errors in its covariance and reports the
