@@ -12,7 +12,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/).
 - Test coverage in CI, which fails below 95 % of the lines in `core/src`.
 - Tests on the host with sanitizers, a check against an independent filter, and a replay on an emulated Cortex-M4
   and on an emulated STM32F446RE.
-- A release workflow that builds and signs everything for a tag and leaves a draft, which a person reads and publishes. It can be rehearsed.
+- A release workflow that builds and signs everything for a version and leaves a draft, which a person reads and publishes. It can be rehearsed.
 - CodeQL and a check of new dependencies on every pull request.
 - Issue forms, also for results on real hardware, and release notes in `docs/releases/`.
 
