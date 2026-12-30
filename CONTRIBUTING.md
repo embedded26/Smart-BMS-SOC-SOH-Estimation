@@ -16,3 +16,11 @@
 The published numbers belong to the pinned package versions in `requirements.txt`. If a change affects the estimator, the
 fit or the calibration, run `make data benchmark` and commit the new `params/` and `results/` together with the change.
 Do not tune on the Samsung 30T data: it is the test that nothing else has seen.
+
+## Releases
+
+1. Name the "Unreleased" section of `CHANGELOG.md` after the version, with the date.
+2. Write `docs/releases/vX.Y.Z.md`: what is new, how to upgrade, known limits.
+3. Start the `Release` workflow by hand on `main`. That is a rehearsal and publishes nothing.
+4. Tag `main` with `vX.Y.Z`. The workflow builds and checks everything and leaves a draft release.
+5. Read the draft and publish it.
