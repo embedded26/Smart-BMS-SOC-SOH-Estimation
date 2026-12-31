@@ -8,6 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/).
 - The band stays honest when current readings are lost. Such samples were dropped together with
   their time, so after a silent sensor the state of charge was wrong and the band did not show it.
 - A sample with an unusable temperature still counts its charge. It was dropped as well.
+- The scripts run in a clone on Windows. Git changed their line endings.
 
 ### Added
 - `missing_current_c` in `sbms_config_t`: the current to allow for while its reading is unusable.
