@@ -143,17 +143,82 @@ static void test_bad_samples_do_no_harm(void)
     CHECK(sbms_init(&e, &MODEL, &c, 0.5f, 0.05f, 3.0f) == SBMS_OK);
     (void)sbms_step(&e, -1.0f, 3.55f, 25.0f, 1.0f);
     memcpy(&copy, &e, sizeof e);
-    CHECK(sbms_step(&e, NAN, 3.55f, 25.0f, 1.0f) == SBMS_REJECTED);
-    CHECK(sbms_step(&e, INFINITY, 3.55f, 25.0f, 1.0f) == SBMS_REJECTED);
-    CHECK(sbms_step(&e, -1.0f, 3.55f, NAN, 1.0f) == SBMS_REJECTED);
     CHECK(sbms_step(&e, -1.0f, 3.55f, 25.0f, 0.0f) == SBMS_REJECTED);
     CHECK(sbms_step(&e, -1.0f, 3.55f, 25.0f, -1.0f) == SBMS_REJECTED);
+    CHECK(sbms_step(&e, -1.0f, 3.55f, 25.0f, NAN) == SBMS_REJECTED);
     CHECK(memcmp(&copy, &e, sizeof e) == 0);
     CHECK(sbms_step(&e, -1.0f, NAN, 25.0f, 1.0f) == SBMS_COASTED);
     CHECK(sbms_step(&e, -1.0f, 0.0f, 25.0f, 1.0f) == SBMS_COASTED);
     CHECK(e.coasted == 2u);
     CHECK(sbms_step(&e, -1.0f, 3.55f, 25.0f, 1.0f) == SBMS_OK);
     CHECK(e.coasted == 0u);
+}
+
+/* A cell that behaves exactly like MODEL at 25 degC. */
+typedef struct {
+    float soc, v1, v2;
+} true_cell_t;
+
+static float discharge(true_cell_t *t, float amps)
+{
+    t->soc += amps / (3600.0f * 3.0f);
+    t->v1 += (1.0f - expf(-1.0f / 10.0f)) *
+             (0.02f * 50.0f * asinhf(amps / 50.0f) - t->v1);
+    t->v2 += (1.0f - expf(-1.0f / 200.0f)) * (0.01f * amps - t->v2);
+    return 3.0f + 1.2f * t->soc + 0.03f * amps + t->v1 + t->v2;
+}
+
+static bool band_holds(const sbms_t *e, const true_cell_t *t)
+{
+    sbms_estimate_t o;
+    sbms_get(e, &o);
+    return o.soc_low <= t->soc && t->soc <= o.soc_high;
+}
+
+/* The charge that flows while the current sensor is silent is unknown. The
+ * band has to say so, then and when the readings come back. */
+static void test_a_silent_current_sensor_widens_the_band(void)
+{
+    static const float BAD[] = {NAN, INFINITY, -INFINITY, 1e6f};
+    static const float LOAD[] = {-3.0f, -1.5f, 0.0f, 3.0f};
+    const sbms_config_t c = config();
+    for (int k = 0; k < 4; k++) {
+        sbms_t e;
+        sbms_estimate_t o;
+        true_cell_t t = {LOAD[k] > 0.0f ? 0.2f : 0.9f, 0.0f, 0.0f};
+        bool holds = true;
+        CHECK(sbms_init(&e, &MODEL, &c, t.soc, 0.01f, 3.0f) == SBMS_OK);
+        for (int i = 0; i < 2400; i++) {
+            const bool silent = i >= 300 && i < 1200;
+            const float volts = discharge(&t, LOAD[k]);
+            const sbms_status_t st =
+                sbms_step(&e, silent ? BAD[k] : LOAD[k], volts, 25.0f, 1.0f);
+            holds = holds && band_holds(&e, &t) &&
+                    st == (silent ? SBMS_REJECTED : SBMS_OK);
+            if (i == 1199) {
+                sbms_get(&e, &o);
+                CHECK(o.dominant == SBMS_CAUSE_CURRENT_OFFSET);
+                CHECK(o.coasted == 900u);
+            }
+        }
+        CHECK(holds);
+        sbms_get(&e, &o);
+        CHECK(o.coasted == 0u && fabsf(o.soc - t.soc) < 0.05f);
+        CHECK(o.soc_high - o.soc_low < 0.25f);
+    }
+}
+
+static void test_charge_is_counted_without_a_temperature(void)
+{
+    sbms_t e;
+    const sbms_config_t c = config();
+    CHECK(sbms_init(&e, &MODEL, &c, 0.9f, 0.01f, 3.0f) == SBMS_OK);
+    for (int i = 0; i < 1800; i++) {
+        CHECK(sbms_step(&e, -3.0f, 3.5f, i % 2 ? NAN : 500.0f, 1.0f) ==
+              SBMS_COASTED);
+    }
+    CHECK(fabsf(e.x[SBMS_Z] - 0.4f) < 1e-3f);
+    CHECK(e.coasted == 1800u);
 }
 
 /* Extreme but legal input must never produce NaN or negative variance. */
@@ -451,6 +516,8 @@ int main(void)
     test_shares_sum_to_one();
     test_small_current_is_not_lost();
     test_bad_samples_do_no_harm();
+    test_a_silent_current_sensor_widens_the_band();
+    test_charge_is_counted_without_a_temperature();
     test_stays_finite_under_abuse();
     test_glitches_change_nothing();
     test_a_lasting_mismatch_reopens_the_band();

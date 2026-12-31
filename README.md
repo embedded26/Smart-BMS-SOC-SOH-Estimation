@@ -110,13 +110,18 @@ a rest voltage more than 0.1 V off the curve. Always check the status when start
 Voltage outliers beyond 5 sigma are ignored too, until about 30 come in a row. Then the
 band opens up. `coasted` counts the samples since the voltage was last used.
 
+**Lost readings.** Keep calling `sbms_step` when a sensor is silent, with `NAN` in place of its
+reading. Without a current the band grows by what may have flowed (`missing_current_c`, 1 C by
+default) and closes again once readings return. After a pause of more than an hour, start again
+from a rest.
+
 | Cost on Cortex-M4F, `-Os` | |
 |---|---|
-| Code | 4.9 kB, plus the C maths library |
+| Code | 5.1 kB, plus the C maths library |
 | Cell model in flash | 4.6 kB |
-| RAM per cell | 404 bytes, no heap |
+| RAM per cell | 412 bytes, no heap |
 | Optional audit | 1.2 kB of code, 596 bytes of RAM per cell |
-| Stack in `sbms_step` | 224 bytes, plus the maths library |
+| Stack in `sbms_step` | 312 bytes, plus the maths library |
 | Work per step | about 5,600 instructions, counted in QEMU |
 
 The unit tests and a two-hour replay also pass on an emulated STM32F446RE

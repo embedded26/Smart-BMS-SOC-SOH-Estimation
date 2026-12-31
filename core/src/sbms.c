@@ -233,6 +233,7 @@ void sbms_default_config(sbms_config_t *cfg)
     cfg->prior_current_a = 0.0f;
     cfg->load_error = 0.4f;
     cfg->model_error_length = 0.05f;
+    cfg->missing_current_c = 1.0f;
     cfg->outlier_sigma = 5.0f;
     cfg->soc_band = 2.0f;
     cfg->capacity_band = 2.0f;
@@ -255,7 +256,9 @@ static bool config_valid(const sbms_config_t *c)
            non_negative(c->polarisation_error) &&
            non_negative(c->prior_current_a) && non_negative(c->load_error) &&
            non_negative(c->model_error_length) &&
-           c->model_error_length > 0.0f && non_negative(c->outlier_sigma) &&
+           c->model_error_length > 0.0f &&
+           non_negative(c->missing_current_c) &&
+           non_negative(c->outlier_sigma) &&
            non_negative(c->soc_band) &&
            non_negative(c->capacity_band);
 }
@@ -291,6 +294,7 @@ sbms_status_t sbms_init(sbms_t *e, const sbms_model_t *model,
     memset(e, 0, sizeof *e);
     e->model = model;
     e->cfg = copy;
+    e->temp_c = model->temp_c[model->n_temp / 2]; /* until one is measured */
     e->x[SBMS_Z] = clampf(soc, 0.0f, 1.0f);
     e->x[SBMS_KAPPA] =
         capacity_ah > 0.0f
@@ -339,6 +343,7 @@ sbms_status_t sbms_init_from_rest(sbms_t *e, const sbms_model_t *model,
     const float sigma_b =
         widen * model_sigma(e, locate_temp(model, temp_c), soc) + excess;
     e->x[SBMS_Z] = soc;
+    e->temp_c = temp_c;
 
     /* This SOC is wrong *because of* the voltage-model error, so it is booked
      * under that cause and correlated with it. The filter therefore knows that
@@ -351,7 +356,9 @@ sbms_status_t sbms_init_from_rest(sbms_t *e, const sbms_model_t *model,
 
 /* ---- Filter ------------------------------------------------------------ */
 
-static void predict(sbms_t *e, float i_a, temp_pos_t tp, float dt_s)
+/* An unusable current is passed as 0 with `measured` false. */
+static void predict(sbms_t *e, float i_a, bool measured, temp_pos_t tp,
+                    float dt_s)
 {
     const sbms_model_t *m = e->model;
     const sbms_config_t *c = &e->cfg;
@@ -400,6 +407,16 @@ static void predict(sbms_t *e, float i_a, temp_pos_t tp, float dt_s)
     e->s[SBMS_CAUSE_CURRENT_OFFSET][SBMS_Z] +=
         x[SBMS_KAPPA] * full * c->sigma_current_offset;
     e->s[SBMS_CAUSE_CURRENT_GAIN][SBMS_Z] += step * c->sigma_current_gain;
+    if (!measured) {
+        /* An unmeasured current is an offset of unknown size. It moves the
+         * polarisation too, which tells the filter afterwards how to read the
+         * voltage. Several gaps add up as if they had the same current. */
+        float *lost = e->s[SBMS_CAUSE_CURRENT_OFFSET];
+        const float i = c->missing_current_c * m->q_nominal_ah;
+        lost[SBMS_Z] += x[SBMS_KAPPA] * full * i;
+        lost[SBMS_V1] += (1.0f - f.a1) * scale * r1 * i0 * asinhf(i / i0);
+        lost[SBMS_V2] += (1.0f - f.a2) * scale * r2 * i;
+    }
 
     /* The voltage-model error changes with charge moved, not with time. */
     const float phi = expf(-fabsf(step) / c->model_error_length);
@@ -547,13 +564,23 @@ sbms_status_t sbms_step(sbms_t *e, float current_a, float voltage_v,
         return SBMS_BAD_ARGUMENT;
     }
     /* Comparisons are written so that NaN fails them. */
-    if (!(fabsf(current_a) <= I_ABS_MAX) || !(dt_s > 0.0f && dt_s <= DT_MAX) ||
-        !(temp_c > T_MIN && temp_c < T_MAX)) {
+    if (!(dt_s > 0.0f && dt_s <= DT_MAX)) {
         return SBMS_REJECTED;
     }
-    const temp_pos_t tp = locate_temp(e->model, temp_c);
-    predict(e, current_a, tp, dt_s);
-    const float widen = temp_widening(e->model, temp_c);
+    /* Charge flows whether or not the temperature is known. The last one is
+     * good enough to count it, but not to read the voltage. */
+    const bool temp_ok = temp_c > T_MIN && temp_c < T_MAX;
+    if (temp_ok) {
+        e->temp_c = temp_c;
+    }
+    const temp_pos_t tp = locate_temp(e->model, e->temp_c);
+    if (!(fabsf(current_a) <= I_ABS_MAX)) {
+        predict(e, 0.0f, false, tp, dt_s);
+        e->coasted++;
+        return SBMS_REJECTED;
+    }
+    predict(e, current_a, true, tp, dt_s);
+    const float widen = temp_ok ? temp_widening(e->model, temp_c) : 0.0f;
     if (!(voltage_v > V_MIN && voltage_v < V_MAX) || !(widen > 0.0f) ||
         !correct(e, current_a, voltage_v, tp, widen)) {
         e->coasted++;

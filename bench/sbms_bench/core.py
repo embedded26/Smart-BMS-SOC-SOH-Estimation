@@ -63,6 +63,7 @@ class Config(ct.Structure):
             "prior_current_a",
             "load_error",
             "model_error_length",
+            "missing_current_c",
             "outlier_sigma",
             "soc_band",
             "capacity_band",
@@ -112,6 +113,7 @@ class State(ct.Structure):
         ("coasted", ct.c_uint32),
         ("started", ct.c_uint32),
         ("reopened", ct.c_uint32),
+        ("temp_c", _F),
         ("model", ct.POINTER(_Model)),
         ("cfg", Config),
     ]
