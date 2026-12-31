@@ -47,3 +47,5 @@ jobs:
       - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
         with:
           fail-on-severity: moderate
+          # Pillow has no fixed version yet. Only its ImageMath module is affected, and no script here uses it.
+          allow-ghsas: GHSA-rr9w-vmjp-9cg9

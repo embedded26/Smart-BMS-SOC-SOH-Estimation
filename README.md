@@ -1,6 +1,7 @@
 # Smart BMS: state of charge with an honest error band
 
 [![CI](https://github.com/embedded26/Smart-BMS-SOC-SOH-Estimation/actions/workflows/ci.yml/badge.svg)](https://github.com/embedded26/Smart-BMS-SOC-SOH-Estimation/actions/workflows/ci.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/embedded26/Smart-BMS-SOC-SOH-Estimation/badge)](https://scorecard.dev/viewer/?uri=github.com/embedded26/Smart-BMS-SOC-SOH-Estimation)
 
 Estimates the state of charge (SOC) and capacity of a lithium-ion cell, says how
 far off each number can be, and says **why**. The core is C99 for

@@ -18,6 +18,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/).
 - `SBMS_REJECTED` for an unusable current now means that the time was counted and the band was
   widened. An unusable temperature gives `SBMS_COASTED`.
 
+### Security
+- The [OpenSSF Scorecard](https://scorecard.dev) rates the protection of this repository every week, and the README shows the result.
+- The Python packages of the tests are locked with their hashes. `requirements.in` names the versions.
+- Release files come with their signed build record. `gh attestation verify FILE --bundle Smart-BMS-SOC-SOH-Estimation.intoto.jsonl --repo embedded26/Smart-BMS-SOC-SOH-Estimation` checks a file without asking GitHub for the record.
+
 ## [3.0.0] - 2026-12-30
 
 ### Added
