@@ -43,9 +43,11 @@ typedef enum {
 
 typedef enum {
     SBMS_OK = 0,
-    SBMS_COASTED,   /* voltage not used: impossible, an outlier, or too far
-                       outside the temperature table. Current was integrated */
-    SBMS_REJECTED,  /* current or dt unusable: nothing was updated        */
+    SBMS_COASTED,   /* voltage not used: impossible, an outlier, or the
+                       temperature is unusable or too far outside the table.
+                       Current was integrated                             */
+    SBMS_REJECTED,  /* current unusable: the band was widened by what may
+                       have flowed. Or dt unusable: nothing was updated   */
     SBMS_BAD_ARGUMENT,
     SBMS_OUT_OF_MODEL /* start refused: the cell model does not reach there */
 } sbms_status_t;
@@ -98,6 +100,9 @@ typedef struct {
                                     voltage drop under load               */
     float model_error_length;    /* SOC change that decorrelates the
                                     voltage-model error                   */
+    float missing_current_c;     /* typical current while its reading is
+                                    unusable, in multiples of the nominal
+                                    capacity per hour                     */
     float outlier_sigma;         /* a voltage further off than this is not used
                                     until it has lasted; 0 switches it off */
     float soc_band;              /* calibrated multiplier for the SOC band */
@@ -115,6 +120,7 @@ typedef struct {
     uint32_t coasted;                          /* consecutive samples      */
     uint32_t started;
     uint32_t reopened;                         /* times the band was reset */
+    float temp_c;                              /* last usable temperature  */
     const sbms_model_t *model;
     sbms_config_t cfg;
 } sbms_t;
@@ -158,6 +164,10 @@ sbms_status_t sbms_init_from_rest(sbms_t *e, const sbms_model_t *model,
 /*
  * One sample. current_a and voltage_v are averages over the last dt_s
  * seconds. Work per call is fixed apart from the temperature lookup.
+ *
+ * Call it also when a sensor gives no usable reading, with NAN in its place, so
+ * that the time is counted. The band stays honest only if it knows about the gap.
+ * dt_s above 3600 is refused. After a longer pause, start again from rest.
  */
 sbms_status_t sbms_step(sbms_t *e, float current_a, float voltage_v,
                         float temp_c, float dt_s);

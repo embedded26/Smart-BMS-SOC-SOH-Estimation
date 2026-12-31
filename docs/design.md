@@ -226,3 +226,12 @@ Made after the Samsung trips were scored:
 9. **Limits of the cell model.** The voltage error is widened more than 5 °C outside the
    temperature table, and voltage is not used more than 15 °C outside. The widening is a
    rule of thumb. No data exists there to check it.
+10. **Lost current readings.** A sample without a usable current used to be dropped, time and
+   all. After 20 minutes of a silent sensor at C/2 the band was still 6 % wide, 15 % away from
+   the truth, and did not come back within 20 more minutes of good readings. The time is now
+   counted, and the band grows by the charge a current of `missing_current_c` could have moved
+   (1 C by default, one sigma). The filter treats it as a sensor offset of unknown size, so all
+   gaps add up as if they had the same sign. That is too wide for many short gaps and never too
+   narrow for a long one. A sample without a usable temperature is counted at the last known
+   temperature, and its voltage is not used. No recording has such gaps, so no figure in the
+   tables changed.

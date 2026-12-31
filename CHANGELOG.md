@@ -2,6 +2,21 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/).
 
+## [Unreleased]
+
+### Fixed
+- The band stays honest when current readings are lost. Such samples were dropped together with
+  their time, so after a silent sensor the state of charge was wrong and the band did not show it.
+- A sample with an unusable temperature still counts its charge. It was dropped as well.
+
+### Added
+- `missing_current_c` in `sbms_config_t`: the current to allow for while its reading is unusable.
+  Code that fills the struct by hand has to set it. `sbms_default_config()` sets 1 C.
+
+### Changed
+- `SBMS_REJECTED` for an unusable current now means that the time was counted and the band was
+  widened. An unusable temperature gives `SBMS_COASTED`.
+
 ## [3.0.0] - 2026-12-30
 
 ### Added
